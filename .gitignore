@@ -1,0 +1,6 @@
+node_modules/
+*.pptx
+*.pdf
+/output/
+/png/
+.DS_Store
