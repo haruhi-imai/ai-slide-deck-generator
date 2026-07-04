@@ -1,6 +1,6 @@
 ---
 name: ai-slide-deck-generator
-description: 1枚完結型のイラストスライド（研修資料・説明資料など）を、設計→AI画像バッチ生成→検収→PPTX/Keynote互換ファイル化、の4フェーズパイプラインで作る。「画像でスライドを作って」「研修資料をイラストスライドにして」「PPTX/Keynoteで納品して」等の依頼で使う。
+description: Claude Codeが進行役となり、ChatGPT系プラグイン/画像生成エージェントを呼び出して、1枚完結型のイラストスライド（研修資料・説明資料など）を設計→AI画像バッチ生成→検収→PPTX/Keynote互換ファイル化する。「画像でスライドを作って」「研修資料をイラストスライドにして」「PPTX/Keynoteで納品して」等の依頼で使う。
 metadata:
   origin: kousuke
   repo: https://github.com/kousoeie-beep/ai-slide-deck-generator
@@ -8,22 +8,53 @@ metadata:
 
 # AIスライドデッキ生成（画像フルブリード方式）
 
-テキスト・図解・キャラクターがすべて焼き込まれた「1枚完結イラストスライド」を量産し、最終的にPPTX（Keynoteでも開ける）にまとめるパイプライン。日本語ビジネス研修スライド（39枚規模）で実証済み。
+Claude Codeを進行役にして、ChatGPT系プラグイン/画像生成エージェントを必要なタイミングで呼び出し、テキスト・図解・キャラクターがすべて焼き込まれた「1枚完結イラストスライド」を量産する。最終的にPPTX（Keynoteでも開ける）にまとめるパイプライン。日本語ビジネス研修スライド（39枚規模）で実証済み。
 
 ## いつ使うか
 - 「研修スライドを画像で作って」「イラストで説明資料を」といった、箇条書き構成をビジュアルスライドに変換する依頼
 - 最終成果物としてPPTX/Keynote/PDFのいずれかを求められたとき
+
+## 実行モデル
+
+Claude Codeが全体のオーケストレーターとして動く。ChatGPT系プラグイン/画像生成エージェントは、画像生成や独立した目視QAが必要な場面で呼び出す。
+
+| 役割 | 担当 |
+|---|---|
+| ユーザー要件の整理 | Claude Code |
+| スライド構成・画像プロンプト設計 | Claude Code |
+| PNG画像生成 | ChatGPT系プラグイン/画像生成エージェント |
+| 枚数・解像度・欠番などの機械検証 | Claude Code |
+| 代表スライドの目視QA | Claude Code、必要ならChatGPT系プラグイン/別エージェント |
+| PPTX組版 | Claude Codeのローカルスクリプト |
+
+プラグインの実名や呼び出し方法は環境ごとに異なるため、Skill内では「利用可能なChatGPT系プラグイン/画像生成エージェント」として扱う。プラグインが使えない場合は、Claude Codeが `prompts.md` と生成依頼Briefを作り、ユーザーに手動生成へ渡せる状態にする。
 
 ## アーキテクチャ: 4フェーズ
 
 | フェーズ | 内容 |
 |---|---|
 | 1. 設計 | 構成（Markdown箇条書き等）→ スライド1枚ごとの画像生成プロンプト集を作成 |
-| 2. 生成 | 画像生成AI（gpt-image-1系など）でPNGを一括生成 |
+| 2. 生成 | ChatGPT系プラグイン/画像生成エージェントでPNGをバッチ生成 |
 | 3. 検収 | 全件の解像度・サイズ機械検証＋サンプル目視、必要なら全数目視QA |
 | 4. 組版 | `scripts/build_pptx.js` でPPTX化、最終ビジュアルQA |
 
-画像生成の実行主体はどれでもよい（Codex CLI/MCP、他社の画像生成API、手動生成など）。本Skillが担うのはプロンプト設計・検収・PPTX組版の部分。
+本Skillの主担当は、プロンプト設計、生成バッチの分割、プラグインへのBrief作成、検収、PPTX組版である。OpenAI APIを直接使える環境では、`scripts/generate_images.js` で `prompts.md` からPNGを生成してもよい。
+
+## 標準成果物
+
+作業先が指定されていない場合は、以下の構成で成果物を置く。
+
+```text
+output/
+  prompts.md
+  png/
+    slide_01_cover.png
+    slide_02_xxxxx.png
+  deck.pptx
+  qa_report.md
+```
+
+生成物バイナリは原則としてgit管理しない。Skillリポジトリには手順、テンプレート、スクリプトだけを残す。
 
 ## フェーズ1: 設計（プロンプト集の作り方）
 
@@ -34,11 +65,11 @@ metadata:
 - 各スライドは `## slide_NN_短い英語名.png` の見出し＋コードブロックでプロンプト本文
 - 文字が多いスライド（全文引用・比較表）は「可読性優先」の一文を明示的に入れる
 
-## フェーズ2: 生成（バッチ分割が必須）
+## フェーズ2: 生成（ChatGPTプラグイン呼び出し・バッチ分割が必須）
 
 **学び（実運用で実際に発生した失敗）**: 画像生成を担うAIエージェントに30枚超を1回のリクエストにまとめると、接続が長時間化しタイムアウト・切断が起きやすい。
 
-→ **9〜11枚ずつのバッチに分割**して連続依頼する。Codex MCP（`mcp__plugin_second-opinion_codex__codex` / `codex-reply`）を使う場合は、1バッチ目は新規セッション開始、以降は同じ `threadId` で会話継続する。
+→ **9〜11枚ずつのバッチに分割**して連続依頼する。ChatGPT系プラグインに会話継続機能がある場合は、1バッチ目は新規セッション開始、以降は同じスレッド/セッションで継続する。
 
 初回の依頼（Brief）には以下を明記する：
 - 出力先ディレクトリ
@@ -46,6 +77,19 @@ metadata:
 - 「全スライド共通スタイル」を必ず先頭に付与すること
 - 崩れた場合の再生成上限（例: 1枚あたり最大2回、それでもダメなら最良版を保存し申し送り）
 - ローカルでの文字合成（Pillow等）は禁止し、画像生成モデルに直接文字を焼き込ませる
+- 完了時にファイル名、解像度、保存先、再生成した枚数を報告すること
+
+OpenAI APIを直接使う場合：
+
+```bash
+npm install
+cp .env.example .env
+# .env の OPENAI_API_KEY を自分のAPIキーに置き換える
+npm run generate:dry-run
+npm run generate:images -- output/prompts.md output/png
+```
+
+`scripts/generate_images.js` は `## slide_01_xxx.png` 形式のセクションを読み取り、`1536x1024` / `high` / PNGで順番に生成する。
 
 ## フェーズ3: 検収
 
@@ -71,8 +115,8 @@ done
 → `scripts/build_pptx.js` は画像の実ピクセル比率を自動検出し、**その比率のままカスタムレイアウトを作ってクロップなしで全面配置**する。
 
 ```bash
-npm install -g pptxgenjs   # 初回のみ
-NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
+npm install   # 初回のみ
+node scripts/build_pptx.js \
   --dir "/path/to/png" \
   --out "/path/to/output.pptx" \
   --pattern "slide_*.png" \
