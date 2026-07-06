@@ -46,6 +46,8 @@ clone後、Claude Codeのセッションで「スライドを画像で作って�
 ```bash
 npm install   # 初回のみ
 
+npm run validate:pngs -- "/path/to/png" --expected 6 --width 1536 --height 1024
+
 node scripts/build_pptx.js \
   --dir "/path/to/png" \
   --out "/path/to/output.pptx" \
@@ -85,7 +87,8 @@ npm run demo:pptx -- output/recommended_trial_deck.pptx
 ├── scripts/
 │   ├── build_pptx.js                 # PNG群→PPTX組版スクリプト（画像比率自動検出）
 │   ├── build_demo_pptx.js            # APIキーなしで確認できる試作用PPTX生成
-│   └── generate_images.js            # OpenAI APIでプロンプト集→PNG生成
+│   ├── generate_images.js            # OpenAI APIでプロンプト集→PNG生成
+│   └── validate_pngs.js              # PNG群の枚数・欠番・解像度検収
 └── templates/
     └── image_prompts_template.md     # プロンプト集の雛形
 ```

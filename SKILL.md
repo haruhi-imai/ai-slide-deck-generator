@@ -109,13 +109,14 @@ npm run generate:images -- output/prompts.md output/png
 
 機械検証（必須・全数）：
 ```bash
-for f in *.png; do
-  sips -g pixelWidth -g pixelHeight "$f"   # macOS。Linuxなら `identify -format "%wx%h\n" "$f"` (ImageMagick)
-done
+npm run validate:pngs -- output/png --expected <スライド枚数> --width 1536 --height 1024
 ```
 - ファイル数に欠番がないか
 - 解像度が全部同じか
 - ファイルサイズに極端な外れ値がないか（生成失敗の兆候）
+- 比率がスライド間で揃っているか
+
+`scripts/validate_pngs.js` がエラーを返した場合はPPTX化に進まず、欠番・解像度違い・破損PNGを修正する。
 
 目視検収（サンプル必須、全数はコスト次第）：
 - 代表的な数枚（表紙・表組み・全文引用・Before/After比較・複雑な図）を直接見る
