@@ -38,6 +38,15 @@ clone後、Claude Codeのセッションで「スライドを画像で作って�
 
 ## 手動で使う場合（Claude Code以外）
 
+社外向け・正確性重視の場合は、背景画像とPPTXテキストを分けるハイブリッド方式を使う。
+
+```bash
+npm run validate:hybrid-text -- --spec templates/hybrid_deck_template.json
+npm run build:hybrid -- --spec templates/hybrid_deck_template.json --out output/hybrid_deck.pptx
+```
+
+画像フルブリード方式を使う場合：
+
 1. `templates/image_prompts_template.md` をコピーし、スライド構成に合わせてプロンプトを埋める
 2. 好きな画像生成AI（ChatGPT系プラグイン、gpt-image-1系など）で、共通スタイルブロックを冒頭に付けてPNGを生成する。大量生成時は一度に投げすぎず9〜11枚程度に分割する。OpenAI APIを直接使う場合は `scripts/generate_images.js` も使える
 3. 生成したPNGを解像度・枚数・目視で検収する
@@ -85,11 +94,14 @@ npm run demo:pptx -- output/recommended_trial_deck.pptx
 ├── README.md                         # このファイル
 ├── .env.example                      # OpenAI API実行用の環境変数サンプル
 ├── scripts/
+│   ├── build_hybrid_pptx.js          # 背景画像+正確なPPTXテキストで組版
 │   ├── build_pptx.js                 # PNG群→PPTX組版スクリプト（画像比率自動検出）
 │   ├── build_demo_pptx.js            # APIキーなしで確認できる試作用PPTX生成
 │   ├── generate_images.js            # OpenAI APIでプロンプト集→PNG生成
+│   ├── validate_hybrid_text.js       # ハイブリッド方式の文字一致検証
 │   └── validate_pngs.js              # PNG群の枚数・欠番・解像度検収
 └── templates/
+    ├── hybrid_deck_template.json     # 背景画像+PPTXテキスト方式の雛形
     └── image_prompts_template.md     # プロンプト集の雛形
 ```
 

@@ -6,7 +6,9 @@
     "generate:images": "node scripts/generate_images.js",
     "generate:dry-run": "node scripts/generate_images.js templates/image_prompts_template.md output/png --dry-run",
     "validate:pngs": "node scripts/validate_pngs.js",
+    "validate:hybrid-text": "node scripts/validate_hybrid_text.js",
     "build:pptx": "node scripts/build_pptx.js",
+    "build:hybrid": "node scripts/build_hybrid_pptx.js",
     "demo:pptx": "node scripts/build_demo_pptx.js"
   },
   "dependencies": {

@@ -40,6 +40,17 @@ Claude Codeが全体のオーケストレーターとして動く。ChatGPT系�
 
 本Skillの主担当は、プロンプト設計、生成バッチの分割、プラグインへのBrief作成、検収、PPTX組版である。OpenAI APIを直接使える環境では、`scripts/generate_images.js` で `prompts.md` からPNGを生成してもよい。
 
+## 方式の選び方
+
+社外向け・正確性重視の資料では、ハイブリッド方式を標準にする。背景や図解の雰囲気は画像生成AIで作り、タイトル・本文・数字・社名・日付などの重要テキストはPPTXテキストとして配置する。
+
+| 方式 | 使う場面 | 特徴 |
+|---|---|---|
+| ハイブリッド方式 | 社外提案、経営層向け、数字・固有名詞が重要な資料 | 背景画像 + 編集可能なPPTXテキスト。文字正確性を優先 |
+| 画像フルブリード方式 | 研修資料、イラスト重視、多少の表記揺れを許容できる資料 | 1スライド=1枚画像。見た目の統一を優先 |
+ 
+ハイブリッド方式では `templates/hybrid_deck_template.json` を使う。背景画像用プロンプトには重要な日本語テキストを入れず、`textBoxes` に正確な文言を入れる。
+
 ## 標準成果物
 
 作業先が指定されていない場合は、以下の構成で成果物を置く。
@@ -57,6 +68,29 @@ output/
 生成物バイナリは原則としてgit管理しない。Skillリポジトリには手順、テンプレート、スクリプトだけを残す。
 
 ## フェーズ1: 設計（プロンプト集の作り方）
+
+### ハイブリッド方式
+
+`templates/hybrid_deck_template.json` をコピーして使う。1枚ごとに以下を定義する：
+
+- `backgroundPrompt`: 背景画像生成用プロンプト。重要な日本語テキストを焼き込ませない
+- `backgroundImage`: 背景PNGのパス。未生成でもPPTXは白背景で組める
+- `sourceText`: 原稿として正確に一致させたい文字列
+- `textBoxes`: PPTX上に配置する編集可能テキスト。タイトル、本文、数字、日付、社名はここに入れる
+
+生成前に必ず文字検証を行う：
+
+```bash
+npm run validate:hybrid-text -- --spec output/hybrid_deck.json
+```
+
+PPTX化：
+
+```bash
+npm run build:hybrid -- --spec output/hybrid_deck.json --out output/hybrid_deck.pptx
+```
+
+### 画像フルブリード方式
 
 `templates/image_prompts_template.md` をコピーして使う。1枚のmdファイルに以下を書く：
 

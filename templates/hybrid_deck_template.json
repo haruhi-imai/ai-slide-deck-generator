@@ -1,0 +1,133 @@
+{
+  "title": "<プレゼンタイトル>",
+  "author": "ai-slide-deck-generator",
+  "layout": "wide",
+  "theme": {
+    "fontFace": "Arial",
+    "headingColor": "1F2A44",
+    "bodyColor": "222222",
+    "accentColor": "2F8F8B",
+    "backgroundColor": "FFFFFF"
+  },
+  "designDirection": {
+    "audience": "<例: 社外提案先の経営層>",
+    "tone": "<例: 落ち着いた日本企業の提案資料>",
+    "visualStyle": "<例: 白背景、細い罫線、図表中心、過度なイラストなし>",
+    "colorPalette": "<例: deep navy, muted teal, light gray, white, black-gray>",
+    "decorationLevel": "<例: 控えめ>",
+    "characterPolicy": "<例: キャラクターなし>",
+    "mustAvoid": "<例: 重要な日本語テキストを背景画像に焼き込まない>"
+  },
+  "slides": [
+    {
+      "id": "slide_01_cover",
+      "backgroundImage": "output/hybrid_bg/slide_01_cover.png",
+      "backgroundPrompt": "Create a clean corporate background image for a Japanese external proposal deck. Do not render important Japanese text. Leave whitespace for title and subtitle overlays. Use the deck designDirection consistently.",
+      "sourceText": [
+        "社外向けスライド作成を効率化",
+        "原稿整理から初稿PPTX化までを短時間で進める仕組み"
+      ],
+      "textBoxes": [
+        {
+          "text": "社外向けスライド作成を効率化",
+          "x": 0.75,
+          "y": 1.35,
+          "w": 8.8,
+          "h": 0.65,
+          "fontSize": 30,
+          "bold": true,
+          "color": "1F2A44"
+        },
+        {
+          "text": "原稿整理から初稿PPTX化までを短時間で進める仕組み",
+          "x": 0.78,
+          "y": 2.18,
+          "w": 8.8,
+          "h": 0.32,
+          "fontSize": 15,
+          "color": "222222"
+        }
+      ]
+    },
+    {
+      "id": "slide_02_workflow",
+      "backgroundImage": "output/hybrid_bg/slide_02_workflow.png",
+      "backgroundPrompt": "Create a clean horizontal workflow background with four empty panels and thin arrows. Do not render Japanese text. Leave each panel blank for PPTX text overlays. Use restrained navy, muted teal, light gray.",
+      "sourceText": [
+        "標準ワークフロー",
+        "原稿整理",
+        "プロンプト設計",
+        "画像生成",
+        "PPTX化・検収",
+        "生成して終わりではなく、検収まで含めて品質管理"
+      ],
+      "textBoxes": [
+        {
+          "text": "標準ワークフロー",
+          "x": 0.65,
+          "y": 0.45,
+          "w": 6.2,
+          "h": 0.42,
+          "fontSize": 24,
+          "bold": true,
+          "color": "1F2A44"
+        },
+        {
+          "text": "原稿整理",
+          "x": 1.05,
+          "y": 3.05,
+          "w": 2.2,
+          "h": 0.3,
+          "fontSize": 15,
+          "bold": true,
+          "align": "center",
+          "color": "1F2A44"
+        },
+        {
+          "text": "プロンプト設計",
+          "x": 3.9,
+          "y": 3.05,
+          "w": 2.2,
+          "h": 0.3,
+          "fontSize": 15,
+          "bold": true,
+          "align": "center",
+          "color": "1F2A44"
+        },
+        {
+          "text": "画像生成",
+          "x": 6.75,
+          "y": 3.05,
+          "w": 2.2,
+          "h": 0.3,
+          "fontSize": 15,
+          "bold": true,
+          "align": "center",
+          "color": "1F2A44"
+        },
+        {
+          "text": "PPTX化・検収",
+          "x": 9.6,
+          "y": 3.05,
+          "w": 2.2,
+          "h": 0.3,
+          "fontSize": 15,
+          "bold": true,
+          "align": "center",
+          "color": "1F2A44"
+        },
+        {
+          "text": "生成して終わりではなく、検収まで含めて品質管理",
+          "x": 1.95,
+          "y": 6.35,
+          "w": 9.5,
+          "h": 0.28,
+          "fontSize": 15,
+          "bold": true,
+          "align": "center",
+          "color": "2F8F8B"
+        }
+      ]
+    }
+  ]
+}
