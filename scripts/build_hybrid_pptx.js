@@ -111,6 +111,38 @@ function addTextBox(slide, box, theme) {
   slide.addText(box.text || "", opts);
 }
 
+function addShapeSpec(slide, shape, theme, shapeType) {
+  const type = shapeType[shape.type] || shapeType.rect;
+  const opts = {
+    x: shape.x,
+    y: shape.y,
+    w: shape.w,
+    h: shape.h,
+  };
+
+  if (shape.fillColor) {
+    opts.fill = {
+      color: shape.fillColor,
+      transparency: shape.fillTransparency ?? 0,
+    };
+  } else {
+    opts.fill = { color: theme.backgroundColor || "FFFFFF", transparency: 100 };
+  }
+
+  if (shape.lineColor) {
+    opts.line = {
+      color: shape.lineColor,
+      width: shape.lineWidth || 1,
+      transparency: shape.lineTransparency ?? 0,
+    };
+  } else {
+    opts.line = { color: theme.backgroundColor || "FFFFFF", transparency: 100 };
+  }
+
+  if (shape.rotate) opts.rotate = shape.rotate;
+  slide.addShape(type, opts);
+}
+
 function addSlideNumber(slide, index, width, height, theme) {
   slide.addText(String(index).padStart(2, "0"), {
     x: width - 0.85,
@@ -151,6 +183,10 @@ async function main() {
     const slide = pres.addSlide();
     const hasBg = addBackgroundImage(slide, slideSpec.backgroundImage, size.width, size.height);
     if (!hasBg) addFallbackBackground(slide, size.width, size.height, theme, pres.ShapeType);
+
+    for (const shape of slideSpec.shapes || []) {
+      addShapeSpec(slide, shape, theme, pres.ShapeType);
+    }
 
     for (const box of slideSpec.textBoxes || []) {
       addTextBox(slide, box, theme);
