@@ -16,18 +16,18 @@ Claude Codeを進行役にして、ChatGPT系プラグイン/画像生成エー�
 
 ## 実行モデル
 
-Claude Codeが全体のオーケストレーターとして動く。ChatGPT系プラグイン/画像生成エージェントは、画像生成や独立した目視QAが必要な場面で呼び出す。
+Claude Codeが全体のオーケストレーターとして動く。画像生成は原則として gpt-image-2 を使う。ChatGPT系プラグイン/画像生成エージェントは、画像生成や独立した目視QAが必要な場面で呼び出す。
 
 | 役割 | 担当 |
 |---|---|
 | ユーザー要件の整理 | Claude Code |
 | スライド構成・画像プロンプト設計 | Claude Code |
-| PNG画像生成 | ChatGPT系プラグイン/画像生成エージェント |
+| PNG画像生成 | gpt-image-2対応のChatGPT系プラグイン/画像生成エージェント |
 | 枚数・解像度・欠番などの機械検証 | Claude Code |
 | 代表スライドの目視QA | Claude Code、必要ならChatGPT系プラグイン/別エージェント |
 | PPTX組版 | Claude Codeのローカルスクリプト |
 
-プラグインの実名や呼び出し方法は環境ごとに異なるため、Skill内では「利用可能なChatGPT系プラグイン/画像生成エージェント」として扱う。プラグインが使えない場合は、Claude Codeが `prompts.md` と生成依頼Briefを作り、ユーザーに手動生成へ渡せる状態にする。
+プラグインの実名や呼び出し方法は環境ごとに異なるため、Skill内では「gpt-image-2対応のChatGPT系プラグイン/画像生成エージェント」として扱う。プラグインが使えない場合は、Claude Codeが `prompts.md` と生成依頼Briefを作り、ユーザーに手動生成へ渡せる状態にする。OpenAI APIを直接使う場合は、`scripts/generate_images.js` が常に `gpt-image-2` を使う。
 
 ## アーキテクチャ: 4フェーズ
 
@@ -113,7 +113,7 @@ npm run build:hybrid -- --spec output/hybrid_deck.json --out output/hybrid_deck.
 
 画像生成モデルには毎回このデザイン方針を先頭に付ける。スクリプト側に配色や見た目をハードコードして、案件ごとのプロンプトと矛盾させない。
 
-## フェーズ2: 生成（ChatGPTプラグイン呼び出し・バッチ分割が必須）
+## フェーズ2: 生成（gpt-image-2指定・バッチ分割が必須）
 
 **学び（実運用で実際に発生した失敗）**: 画像生成を担うAIエージェントに30枚超を1回のリクエストにまとめると、接続が長時間化しタイムアウト・切断が起きやすい。
 
@@ -121,6 +121,7 @@ npm run build:hybrid -- --spec output/hybrid_deck.json --out output/hybrid_deck.
 
 初回の依頼（Brief）には以下を明記する：
 - 出力先ディレクトリ
+- 使用モデル: gpt-image-2
 - 解像度・quality（例: 1536x1024, high, PNG）
 - 「全スライド共通スタイル」を必ず先頭に付与すること
 - 崩れた場合の再生成上限（例: 1枚あたり最大2回、それでもダメなら最良版を保存し申し送り）
@@ -137,7 +138,7 @@ npm run generate:dry-run
 npm run generate:images -- output/prompts.md output/png
 ```
 
-`scripts/generate_images.js` は `## slide_01_xxx.png` 形式のセクションを読み取り、`1536x1024` / `high` / PNGで順番に生成する。
+`scripts/generate_images.js` は `## slide_01_xxx.png` 形式のセクションを読み取り、`gpt-image-2` / `1536x1024` / `high` / PNGで順番に生成する。モデルはスクリプト内で固定し、案件ごとに変更しない。
 
 ## フェーズ3: 検収
 
@@ -159,7 +160,7 @@ npm run validate:pngs -- output/png --expected <スライド枚数> --width 1536
 
 ## フェーズ4: 組版（PPTX化・重要な落とし穴あり）
 
-**学び（実運用で実際に発生した失敗）**: gpt-image-1系の出力は多くの場合 **1536x1024 = 3:2比率**であり、**16:9ではない**。16:9キャンバスに `cover` フィットで配置すると上下がクロップされ、スライド下部に焼き込まれたバナーやまとめ文が切れる。
+**学び（実運用で実際に発生した失敗）**: 画像生成の出力比率と最終スライド比率が食い違うことがある。16:9キャンバスに `cover` フィットで配置すると上下がクロップされ、スライド下部に焼き込まれたバナーやまとめ文が切れる。
 
 → `scripts/build_pptx.js` は画像の実ピクセル比率を自動検出し、**その比率のままカスタムレイアウトを作ってクロップなしで全面配置**する。
 

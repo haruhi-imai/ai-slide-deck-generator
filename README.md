@@ -6,7 +6,7 @@
 
 ## これは何か
 
-- Claude Codeが進行役になり、ChatGPT系プラグイン/画像生成エージェントを呼び出して画像生成を進めるSkill
+- Claude Codeが進行役になり、gpt-image-2対応のChatGPT系プラグイン/画像生成エージェントを呼び出して画像生成を進めるSkill
 - スライド1枚＝画像1枚として、タイトル・本文・図解・キャラクターをすべて画像生成AIに焼き込ませる方式
 - 配色・トーン・装飾量・キャラクター有無などの見た目は、案件ごとのプロンプト内の「デザイン方針」で決める
 - 大量生成時にありがちな2つの事故を踏まえた手順とスクリプトを用意している
@@ -32,9 +32,9 @@ clone後、Claude Codeのセッションで「スライドを画像で作って�
 | 役割 | 担当 |
 |---|---|
 | 要件整理、構成、プロンプト設計、検収、PPTX化 | Claude Code |
-| PNG画像生成、必要に応じた独立目視QA | ChatGPT系プラグイン/画像生成エージェント |
+| PNG画像生成、必要に応じた独立目視QA | gpt-image-2対応のChatGPT系プラグイン/画像生成エージェント |
 
-プラグイン名や呼び出し方法は利用環境に合わせる。使えるプラグインがない場合でも、Claude Codeは `prompts.md` と生成依頼Briefを作成し、手動生成へ渡せる状態にする。
+プラグイン名や呼び出し方法は利用環境に合わせる。使えるプラグインがない場合でも、Claude Codeは `prompts.md` と生成依頼Briefを作成し、手動生成へ渡せる状態にする。OpenAI APIを直接使う場合は、`scripts/generate_images.js` が常に `gpt-image-2` を使う。
 
 ## 手動で使う場合（Claude Code以外）
 
@@ -48,7 +48,7 @@ npm run build:hybrid -- --spec templates/hybrid_deck_template.json --out output/
 画像フルブリード方式を使う場合：
 
 1. `templates/image_prompts_template.md` をコピーし、スライド構成に合わせてプロンプトを埋める
-2. 好きな画像生成AI（ChatGPT系プラグイン、gpt-image-1系など）で、共通スタイルブロックを冒頭に付けてPNGを生成する。大量生成時は一度に投げすぎず9〜11枚程度に分割する。OpenAI APIを直接使う場合は `scripts/generate_images.js` も使える
+2. gpt-image-2対応の画像生成AI（ChatGPT系プラグイン、OpenAI APIなど）で、共通スタイルブロックを冒頭に付けてPNGを生成する。大量生成時は一度に投げすぎず9〜11枚程度に分割する。OpenAI APIを直接使う場合は `scripts/generate_images.js` を使う
 3. 生成したPNGを解像度・枚数・目視で検収する
 4. `scripts/build_pptx.js` でPPTX化する：
 

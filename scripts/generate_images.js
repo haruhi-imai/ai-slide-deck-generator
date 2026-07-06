@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * generate_images.js — prompts.md から gpt-image-1 PNG を生成するスクリプト
+ * generate_images.js — prompts.md から gpt-image-2 PNGを生成するスクリプト
  *
  * 使い方:
  *   node scripts/generate_images.js [prompts.md] [output/png] [--dry-run]
@@ -10,7 +10,6 @@
  *
  * 環境変数:
  *   OPENAI_API_KEY       必須
- *   OPENAI_IMAGE_MODEL   任意。既定値: gpt-image-1
  */
 
 require("dotenv").config();
@@ -18,6 +17,10 @@ require("dotenv").config();
 const fs = require("fs/promises");
 const path = require("path");
 const OpenAI = require("openai");
+
+const IMAGE_MODEL = "gpt-image-2";
+const IMAGE_SIZE = "1536x1024";
+const IMAGE_QUALITY = "high";
 
 function extractFencedBlock(text) {
   const match = text.match(/```(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)```/);
@@ -99,10 +102,10 @@ function createClient() {
 
 async function generateImage(client, prompt, outputPath) {
   const result = await client.images.generate({
-    model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-1",
+    model: IMAGE_MODEL,
     prompt,
-    size: "1536x1024",
-    quality: "high",
+    size: IMAGE_SIZE,
+    quality: IMAGE_QUALITY,
     output_format: "png",
   });
 
@@ -130,6 +133,8 @@ async function main() {
 
   console.log(`テンプレート: ${templatePath}`);
   console.log(`出力先: ${outputDir}`);
+  console.log(`画像モデル: ${IMAGE_MODEL}`);
+  console.log(`解像度/品質: ${IMAGE_SIZE} / ${IMAGE_QUALITY}`);
   console.log(`スライド数: ${slides.length}`);
 
   if (dryRun) {
