@@ -1,0 +1,44 @@
+import Link from 'next/link'
+import { TEMPLATES } from '@/lib/templates'
+
+export default function Home() {
+  return (
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-8 px-6 py-16">
+      <div>
+        <p className="text-sm font-semibold text-indigo-600">ai-slide-deck-generator</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight">
+          資料を、1枚完結型イラストスライドのPPTXに
+        </h1>
+        <p className="mt-3 text-zinc-600">
+          用途（研修・プレゼン・企画書）に合わせたデザインで、資料からスライド生成プロンプトを
+          自動作成し、PPTXとしてダウンロードできます。
+        </p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        {TEMPLATES.map((t) => (
+          <div key={t.id} className="rounded-xl border border-zinc-200 p-4">
+            <div className="mb-2 flex gap-1">
+              {t.paletteHex.map((hex) => (
+                <span key={hex} className="h-3 w-3 rounded-full" style={{ backgroundColor: hex }} />
+              ))}
+            </div>
+            <p className="font-semibold">{t.label}</p>
+            <p className="mt-1 text-xs text-zinc-500">{t.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <Link
+        href="/new"
+        className="self-start rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+      >
+        スライドを作成する →
+      </Link>
+
+      <p className="text-xs text-zinc-400">
+        現在、画像生成AI呼び出しはプレースホルダーです（骨組みのみ）。実際のgpt-image-1等の接続は今後対応予定です。
+      </p>
+    </div>
+  )
+}
