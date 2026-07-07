@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ai-slide-deck-generator web
 
-## Getting Started
+Next.js版のスライド生成ウィザードです。
 
-First, run the development server:
+用途を選び、資料テキストまたはPDFを入力し、スライド生成プロンプトを確認してから画像とPPTXを作成します。
+
+## 起動
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+ブラウザで開きます。
+
+```text
+http://localhost:3000
+```
+
+## 画像生成モード
+
+このWebアプリは2つのモードで動きます。
+
+| モード | 条件 | 内容 |
+|---|---|---|
+| プレースホルダー | デフォルト | APIキーなしで画面遷移とPPTX生成を確認 |
+| OpenAI | `IMAGE_GENERATOR_PROVIDER=openai` | `gpt-image-2` で実画像を生成 |
+
+## APIキーなしで確認する
+
+何も設定しなければ、プレースホルダー画像で動きます。
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 自分だけgpt-image-2を使う
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`web/.env.local` を作成します。このファイルはgit管理しません。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+IMAGE_GENERATOR_PROVIDER=openai
+OPENAI_API_KEY=sk-your-api-key-here
+```
 
-## Learn More
+その後、開発サーバーを再起動します。
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+この状態で画像生成を実行すると、`gpt-image-2` が呼ばれます。API料金はOpenAI API利用分として発生します。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 注意
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `OPENAI_API_KEY` はチャットやGitHubに貼らないでください。
+- `.env.local` はcommitしないでください。
+- 大量生成前に1〜2枚でテストしてください。
+- 生成画像に重要な日本語テキストを焼き込ませると崩れることがあります。重要文言はPPTXテキスト側で扱う設計が安全です。

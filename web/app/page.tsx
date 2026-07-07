@@ -37,7 +37,8 @@ export default function Home() {
       </Link>
 
       <p className="text-xs text-zinc-400">
-        現在、画像生成AI呼び出しはプレースホルダーです（骨組みのみ）。実際のgpt-image-1等の接続は今後対応予定です。
+        APIキー未設定時はプレースホルダー画像で確認できます。web/.env.localでOpenAI接続を有効にすると、
+        gpt-image-2で実画像を生成できます。
       </p>
     </div>
   )

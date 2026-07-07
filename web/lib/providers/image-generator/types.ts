@@ -13,12 +13,14 @@ export interface GeneratedImage {
   base64: string
   width: number
   height: number
+  providerId: string
+  model?: string
 }
 
 /**
  * An ImageGeneratorProvider renders an actual raster image from a prompt. Unlike
  * PromptWriterProvider, this role can ONLY be implemented by an image-diffusion model
- * (e.g. gpt-image-1) — Claude and ChatGPT are text models and cannot fill this role.
+ * (e.g. gpt-image-2) — Claude and ChatGPT are text models and cannot fill this role.
  */
 export interface ImageGeneratorProvider {
   id: string

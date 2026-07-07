@@ -177,8 +177,8 @@ export default function NewDeckPage() {
         <section className="flex flex-col gap-4">
           <h2 className="font-semibold">5. 完了</h2>
           <p className="text-sm text-zinc-600">
-            PPTXのダウンロードが始まりました。画像はまだプレースホルダーのため、実運用では
-            画像生成AIを接続した後にこの手順をやり直してください。
+            PPTXのダウンロードが始まりました。プレースホルダー画像で作成した場合は、
+            web/.env.localでOpenAI接続を有効にするとgpt-image-2画像で再生成できます。
           </p>
           <button
             type="button"

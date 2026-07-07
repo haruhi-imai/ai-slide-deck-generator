@@ -1,6 +1,6 @@
 // Ported from ../../../scripts/build_pptx.js. Same aspect-ratio auto-detection +
-// full-bleed layout approach (see that file's header comment for the "why": gpt-image-1
-// style output is usually 3:2, not 16:9, and forcing a 16:9 canvas crops baked-in text).
+// full-bleed layout approach. Generated image ratios can differ from the final slide
+// ratio, and forcing a 16:9 canvas can crop baked-in text.
 // Keep SLIDE_W, the 2% mismatch threshold, and the "AUTO_RATIO" layout name in sync with
 // the CLI script if either changes — this file duplicates rather than shares that logic
 // because the CLI is a zero-local-dep script reading files from disk, while this runs in
