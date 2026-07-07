@@ -80,6 +80,26 @@ NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
   --title "プレゼンタイトル"
 ```
 
+### 代替ルート: 編集可能PPTX直組み
+
+企業説明・事実紹介・採用説明など、**文字の正確性や後編集性が画像表現より重要**な資料では、PNGフルブリード方式にこだわらず `pptxgenjs` で図形・テキストを直接組む。
+
+使う条件：
+- 画像生成AIが未接続、または日本語文字崩れのリスクを避けたい
+- 数値・固有名詞・出典URLを正確に入れたい
+- PowerPoint/Keynote上でユーザーが後から文言や図形を編集したい
+
+推奨配置：
+```text
+output/<project_slug>/
+  build_<project_slug>.js
+  <project_slug>.pptx
+  README.md              # 参照元、作成日、注意点
+  <project_slug>.pptx.png # 任意。Quick Look等の表紙プレビュー
+```
+
+このルートでも、PPTXを再生成できるスクリプトを残し、参照元・作成日・非公式資料である旨をREADMEまたは出典スライドに残す。
+
 ## フェーズ5: QAレポート（必須）
 
 `scripts/qa_report.js` で、提出前の確認結果をMarkdownとして残す。
@@ -118,6 +138,23 @@ pdftoppm -jpeg -r 100 output.pdf slide
 
 （macOSでLibreOfficeが `soffice` コマンドとしてPATHに無い場合は `/Applications/LibreOffice.app/Contents/MacOS/soffice` を直接呼ぶか、`brew install --cask libreoffice` 後にシンボリックリンクを作る）
 
+### 軽量PPTXチェック（最低限）
+
+LibreOffice/Popplerが無い環境でも、最低限以下を実行する：
+
+```bash
+file output.pptx
+unzip -l output.pptx | rg 'ppt/slides/slide[0-9]+.xml'
+```
+
+macOSなら表紙レンダリング確認としてQuick Lookサムネイルも使える：
+
+```bash
+qlmanage -t -s 1600 -o /path/to/outdir output.pptx
+```
+
+PDF変換QAができない場合は、最終報告やQAメモに「PDF変換による全スライド目視QAは未実施」と明記する。
+
 ## 出力形式の使い分け
 
 - **PPTX**（本Skillの標準出力）: PowerPoint/Keynoteどちらでも開ける。編集・上書き前提ならこれ
@@ -125,5 +162,7 @@ pdftoppm -jpeg -r 100 output.pdf slide
 
 ## 既知の注意点
 
+- 実在企業・人物・製品・市場情報を扱う資料では、売上高、社員数、CEO、拠点数、規制、価格などが変わる。必ず公式サイト・決算資料・一次情報を確認し、確認日と参照元を成果物に残す
+- 企業ロゴ、ブランドカラー、商標、公式写真を使う場合は利用許可・利用条件を確認する。非公式サンプルなら、その旨を表紙・出典スライド・READMEのいずれかに明記する
 - 画像生成はモデルの気まぐれで表セル内の細かい文字が崩れることがある。致命的でなければ許容し、口頭補足に任せる運用でよい
 - 大量生成・大容量ファイル（PPTX/PDFが数十MB）をgit管理する場合は、GitHubの単体100MB上限とLFS推奨50MB超の警告に注意。生成物自体は`.gitignore`対象にし、このリポジトリにはロジックだけを残す運用を推奨
