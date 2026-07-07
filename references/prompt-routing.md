@@ -2,19 +2,24 @@
 
 Use this reference during phase 0 brief analysis. The goal is to predict the right production route before generating assets.
 
+Hard requirements:
+- If the deck is about a real company, organization, product, or person, research official/current sources before planning slide content. Do not rely on memory for facts.
+- The final deck must use image2/gpt-image-2 image generation. If exact text and citations are required, choose `hybrid`: generate visual assets with image2/gpt-image-2 and place verified text in editable PPTX elements.
+- Do not silently replace image2/gpt-image-2 with PPTX-only shapes, hand-made SVGs, or a text-only deck. If image2/gpt-image-2 is unavailable, report the blocker.
+
 ## Output Routes
 
 | Route | Use when | Avoid when |
 |---|---|---|
 | `image-full-bleed` | The deck needs rich illustration, a training-story feel, characters, metaphors, or a cohesive visual world. Text is short and tolerant of minor rendering variation. | The deck has many exact numbers, legal/financial facts, dense tables, long quotes, or must be edited later. |
-| `editable-pptx` | Exact Japanese text, company names, URLs, figures, citations, and post-editing matter more than illustration. Good for company profiles, recruiting explainers, investor-style summaries, and factual briefings. | The user explicitly wants baked-in visual slides or a highly illustrated style. |
-| `hybrid` | Visual impact is useful, but text must remain editable. Generate backgrounds, diagrams, or hero imagery with little/no text, then place important text in PPTX. | The user wants every slide to be a single image, or the visual does not add value. |
+| `editable-pptx` | Draft skeletons only, or internal planning artifacts where final rendering is not being produced. | Final user-facing decks, because final decks must include image2/gpt-image-2 output. |
+| `hybrid` | Visual impact is useful, but text must remain editable. Generate backgrounds, diagrams, or hero imagery with little/no text via image2/gpt-image-2, then place important text in PPTX. Best for company profiles, recruiting explainers, investor-style summaries, and factual briefings. | The user wants every slide to be a single image, or image2/gpt-image-2 is unavailable. |
 
 Default conservatively:
-- Real company / product / person / market / law / pricing -> `editable-pptx` or `hybrid`
+- Real company / product / person / market / law / pricing -> `hybrid`
 - Training / concept explanation / workshop / onboarding -> `image-full-bleed`
 - Sales or external proposal -> `hybrid` unless all text is simple
-- Unknown and text-heavy -> `editable-pptx`
+- Unknown and text-heavy -> `hybrid`
 
 ## Brief Analysis Checklist
 
@@ -27,6 +32,8 @@ Extract or infer:
 - `route`: `image-full-bleed`, `editable-pptx`, or `hybrid`
 - `fact_check_required`: true if current or factual external data matters
 - `source_policy`: official sources, user-provided files, or no external facts
+- `research_required`: true if a real company, organization, product, person, current statistic, or market claim appears
+- `image2_required`: always true for final deck production
 - `visual_style`: brand-like, flat illustration, editorial, operational dashboard, etc.
 - `risk_flags`: text-heavy, dense table, brand/logo, current facts, legal/medical/financial, public release
 
@@ -38,6 +45,12 @@ Do not invent facts. Verify these from user-provided material or primary/officia
 - Awards, rankings, market share, customer counts, case studies
 - Brand assets, logos, official photos, and trademark usage
 
+For company decks, collect a small research note before designing:
+- Official company overview/profile page
+- Latest annual report, results release, or investor materials when figures are used
+- Local/regional official page when the slide mentions a country office
+- URL and access/confirmation date for every fact that appears on slides
+
 It is acceptable to predict:
 - Slide count and sequence
 - Visual metaphor and diagram type
@@ -48,9 +61,9 @@ It is acceptable to predict:
 ## Route Examples
 
 User asks: "accentureの企業説明のスライドを作って"
-- Route: `editable-pptx`
-- Why: real company, current facts, exact numbers, citations, post-editing likely
-- Required: official source lookup, source slide or README, non-official sample note
+- Route: `hybrid`
+- Why: real company, current facts, exact numbers, citations, post-editing likely, but final deck must use image2/gpt-image-2
+- Required: official source lookup, image2/gpt-image-2 visual assets, editable verified text, source slide or README, non-official sample note
 
 User asks: "新入社員向けに心理的安全性の研修スライドをイラストで"
 - Route: `image-full-bleed`

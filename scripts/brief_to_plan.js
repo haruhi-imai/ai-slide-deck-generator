@@ -72,11 +72,11 @@ function inferRoute(brief) {
   ]);
   const illustration = includesAny(brief, ["イラスト", "画像", "絵", "漫画", "研修", "ワークショップ"]);
   const external = includesAny(brief, ["営業", "提案", "社外", "顧客"]);
-  if (factHeavy) return "editable-pptx";
+  if (factHeavy) return "hybrid";
   if (external && illustration) return "hybrid";
   if (external) return "hybrid";
   if (illustration) return "image-full-bleed";
-  return "editable-pptx";
+  return "hybrid";
 }
 
 function inferRisks(brief, route) {
@@ -87,13 +87,17 @@ function inferRisks(brief, route) {
   if (includesAny(brief, ["社外", "公開", "顧客", "提案"])) risks.push("external-release");
   if (includesAny(brief, ["法律", "規制", "金融", "医療", "投資"])) risks.push("legal-financial-medical");
   if (includesAny(brief, ["詳細", "長文", "引用"])) risks.push("text-heavy");
-  if (route === "editable-pptx") risks.push("needs-post-editing");
+  if (route === "hybrid") risks.push("needs-post-editing");
   return [...new Set(risks)];
 }
 
 function inferTitle(brief, explicitTitle) {
   if (explicitTitle) return explicitTitle;
-  const cleaned = brief.replace(/を?作って.*$/, "").replace(/スライド|資料|PPTX|pptx/g, "").trim();
+  const cleaned = brief
+    .replace(/を?作って.*$/, "")
+    .replace(/スライド|資料|PPTX|pptx/g, "")
+    .replace(/の+$/g, "")
+    .trim();
   if (cleaned) return cleaned;
   return "スライドデッキ";
 }
@@ -108,6 +112,8 @@ function makeSlide(id, title, message, route, visualType, requiredText, factChec
     required_text: requiredText,
     facts: [],
     fact_check: factCheck,
+    image2_required: true,
+    image2_visual_role: route === "image-full-bleed" ? "full-slide" : "background-or-hero-visual",
     risk_flags: riskFlags,
     qa_notes: qaNotes,
   };
@@ -133,8 +139,12 @@ function buildSlides(planTitle, route, factCheckRequired, requestedCount, global
     const id = `slide_${String(i + 1).padStart(2, "0")}_${slugify(slug)}`;
     const requiredText = i === 0 ? [planTitle, title] : [title, message];
     const qaNotes = factCheckRequired
-      ? ["事実・数値・固有名詞は生成前に公式情報で確認する", "出典をREADMEまたは出典スライドに残す"]
-      : ["文字量を抑え、1スライド1メッセージにする"];
+      ? [
+          "事実・数値・固有名詞は生成前に公式情報で確認する",
+          "出典をREADMEまたは出典スライドに残す",
+          "image2/gpt-image-2は背景・主役ビジュアル・簡潔な図解素材に使い、正確な文字はPPTX側で重ねる",
+        ]
+      : ["文字量を抑え、1スライド1メッセージにする", "image2/gpt-image-2でスライド画像または主要ビジュアルを生成する"];
     return makeSlide(id, title, message, route, visualType, requiredText, factCheck, globalRisks, qaNotes);
   });
 }
@@ -154,9 +164,11 @@ function buildPlan(args) {
     tone: includesAny(brief, ["経営", "社外", "提案"]) ? "formal" : "clear and practical",
     route,
     fact_check_required: factCheckRequired,
+    research_required: factCheckRequired,
+    image2_required: true,
     source_policy: factCheckRequired ? "official-sources" : "no-external-facts",
     expected_count: args.count || (factCheckRequired ? 8 : 6),
-    visual_style: route === "image-full-bleed" ? "cohesive illustrated slide images" : "clean editable business presentation",
+    visual_style: route === "image-full-bleed" ? "cohesive illustrated slide images" : "image2-generated visuals with editable verified PPTX text",
     risk_flags: riskFlags,
     sources: [],
     slides: buildSlides(title, route, factCheckRequired, args.count, riskFlags),

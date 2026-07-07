@@ -9,6 +9,8 @@
     "purpose",
     "route",
     "fact_check_required",
+    "research_required",
+    "image2_required",
     "source_policy",
     "slides"
   ],
@@ -31,6 +33,13 @@
     },
     "fact_check_required": {
       "type": "boolean"
+    },
+    "research_required": {
+      "type": "boolean"
+    },
+    "image2_required": {
+      "type": "boolean",
+      "const": true
     },
     "source_policy": {
       "type": "string",
@@ -92,6 +101,8 @@
           "visual_type",
           "required_text",
           "fact_check",
+          "image2_required",
+          "image2_visual_role",
           "risk_flags",
           "qa_notes"
         ],
@@ -152,6 +163,14 @@
           "fact_check": {
             "type": "string",
             "enum": ["required", "not-required", "completed", "blocked"]
+          },
+          "image2_required": {
+            "type": "boolean",
+            "const": true
+          },
+          "image2_visual_role": {
+            "type": "string",
+            "enum": ["full-slide", "background-or-hero-visual", "diagram-asset", "icon-set", "texture-or-motif"]
           },
           "risk_flags": {
             "type": "array",

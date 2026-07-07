@@ -1,6 +1,6 @@
 # GPT Image 2 Prompting For Slides
 
-Use this reference when the selected route includes OpenAI GPT Image generation. Model availability and API shape can change; verify official OpenAI docs when implementation details matter.
+Use this reference whenever a slide deck is produced. Final decks must include image2/gpt-image-2-generated visuals. Model availability and API shape can change; verify official OpenAI docs when implementation details matter.
 
 As of the 2026-07-07 check, OpenAI's image generation guide describes the Image API for direct image generation/editing and the Responses API image generation tool for conversational or multi-step editable image workflows. The cookbook prompting guide presents `gpt-image-2` as the most capable GPT Image model and highlights strong text rendering, structured visuals, style control, and production workflows.
 
@@ -15,6 +15,8 @@ Use Responses API image generation when:
 - You need conversational iteration
 - You need multi-turn edits from previous images
 - Inputs include existing image file IDs or a broader multimodal context
+
+If image2/gpt-image-2 is unavailable, stop and report the blocker instead of producing a final PPTX with only PPTX shapes or text.
 
 ## Prompt Compiler
 
@@ -44,7 +46,7 @@ Rules:
 - For slide 2 and later, explicitly say: "Use slide 1 as the design reference; preserve the same visual system, margins, typography hierarchy, color palette, motif style, and footer/header placement."
 - Put exact Japanese text in `Required visible text`.
 - Use short text. Prefer 1 title, 2-4 labels, and 1 bottom takeaway.
-- For dense content, switch to `editable-pptx` or `hybrid`.
+- For dense content, switch to `hybrid`: generate image2/gpt-image-2 backgrounds or simple visual assets, then put dense text in editable PPTX elements.
 - Specify composition spatially: left/right, top/bottom, hero object, cards, timeline, flow, matrix.
 - Repeat the shared style block at the top of every prompt.
 - State that text accuracy and readability are critical.
@@ -85,12 +87,12 @@ Before generation, flag these risks:
 
 | Risk | Symptom | Better route |
 |---|---|---|
-| Too much exact text | Long paragraphs, quotes, tables | `editable-pptx` |
-| Factual claims | Revenue, employee counts, legal/regulatory statements | `editable-pptx` or `hybrid` |
-| Brand assets | Logos, official photos, trademarks | `editable-pptx` or user-provided assets |
+| Too much exact text | Long paragraphs, quotes, tables | `hybrid` |
+| Factual claims | Revenue, employee counts, legal/regulatory statements | `hybrid` |
+| Brand assets | Logos, official photos, trademarks | `hybrid` with user-provided or officially permitted assets |
 | Dense diagram | Many nodes/arrows/labels | `hybrid` |
-| Spreadsheet/table | Many cells or small numbers | `editable-pptx` |
-| External release | Needs citations and review | `editable-pptx` or `hybrid` |
+| Spreadsheet/table | Many cells or small numbers | `hybrid` |
+| External release | Needs citations and review | `hybrid` |
 
 ## Reference Slide Workflow
 
@@ -119,6 +121,7 @@ For factual decks, prefer:
 - Generate background, hero visual, simple icon scene, or visual metaphor with little/no text
 - Add title, facts, citations, labels, and charts as PPTX text/shapes
 - Keep source notes in README or a source slide
+- Keep the generated image files and prompts in the output folder when possible so the deck can be rebuilt.
 
 ## Regeneration Policy
 
@@ -126,4 +129,4 @@ When a slide fails:
 1. Identify the failure type: text, layout, crop, style drift, factual/brand risk, image artifact.
 2. Simplify the prompt before retrying.
 3. Regenerate at most twice per slide unless the user asks for more.
-4. If text remains unreliable, switch to `hybrid` or `editable-pptx`.
+4. If text remains unreliable, switch to `hybrid` and place important text as editable PPTX elements.
