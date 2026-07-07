@@ -14,16 +14,17 @@ metadata:
 - 「研修スライドを画像で作って」「イラストで説明資料を」といった、箇条書き構成をビジュアルスライドに変換する依頼
 - 最終成果物としてPPTX/Keynote/PDFのいずれかを求められたとき
 
-## アーキテクチャ: 4フェーズ
+## アーキテクチャ: 5フェーズ
 
 | フェーズ | 内容 |
 |---|---|
 | 1. 設計 | 構成（Markdown箇条書き等）→ スライド1枚ごとの画像生成プロンプト集を作成 |
 | 2. 生成 | 画像生成AI（gpt-image-1系など）でPNGを一括生成 |
 | 3. 検収 | 全件の解像度・サイズ機械検証＋サンプル目視、必要なら全数目視QA |
-| 4. 組版 | `scripts/build_pptx.js` でPPTX化、最終ビジュアルQA |
+| 4. 組版 | `scripts/build_pptx.js` でPPTX化 |
+| 5. QA | `scripts/qa_report.js` で機械チェック＋目視チェックリストをMarkdown化 |
 
-画像生成の実行主体はどれでもよい（Codex CLI/MCP、他社の画像生成API、手動生成など）。本Skillが担うのはプロンプト設計・検収・PPTX組版の部分。
+画像生成の実行主体はどれでもよい（Codex CLI/MCP、他社の画像生成API、手動生成など）。本Skillが担うのはプロンプト設計・検収・PPTX組版・QA記録の部分。
 
 ## フェーズ1: 設計（プロンプト集の作り方）
 
@@ -79,7 +80,32 @@ NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
   --title "プレゼンタイトル"
 ```
 
-### 組版後のQA（必須）
+## フェーズ5: QAレポート（必須）
+
+`scripts/qa_report.js` で、提出前の確認結果をMarkdownとして残す。
+
+```bash
+node scripts/qa_report.js \
+  --dir "/path/to/png" \
+  --pptx "/path/to/output.pptx" \
+  --out "/path/to/qa_report.md" \
+  --pattern "slide_*.png" \
+  --title "プレゼンタイトル" \
+  --audience "社外向け" \
+  --expected-count 8
+```
+
+レポートに含まれるもの：
+- 総合判定（提出候補 / 要確認 / 再生成・修正必須）
+- PNG枚数、画像比率、ファイル名重複、連番欠番、ファイルサイズ外れ値
+- PPTXファイル存在・形式チェック
+- 文字可読性、内容一致、論理構成、社外公開リスク、ブランド/ロゴ、画像破綻、一貫性の目視チェックリスト
+- スライド別のレビュー記録欄
+- 最終判断ログ
+
+機械チェックが全て通っても、`--visual-reviewed` を付けない限り総合判定は「目視QA待ち」になる。社外提出前に人間または別エージェントで目視確認し、必要なら `--visual-reviewed` 付きでレポートを再生成する。
+
+### 組版後の追加ビジュアルQA（推奨）
 
 1. python-pptx等で機械検証（画像1枚のみ・位置ズレなしを全スライドで確認）
 2. LibreOfficeでPDF変換 → `pdftoppm` でJPEG化

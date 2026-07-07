@@ -1,6 +1,6 @@
 # ai-slide-deck-generator
 
-1枚完結型のイラストスライド（研修資料・説明資料など）を、**設計 → AI画像バッチ生成 → 検収 → PPTX/Keynote互換ファイル化**の4フェーズで作るワークフローと、それをClaude Codeで自動実行するためのSkill定義。
+1枚完結型のイラストスライド（研修資料・説明資料など）を、**設計 → AI画像バッチ生成 → 検収 → PPTX/Keynote互換ファイル化 → QAレポート化**の5フェーズで作るワークフローと、それをClaude Codeで自動実行するためのSkill定義。
 
 日本語ビジネス研修スライド（39枚規模）で実証済み。詳細な手順・実運用で得た落とし穴は [SKILL.md](SKILL.md) を参照。
 
@@ -42,6 +42,21 @@ NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
   --title "プレゼンタイトル"
 ```
 
+5. `scripts/qa_report.js` で提出前QAレポートを作る：
+
+```bash
+node scripts/qa_report.js \
+  --dir "/path/to/png" \
+  --pptx "/path/to/output.pptx" \
+  --out "/path/to/qa_report.md" \
+  --pattern "slide_*.png" \
+  --title "プレゼンタイトル" \
+  --audience "社外向け" \
+  --expected-count 8
+```
+
+QAレポートには、PNG枚数・画像比率・欠番・ファイルサイズ・PPTX存在確認などの機械チェックと、文字可読性・内容一致・社外公開リスクなどの目視チェックリストが出力される。機械チェックが通っても、`--visual-reviewed` を付けない限り総合判定は「目視QA待ち」になる。
+
 ## 依存関係
 
 - Node.js（`build_pptx.js`実行用）
@@ -56,7 +71,8 @@ NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
 ├── SKILL.md                          # Claude Codeが読むスキル定義（手順の正本）
 ├── README.md                         # このファイル
 ├── scripts/
-│   └── build_pptx.js                 # PNG群→PPTX組版スクリプト（画像比率自動検出）
+│   ├── build_pptx.js                 # PNG群→PPTX組版スクリプト（画像比率自動検出）
+│   └── qa_report.js                  # PNG/PPTXの提出前QAレポート生成
 └── templates/
     └── image_prompts_template.md     # プロンプト集の雛形
 ```
