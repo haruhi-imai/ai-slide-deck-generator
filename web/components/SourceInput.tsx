@@ -1,5 +1,6 @@
 'use client'
 
+import { SOURCE_DRAFT_TEMPLATES } from '@/lib/source-draft-templates'
 import type { SourceMode } from '@/types/wizard'
 
 interface Props {
@@ -30,7 +31,7 @@ export function SourceInput({
           type="button"
           onClick={() => onModeChange('paste')}
           className={`rounded-full px-4 py-1.5 text-sm border cursor-pointer ${
-            mode === 'paste' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-zinc-200 text-zinc-600'
+            mode === 'paste' ? 'border-zinc-950 bg-zinc-950 text-white' : 'border-zinc-200 text-zinc-600'
           }`}
         >
           テキストを貼り付け
@@ -39,12 +40,44 @@ export function SourceInput({
           type="button"
           onClick={() => onModeChange('pdf')}
           className={`rounded-full px-4 py-1.5 text-sm border cursor-pointer ${
-            mode === 'pdf' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-zinc-200 text-zinc-600'
+            mode === 'pdf' ? 'border-zinc-950 bg-zinc-950 text-white' : 'border-zinc-200 text-zinc-600'
           }`}
         >
           PDFをアップロード
         </button>
       </div>
+
+      {mode === 'paste' ? (
+        <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-zinc-900">下書きテンプレート</p>
+              <p className="text-xs text-zinc-500">選ぶと入力欄に穴埋め用の雛形が入ります。</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onTextChange('')}
+              disabled={loading || sourceText.length === 0}
+              className="self-start rounded-full border border-zinc-300 px-3 py-1 text-xs text-zinc-500 disabled:opacity-40 sm:self-auto"
+            >
+              クリア
+            </button>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {SOURCE_DRAFT_TEMPLATES.map((template) => (
+              <button
+                key={template.id}
+                type="button"
+                onClick={() => onTextChange(template.text)}
+                disabled={loading}
+                className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-950 hover:text-zinc-950 disabled:opacity-40"
+              >
+                {template.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {mode === 'pdf' ? (
         <div className="flex flex-col gap-2">
@@ -84,7 +117,7 @@ export function SourceInput({
         type="button"
         onClick={onSubmit}
         disabled={loading || sourceText.trim().length === 0}
-        className="self-start rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+        className="self-start rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
       >
         {loading ? '生成中…' : '次へ：プロンプトを生成'}
       </button>

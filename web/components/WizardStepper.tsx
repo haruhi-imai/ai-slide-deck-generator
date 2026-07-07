@@ -19,7 +19,7 @@ export function WizardStepper({ current }: { current: WizardStep }) {
             key={step}
             className={`flex items-center gap-2 rounded-full px-3 py-1 border ${
               isCurrent
-                ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-semibold'
+                ? 'border-zinc-950 bg-zinc-950 text-white font-semibold'
                 : isDone
                   ? 'border-zinc-300 text-zinc-400 line-through'
                   : 'border-zinc-200 text-zinc-500'

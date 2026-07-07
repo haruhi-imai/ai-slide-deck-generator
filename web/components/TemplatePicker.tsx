@@ -16,8 +16,8 @@ export function TemplatePicker({ selectedId, onSelect }: Props) {
           key={t.id}
           type="button"
           onClick={() => onSelect(t.id)}
-          className={`relative text-left rounded-xl border p-5 transition hover:shadow-md cursor-pointer ${
-            selectedId === t.id ? 'border-indigo-600 ring-2 ring-indigo-200' : 'border-zinc-200'
+          className={`relative text-left rounded-lg border p-5 transition hover:shadow-md cursor-pointer ${
+            selectedId === t.id ? 'border-zinc-950 ring-2 ring-zinc-200' : 'border-zinc-200'
           }`}
         >
           {selectedId === t.id && (

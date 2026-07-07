@@ -45,7 +45,7 @@ export function PromptReviewList({ prompts, loading, error, onChangePrompt, onGe
         type="button"
         onClick={onGenerateImages}
         disabled={loading || prompts.length === 0}
-        className="self-start rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+        className="self-start rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
       >
         {loading ? '生成中…' : '次へ：画像を生成'}
       </button>

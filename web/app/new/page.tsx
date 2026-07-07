@@ -8,13 +8,13 @@ import { PromptReviewList } from '@/components/PromptReviewList'
 import { GenerateImagesPanel } from '@/components/GenerateImagesPanel'
 import { DownloadPptxButton } from '@/components/DownloadPptxButton'
 import { DeckQaPanel } from '@/components/DeckQaPanel'
-import { MascotNote, TriangleMascot } from '@/components/TriangleMascot'
+import { MascotPeek } from '@/components/TriangleMascot'
 import { initialWizardState, wizardReducer, type WizardStep } from '@/types/wizard'
 
 const stepMascot = {
   1: {
     expression: 'happy',
-    pose: 'wave',
+    pose: 'peek',
     text: 'まずは資料の目的に近いデザインを選びます。ここで全体の色と見せ方が決まります。',
   },
   2: {
@@ -137,12 +137,12 @@ export default function NewDeckPage() {
   const mascot = stepMascot[state.step]
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-10">
-      <div className="flex items-center gap-4 rounded-2xl border border-orange-100 bg-orange-50 px-5 py-4">
-        <TriangleMascot size="sm" expression={mascot.expression} pose={mascot.pose} />
+    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-6 py-10">
+      <div className="relative border-b border-zinc-200 pb-6">
+        <MascotPeek expression={mascot.expression} pose={mascot.pose} className="right-1 top-0" />
         <div>
-          <h1 className="text-2xl font-bold">スライド生成ウィザード</h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <h1 className="text-2xl font-bold text-zinc-950">スライド生成ウィザード</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-500">
             用途を選び、資料を入力すると、1枚完結型イラストスライドのPPTXを生成します。
           </p>
         </div>
@@ -151,20 +151,20 @@ export default function NewDeckPage() {
       <WizardStepper current={state.step} />
 
       {state.step === 1 && (
-        <section className="flex flex-col gap-4">
+        <section className="relative flex flex-col gap-4">
+          <MascotPeek expression="happy" pose="study" className="-right-1 top-8" />
           <h2 className="font-semibold">1. 用途に合わせたデザインを選ぶ</h2>
-          <MascotNote expression="happy" pose="wave">{stepMascot[1].text}</MascotNote>
           <TemplatePicker selectedId={state.templateId} onSelect={(id) => dispatch({ type: 'SELECT_TEMPLATE', templateId: id })} />
         </section>
       )}
 
       {state.step === 2 && (
-        <section className="flex flex-col gap-4">
+        <section className="relative flex flex-col gap-4">
+          <MascotPeek expression="focused" pose="work" className="-right-1 top-8" />
           <button type="button" onClick={() => goBack(1)} className="self-start text-sm text-zinc-500 hover:underline">
             ← 用途選択に戻る
           </button>
           <h2 className="font-semibold">2. 資料を入力する</h2>
-          <MascotNote expression="focused" pose="point">{stepMascot[2].text}</MascotNote>
           <SourceInput
             mode={state.sourceMode}
             sourceText={state.sourceText}
@@ -179,12 +179,12 @@ export default function NewDeckPage() {
       )}
 
       {state.step === 3 && (
-        <section className="flex flex-col gap-4">
+        <section className="relative flex flex-col gap-4">
+          <MascotPeek expression="wink" pose="draw" className="-right-1 top-8" />
           <button type="button" onClick={() => goBack(2)} className="self-start text-sm text-zinc-500 hover:underline">
             ← 資料入力に戻る
           </button>
           <h2 className="font-semibold">3. 生成されたプロンプトを確認・編集する</h2>
-          <MascotNote expression="wink" pose="peek">{stepMascot[3].text}</MascotNote>
           <PromptReviewList
             prompts={state.prompts}
             loading={state.loading}
@@ -196,12 +196,12 @@ export default function NewDeckPage() {
       )}
 
       {state.step === 4 && (
-        <section className="flex flex-col gap-4">
+        <section className="relative flex flex-col gap-4">
+          <MascotPeek expression="worried" pose="check" className="-right-1 top-8" />
           <button type="button" onClick={() => goBack(3)} className="self-start text-sm text-zinc-500 hover:underline">
             ← プロンプト確認に戻る
           </button>
           <h2 className="font-semibold">4. 画像を確認してPPTXを作成する</h2>
-          <MascotNote expression="worried" pose="point">{stepMascot[4].text}</MascotNote>
           <GenerateImagesPanel images={state.images} />
           <DeckQaPanel title={state.title} images={state.images} />
           <DownloadPptxButton
@@ -217,9 +217,9 @@ export default function NewDeckPage() {
       )}
 
       {state.step === 5 && (
-        <section className="flex flex-col gap-4">
+        <section className="relative flex flex-col gap-4">
+          <MascotPeek expression="proud" pose="wave" className="-right-1 top-2" />
           <h2 className="font-semibold">5. 完了</h2>
-          <MascotNote expression="proud" pose="wave">{stepMascot[5].text}</MascotNote>
           <p className="text-sm text-zinc-600">
             PPTXのダウンロードが始まりました。プレースホルダー画像で作成した場合は、
             web/.env.localでOpenAI接続を有効にするとgpt-image-2画像で再生成できます。
