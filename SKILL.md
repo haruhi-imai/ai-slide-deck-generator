@@ -1,6 +1,6 @@
 ---
 name: ai-slide-deck-generator
-description: 研修資料・説明資料・企業説明などのスライドを、ユーザーbriefから用途・対象者・事実確認要否を推定し、会社資料では必ず公式情報を調査し、最終スライドには必ず image2/gpt-image-2 による画像要素を使ってPPTX/Keynote互換ファイル化する。「画像でスライドを作って」「研修資料をイラストスライドにして」「企業説明資料を作って」「会社紹介スライドを作って」「image2/gpt-image-2でスライド画像を生成して」等の依頼で使う。
+description: 研修資料・説明資料・企業説明などのスライドを、ユーザーbriefから用途・対象者・事実確認要否を推定し、会社資料では必ず公式情報を調査し、最終スライドには必ず image2/gpt-image-2 による本格イラストを各スライドへ入れてPPTX/Keynote互換ファイル化する。「画像でスライドを作って」「研修資料をイラストスライドにして」「企業説明資料を作って」「会社紹介スライドを作って」「ガチイラスト入りで」「image2/gpt-image-2でスライド画像を生成して」等の依頼で使う。
 metadata:
   origin: kousuke
   repo: https://github.com/kousoeie-beep/ai-slide-deck-generator
@@ -10,14 +10,15 @@ metadata:
 
 ユーザーの短い依頼から、用途・対象者・枚数・トーン・事実確認要否・画像生成の失敗リスクを推定し、最終的にPPTX（Keynoteでも開ける）にまとめるパイプライン。
 
-標準ルートは、image2/gpt-image-2で作った画像を中心に使う方式。文字の正確性・固有名詞・後編集性が重要な資料では、image2で背景・主役ビジュアル・図解素材を作り、正確な文字や数値はPPTX側で重ねるハイブリッド方式へ切り替える。
+標準ルートは、image2/gpt-image-2で作った本格イラストを中心に使う方式。文字の正確性・固有名詞・後編集性が重要な資料では、image2で各スライドの主役イラスト、シーン、メタファー、背景ビジュアルを作り、正確な文字や数値はPPTX側で重ねるハイブリッド方式へ切り替える。
 
 ## 絶対ルール
 
 - **会社・団体・製品・人物が主題のスライドは、作る前に必ず調べる。** 記憶や推測だけで売上、社員数、CEO、拠点、事業内容、沿革、サービス名、最新トピックを書かない。
 - 調査は公式サイト、決算資料、統合報告書、プレスリリース、採用ページなどの一次情報を優先する。必要な数字・役職・日付・サービス名は、確認日と参照元URLをREADMEまたは出典スライドに残す。
-- **最終成果物には必ず image2/gpt-image-2 を使う。** PPTX図形だけ、手書きSVGだけ、テキストだけのスライドで完結させない。
-- 会社資料のように正確な文字が必要な場合は、image2に長文や細かい数字を焼き込ませない。image2は背景、キービジュアル、簡潔な図解、世界観づくりに使い、正確な社名・数値・出典はPPTXの編集可能テキストで載せる。
+- **最終成果物には必ず image2/gpt-image-2 の本格イラストを各スライドへ入れる。** PPTX図形だけ、手書きSVGだけ、簡易アイコンだけ、ノード線だけ、テキストだけのスライドで完結させない。
+- 「本格イラスト」とは、スライド面積の大きな部分を占める、細部まで描かれたシーン、人物/チーム表現、オフィス/業務風景、抽象メタファー、製品/業務のビジュアルストーリー、または高品質な背景アートを指す。小さな丸アイコン、単純な矢印、棒グラフ、PPTX図形だけでは本格イラスト扱いにしない。
+- 会社資料のように正確な文字が必要な場合は、image2に長文や細かい数字を焼き込ませない。image2は本格イラスト、キービジュアル、シーン、文字なしの図解背景に使い、正確な社名・数値・出典はPPTXの編集可能テキストで載せる。
 - image2/gpt-image-2が使えない環境では、代替手段で勝手に完成扱いにしない。画像生成ができない理由を明記し、ユーザーに確認する。
 
 ## いつ使うか
@@ -31,22 +32,30 @@ metadata:
 |---|---|
 | 0. Brief解析 | 依頼文→用途・対象者・出力ルート・事実確認要否・失敗リスクを推定 |
 | 1. 設計 | 構成→1枚目の基準スライドを作り込み、以降のスライド設計へ展開 |
-| 2. 生成 | image2/gpt-image-2でPNGを一括生成、またはPPTX用ビジュアル素材を生成 |
+| 2. 生成 | image2/gpt-image-2で各スライド用の本格イラストPNGを生成 |
 | 3. 検収 | 全件の解像度・サイズ機械検証＋サンプル目視、必要なら全数目視QA |
 | 4. 組版 | `scripts/build_pptx.js` でPPTX化 |
 | 5. QA | `scripts/qa_report.js` で機械チェック＋目視チェックリストをMarkdown化 |
 
-本Skillが担うのは調査、プロンプト設計、image2/gpt-image-2生成、検収、PPTX組版、QA記録の部分。ユーザーが明示的に禁止しない限り、最終成果物ではimage2/gpt-image-2由来の画像を必ず使う。
+本Skillが担うのは調査、プロンプト設計、image2/gpt-image-2生成、検収、PPTX組版、QA記録の部分。ユーザーが明示的に禁止しない限り、最終成果物では各スライドにimage2/gpt-image-2由来の本格イラストを必ず使う。
 
 ## 参照ファイル
 
 必要に応じて以下を読む：
 - `references/prompt-routing.md`: brief解析、画像/PPTX/ハイブリッドの出力ルート判定、事実確認ルール
 - `references/gpt-image-2-prompts.md`: gpt-image-2向けのスライド画像プロンプト設計、API選択、失敗リスク予測
+- `references/image-provider-routing.md`: Codex/Claude Code/APIキー有無に応じた画像生成プロバイダー選択。Codexではネイティブimage2、Claude CodeではCodex呼び出しルートを使う場合に読む
+- `references/powerpoint-quality.md`: 良いPPTXの品質基準、禁止事項、レイアウト型、自己採点、作り直しルール
+- `references/research-and-sources.md`: 会社資料・事実スライドの出典、確認日、claim/source紐づけルール
 - `references/qa-rubric.md`: 生成前・生成後・提出前QAの判定基準
 - `templates/slide_plan.schema.json`: brief解析後に作るslide plan JSONの推奨スキーマ
 - `scripts/brief_to_plan.js`: 短い依頼文からslide plan JSONの初稿を作る軽量ヒューリスティック
-- `scripts/build_editable_pptx.js`: slide plan JSONから編集可能PPTXのたたき台を作る
+- `scripts/plan_to_image_prompts.js`: slide planからimage2/gpt-image系の画像生成プロンプト集を作る
+- `scripts/generate_images.js`: 画像生成プロンプト集からPNG素材を生成する
+- `scripts/check_image_provider.js`: OpenAI APIキーがあるか、またはCodex/Claude Code用のimage2ルートへ切り替えるべきかを確認する
+- `scripts/extract_design_dna.js`: 1枚目レビュー結果をslide planの`design_dna`へ反映する
+- `scripts/build_editable_pptx.js`: slide planとimage2画像から編集可能PPTXを作る
+- `scripts/quality_gate.js`: slide plan、画像、PPTX、出典、目視レビュー完了を見て品質ゲートMarkdownを作る
 
 ## フェーズ0: Brief解析（最初に必ず行う）
 
@@ -54,9 +63,10 @@ metadata:
 
 - 用途: 研修 / 企業説明 / 採用 / 営業提案 / 社内共有 / 社外公開
 - 対象者: 初学者 / 社員 / 就活生 / 経営層 / 顧客 / 一般公開
-- 出力ルート: `image-full-bleed` / `editable-pptx` / `hybrid`
+- 出力ルート: `image-full-bleed` / `hybrid` / `editable-pptx`（`editable-pptx`は下書き専用で、最終成果物にはしない）
 - 事実確認要否: 実在企業・人物・製品・市場・価格・法律・規制・統計を含むか
 - 画像生成失敗リスク: 文字量、表の細かさ、固有名詞、ブランド素材、図解複雑度
+- 本格イラスト要件: 各スライドの主役イラスト、共通モチーフ、人物/物体/空間/抽象表現、文字をPPTX側に逃がす範囲
 
 推奨中間成果物は `templates/slide_plan.schema.json` に沿ったJSON。事実は予測しない。予測してよいのは、構成、見せ方、図解形式、枚数、失敗リスク、QA観点。
 
@@ -65,6 +75,8 @@ metadata:
 - 売上、社員数、拠点数など、スライドに載せる主要数字
 - 日本法人や地域情報を扱う場合は、その地域の公式ページ
 - 参照元URL、確認日、非公式サンプルである旨
+
+品質基準は `references/powerpoint-quality.md` を読む。会社資料では `references/research-and-sources.md` も読む。作り始める前に、`design_dna`、`research_tasks`、各スライドの `design_reference`、レイアウト型、主メッセージ、本格イラストの役割、事実確認対象を計画に入れる。
 
 短い依頼から初稿を作る場合：
 
@@ -78,31 +90,99 @@ node scripts/brief_to_plan.js \
 
 `templates/image_prompts_template.md` をコピーして使う。1枚のmdファイルに以下を書く：
 
+- **いきなり全スライドを作らない。最初に1枚目だけを本気で作る**。1枚目を見て、表紙としての迫力、作風、文字階層、余白、色、イラスト品質を確認してから残りを作る
 - **1枚目を基準スライドとして最も丁寧に設計する**。表紙または代表スライドで、配色、余白、見出し位置、文字サイズ、図形の角丸、影、キャラクター/モチーフ、注釈・フッター位置を決める
-- 2枚目以降は、1枚目の基準スライドを参照して作る。毎回「1枚目と同じデザインシステム、同じ余白、同じ見出し位置、同じ配色、同じトーン」と明示する
-- image2/gpt-image-2で作る画像要素を各スライドに割り当てる。フル画像スライドなら全面画像、ハイブリッドなら背景/主役ビジュアル/アイコン/図解素材として使う
+- 2枚目以降は、`design_reference` に1枚目のslide idを入れ、1枚目の基準スライドを参照して作る。毎回「1枚目と同じデザインシステム、同じ余白、同じ見出し位置、同じ配色、同じトーン」と明示する
+- image2/gpt-image-2で作る**本格イラスト**を各スライドに割り当てる。フル画像スライドなら全面イラスト、ハイブリッドなら右側/背景/主役ビジュアル/大きなシーンとして使う
+- PPTX図形、簡易アイコン、棒グラフ、ノード線は補助要素としてのみ使う。これらを本格イラストの代わりにしない
+- 1枚目のイラストは原則としてスライド面積の50%以上、2枚目以降は30%以上を占める。小さなワンポイント画像だけで済ませない
 - **冒頭に「全スライド共通スタイル」ブロック**を1つ定義する（配色・キャラクター設定・トーンを固定し、全プロンプトの先頭に必ず付与する）。これがないとスライドごとにテイストがブレる
+- **1枚目で本格イラストの作風を確定する**。2枚目以降は、同じ画風、光、質感、人物/オブジェクト表現、余白、色、構図密度を継承する
+- 各スライドは `references/powerpoint-quality.md` のレイアウト型から選ぶ（例: `cover-hero`, `three-takeaways`, `metric-proof`, `process-flow`, `portfolio-chart`, `map-network`, `talk-track`, `source-note`）
+- **1スライド1メッセージ**にする。タイトルは単なる題名ではなく、そのスライドで言いたい結論にする
+- image2/gpt-image-2は本格イラスト担当、PPTXは正確な文字・数字・出典・チャート担当として役割を分ける
 - 共通スタイルだけで足りない場合は「基準スライドから継承する要素」ブロックを追加し、以降の全プロンプトに入れる
 - セクション扉が複数ある構成なら「セクション扉共通レイアウト」も別途定義し、該当スライドにだけ追加で付与する
 - 各スライドは `## slide_NN_短い英語名.png` の見出し＋コードブロックでプロンプト本文
 - 文字が多いスライド（全文引用・比較表）は「可読性優先」の一文を明示的に入れる
 - gpt-image-2向けに設計する場合は `references/gpt-image-2-prompts.md` の「プロンプト・コンパイラ」を使い、目的、対象者、必須テキスト、構図、図解形式、禁止事項、QA観点を分けて書く
 
+slide planからプロンプト集を作る場合：
+
+```bash
+node scripts/plan_to_image_prompts.js \
+  --plan output/<project_slug>/slide_plan.json \
+  --out output/<project_slug>/image_prompts.md \
+  --output-dir output/<project_slug>/images
+```
+
 ## フェーズ2: 生成（バッチ分割が必須）
 
 **学び（実運用で実際に発生した失敗）**: 画像生成を担うAIエージェントに30枚超を1回のリクエストにまとめると、接続が長時間化しタイムアウト・切断が起きやすい。
 
-→ **9〜11枚ずつのバッチに分割**して連続依頼する。Codex MCP（`mcp__plugin_second-opinion_codex__codex` / `codex-reply`）を使う場合は、1バッチ目は新規セッション開始、以降は同じ `threadId` で会話継続する。
+→ **9〜11枚ずつのバッチに分割**して連続生成する。大量生成では1回で全件を投げず、1枚目を先に作って確認してから残りを進める。
 
 初回の依頼（Brief）には以下を明記する：
 - 出力先ディレクトリ
 - 解像度・quality（例: 1536x1024, high, PNG）
 - 「全スライド共通スタイル」を必ず先頭に付与すること
-- 1枚目を基準スライドとして扱い、2枚目以降は1枚目のデザイン要素を継承すること
+- 1枚目を基準スライドとして扱い、2枚目以降は1枚目の本格イラストの画風・構図・光・質感・余白・色を継承すること
+- 各スライドで、簡易アイコンやPPTX図形ではなく、十分な面積を占める本格イラストを生成すること
 - 崩れた場合の再生成上限（例: 1枚あたり最大2回、それでもダメなら最良版を保存し申し送り）
 - ローカルでの文字合成（Pillow等）は禁止し、画像生成モデルに直接文字を焼き込ませる
 
 image2/gpt-image-2のモデル・API仕様は変わりうるため、実装詳細が必要な場合は公式ドキュメントを確認する。単発画像はImage API、会話的・反復的な編集体験はResponses APIの画像生成ツールを検討する。プロンプト方針は `references/gpt-image-2-prompts.md` を参照する。
+
+### 画像プロバイダー選択
+
+生成前に `references/image-provider-routing.md` を読み、実行環境ごとに以下の順に選ぶ。
+
+- **Codexで実行中**: Codexのネイティブimage2/画像生成ツールを直接使い、各プロンプトから `images/slide_*.png` を作る。ローカル `OPENAI_API_KEY` は不要。
+- **Claude Codeで実行中**: Claude Code自身で代替画像を作らず、利用可能なCodexブリッジ/MCP/CLIでCodexを呼び出し、Codex側にネイティブimage2生成を実行させる。出力先、ファイル名、枚数、1枚目先行レビューをCodexへの依頼に含める。
+- **OpenAI APIキーがある場合**: `scripts/generate_images.js` で `gpt-image-2` を呼び、PNGを直接保存する。
+- **どれも使えない場合**: 完成扱いにせず、画像生成できない理由をユーザーに確認する。
+
+Codex/Claude Code経由のimage2ルートはローカルAPIキー不要。ただし、Nodeスクリプトから直接呼ぶものではなく、Codexのツール層で画像生成を実行する。使ったプロバイダー（`codex-native-image2` / `claude-code-codex-bridge` / `openai-api`）は `generation_manifest.json`、README、QAレポートに必ず残す。
+
+プロバイダー確認：
+
+```bash
+node scripts/check_image_provider.js
+```
+
+Claude CodeからCodexを呼ぶ場合の依頼には、少なくとも以下を含める：
+
+```text
+Use the ai-slide-deck-generator image prompts at: <image_prompts.md>
+Output PNG files to: <output_dir>/images
+Generate slide 1 first, then the remaining slides in batches of 9 to 11.
+Use native Codex image2/image generation, not placeholder images.
+Do not bake dense Japanese text, source URLs, or exact numbers into the image.
+Write generation_manifest.json with provider="claude-code-codex-bridge".
+Return the list of created PNG files and any failed slides.
+```
+
+生成スクリプトを使う場合：
+
+```bash
+OPENAI_API_KEY=... node scripts/generate_images.js \
+  --prompts output/<project_slug>/image_prompts.md \
+  --out output/<project_slug>/images \
+  --model "${OPENAI_IMAGE_MODEL:-gpt-image-2}" \
+  --start 1 \
+  --limit 1
+```
+
+1枚目を目視レビューし、レビュー内容を `cover_review.md` に残してから `design_dna` を更新する：
+
+```bash
+node scripts/extract_design_dna.js \
+  --plan output/<project_slug>/slide_plan.json \
+  --cover output/<project_slug>/images/slide_01_cover.png \
+  --notes output/<project_slug>/cover_review.md
+```
+
+その後、残りのスライドを9〜11枚ずつ生成する。
 
 ## フェーズ3: 検収
 
@@ -123,7 +203,7 @@ done
 
 ## フェーズ4: 組版（PPTX化・重要な落とし穴あり）
 
-**学び（実運用で実際に発生した失敗）**: gpt-image-1系の出力は多くの場合 **1536x1024 = 3:2比率**であり、**16:9ではない**。16:9キャンバスに `cover` フィットで配置すると上下がクロップされ、スライド下部に焼き込まれたバナーやまとめ文が切れる。
+**学び（実運用で実際に発生した失敗）**: GPT画像モデルの出力は指定サイズやモデルにより **16:9とは限らない**。16:9キャンバスに `cover` フィットで配置すると上下がクロップされ、スライド下部に焼き込まれたバナーやまとめ文が切れる。
 
 → `scripts/build_pptx.js` は画像の実ピクセル比率を自動検出し、**その比率のままカスタムレイアウトを作ってクロップなしで全面配置**する。
 
@@ -138,7 +218,7 @@ NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
 
 ### 正確な会社資料向けルート: ハイブリッドPPTX
 
-企業説明・事実紹介・採用説明など、**文字の正確性や後編集性が画像表現より重要**な資料では、PNGフルブリード方式にこだわらず、image2/gpt-image-2で背景・キービジュアル・簡潔な図解素材を作り、`pptxgenjs` で正確なテキスト、数値、出典を重ねる。
+企業説明・事実紹介・採用説明など、**文字の正確性や後編集性が画像表現より重要**な資料では、PNGフルブリード方式にこだわらず、image2/gpt-image-2で各スライドの本格イラスト（人物/チーム/業務シーン/抽象メタファー/高品質背景）を作り、`pptxgenjs` で正確なテキスト、数値、出典を重ねる。
 
 使う条件：
 - 日本語文字崩れのリスクを避けたい
@@ -150,7 +230,8 @@ NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
 output/<project_slug>/
   build_<project_slug>.js
   <project_slug>.pptx
-  images/                # image2/gpt-image-2で生成した背景・主役ビジュアル・図解素材
+  images/                # image2/gpt-image-2で生成した各スライド用の本格イラスト
+  image_prompts.md       # 各スライドの生成プロンプト。1枚目の作風継承を明記
   README.md              # 参照元、作成日、注意点
   <project_slug>.pptx.png # 任意。Quick Look等の表紙プレビュー
 ```
@@ -162,12 +243,15 @@ slide plan JSONから編集可能PPTXのたたき台を作る場合：
 ```bash
 node scripts/build_editable_pptx.js \
   --plan output/<project_slug>/slide_plan.json \
+  --images output/<project_slug>/images \
   --out output/<project_slug>/<project_slug>.pptx
 ```
 
+`--images` を渡さない編集可能PPTXは下書き扱い。最終成果物では、各スライドにimage2/gpt-image由来の本格イラストを配置する。
+
 ## フェーズ5: QAレポート（必須）
 
-`scripts/qa_report.js` で、提出前の確認結果をMarkdownとして残す。
+`scripts/qa_report.js` と `scripts/quality_gate.js` で、提出前の確認結果をMarkdownとして残す。
 
 ```bash
 node scripts/qa_report.js \
@@ -180,6 +264,18 @@ node scripts/qa_report.js \
   --expected-count 8
 ```
 
+品質ゲートも必ず作る：
+
+```bash
+node scripts/quality_gate.js \
+  --plan output/<project_slug>/slide_plan.json \
+  --pptx output/<project_slug>/<project_slug>.pptx \
+  --images output/<project_slug>/images \
+  --out output/<project_slug>/quality_gate.md \
+  --expected-count 10 \
+  --visual-reviewed
+```
+
 レポートに含まれるもの：
 - 総合判定（提出候補 / 要確認 / 再生成・修正必須）
 - PNG枚数、画像比率、ファイル名重複、連番欠番、ファイルサイズ外れ値
@@ -188,9 +284,30 @@ node scripts/qa_report.js \
 - スライド別のレビュー記録欄
 - 最終判断ログ
 
+品質ゲートに含まれるもの：
+- 各スライドのレイアウト型、本格イラスト役割、1スライド1メッセージ確認
+- `design_dna` と `design_reference` による1枚目基準の一貫性確認
+- PPTX内に各スライドの画像が実際に配置され、1枚目50%以上・2枚目以降30%以上を満たすか
+- 公式出典と各スライドの`facts`が`source_label`で紐づいているか
+- `message_clarity`, `illustration_strength`, `visual_consistency`, `text_discipline`, `fact_readiness` の目視レビュー済み採点
+- 8/10未満の項目と作り直し理由
+- PPTX、image2素材、出典、README、生成プロンプトの存在確認
+
 機械チェックが全て通っても、`--visual-reviewed` を付けない限り総合判定は「目視QA待ち」になる。社外提出前に人間または別エージェントで目視確認し、必要なら `--visual-reviewed` 付きでレポートを再生成する。
 
 提出前の判定基準は `references/qa-rubric.md` も参照する。
+
+### 自己採点と作り直しルール
+
+各スライドを以下5項目で10点満点採点する。1枚目は基準スライドなので原則9点以上、それ以外は1つでも8点未満なら提出せず、該当箇所を修正する。
+
+- `message_clarity`: 何を言いたいスライドか数秒で分かる
+- `illustration_strength`: image2/gpt-image-2の本格イラストが強く、内容と合っている
+- `visual_consistency`: 1枚目の作風・配色・余白・見出し階層と揃っている
+- `text_discipline`: 文字が多すぎず、読みやすい
+- `fact_readiness`: 事実・数字・社名・日付・出典が確認済み
+
+作り直すときは、失敗項目、原因、直す方法を `quality_gate.md` またはREADMEへ残す。平均点でごまかさない。
 
 ### 組版後の追加ビジュアルQA（推奨）
 
@@ -231,7 +348,8 @@ PDF変換QAができない場合は、最終報告やQAメモに「PDF変換に�
 
 - 実在企業・人物・製品・市場情報を扱う資料では、売上高、社員数、CEO、拠点数、規制、価格などが変わる。必ず公式サイト・決算資料・一次情報を確認し、確認日と参照元を成果物に残す
 - 会社資料では、調査なしに作り始めない。公式情報が見つからない項目は「不明」と扱い、推測で埋めない
-- すべての最終スライド制作でimage2/gpt-image-2を使う。文字の正確性が必要な場合でも、image2はビジュアル素材として使い、重要テキストはPPTX側で載せる
+- すべての最終スライド制作でimage2/gpt-image-2を使う。文字の正確性が必要な場合でも、image2は各スライドの本格イラストとして使い、重要テキストはPPTX側で載せる
+- 「図を増やす」「イラストを増やす」と言われた場合、PPTX図形の簡易図解ではなく、image2/gpt-image-2で作った本格イラストを増やす。図形だけの改善で完了扱いにしない
 - 企業ロゴ、ブランドカラー、商標、公式写真を使う場合は利用許可・利用条件を確認する。非公式サンプルなら、その旨を表紙・出典スライド・READMEのいずれかに明記する
 - 画像生成はモデルの気まぐれで表セル内の細かい文字が崩れることがある。致命的でなければ許容し、口頭補足に任せる運用でよい
 - 大量生成・大容量ファイル（PPTX/PDFが数十MB）をgit管理する場合は、GitHubの単体100MB上限とLFS推奨50MB超の警告に注意。生成物自体は`.gitignore`対象にし、このリポジトリにはロジックだけを残す運用を推奨

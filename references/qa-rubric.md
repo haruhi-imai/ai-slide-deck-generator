@@ -10,9 +10,16 @@ Before generation or PPTX build:
 - Audience and purpose are explicit
 - Fact-check requirement is known
 - Source policy is known
+- For company decks, research tasks are listed before content writing
 - Brand/logo usage is either avoided or authorized
 - For image generation, common style block exists
 - For gpt-image-2, each prompt has required visible text, composition, constraints, and QA focus
+- Every final slide has a planned serious illustration role. Simple icons, PPTX shapes, arrows, charts, node lines, or generic abstract backgrounds are not accepted as the main illustration.
+- Slide 1 defines the serious illustration style, and later slides explicitly inherit it.
+- `design_dna.status` is `reviewed`, slide 1 is the reference, and every later slide has `design_reference` pointing to slide 1 before final delivery.
+- Slide 1 has an `illustration_area_target` of at least 50%; every later slide has at least 30%.
+- Each slide has a layout pattern and one main message.
+- Quality scores are present for `message_clarity`, `illustration_strength`, `visual_consistency`, `text_discipline`, and `fact_readiness`; slide 1 targets 9+, later slides target 8+.
 
 ## Machine Checks
 
@@ -29,6 +36,9 @@ For editable PPTX decks:
 - `ppt/slides/slideN.xml` count matches expected count
 - XML does not contain `undefined`, `null`, `[object Object]`, `TODO`, or `NaN`
 - If available, Quick Look or LibreOffice can render a preview
+- For hybrid decks, the output folder contains image2/gpt-image-2 illustration assets and prompts or notes that map them to slides
+- For hybrid decks, PPTX slide XML contains at least one picture per slide and the largest picture covers at least 50% on slide 1 and 30% on later slides
+- `scripts/quality_gate.js` has been run and the report does not contain blocking failures
 
 ## Visual QA
 
@@ -45,14 +55,20 @@ Check:
 - No cropped titles, footers, or banners
 - Slide order is correct
 - Style is consistent
+- Every slide has a substantial serious illustration, not only a small icon or PPTX shape
+- The illustration is visually rich enough for a business presentation: coherent scene, environment, object system, people/team moment, or strong metaphor
+- The illustration style follows the design DNA from slide 1
 - Diagrams make logical sense
 - Generated characters, icons, hands, and objects are not visibly broken
+- All quality dimensions score 8/10 or higher. Any score below 8 requires revision before delivery.
+- Slide 1 quality dimensions score 9/10 or higher because it controls the rest of the deck.
 
 ## Content QA
 
 For factual decks:
 - Every current fact has a source
 - Source date or access date is recorded
+- Every slide-level fact has `claim`, `source_label`, and `checked_at`, and the `source_label` exists in top-level `sources`
 - Figures match source units and dates
 - No invented awards, clients, metrics, or claims
 - Non-official status is disclosed when explaining third-party companies
@@ -63,6 +79,7 @@ For external decks:
 - No unauthorized logo/photo use
 - Citations or source slide are present
 - Final reviewer can identify what remains unverified
+- Quality report identifies any remaining visual-review gaps
 
 ## Release Verdict
 

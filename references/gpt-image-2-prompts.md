@@ -1,8 +1,8 @@
 # GPT Image 2 Prompting For Slides
 
-Use this reference whenever a slide deck is produced. Final decks must include image2/gpt-image-2-generated visuals. Model availability and API shape can change; verify official OpenAI docs when implementation details matter.
+Use this reference whenever a slide deck is produced. Final decks must include serious image2 / GPT-image-generated illustrations on every slide. Model availability and API shape can change; verify official OpenAI docs when implementation details matter.
 
-As of the 2026-07-07 check, OpenAI's image generation guide describes the Image API for direct image generation/editing and the Responses API image generation tool for conversational or multi-step editable image workflows. The cookbook prompting guide presents `gpt-image-2` as the most capable GPT Image model and highlights strong text rendering, structured visuals, style control, and production workflows.
+As of the 2026-07-07 check, OpenAI's image generation guide describes the Image API for direct image generation/editing and the Responses API image generation tool for conversational or multi-step editable image workflows. Use the GPT image model available to the project via `OPENAI_IMAGE_MODEL` or `--model`; if the user's environment exposes `gpt-image-2`, use it, otherwise use the current official GPT image model.
 
 ## API Choice
 
@@ -16,7 +16,9 @@ Use Responses API image generation when:
 - You need multi-turn edits from previous images
 - Inputs include existing image file IDs or a broader multimodal context
 
-If image2/gpt-image-2 is unavailable, stop and report the blocker instead of producing a final PPTX with only PPTX shapes or text.
+If image2/gpt-image-2 through the OpenAI API is unavailable, check `references/image-provider-routing.md`. In Codex, use native Codex image2 directly. In Claude Code, call Codex through the available bridge/MCP/CLI and have Codex use native image2. If no provider can create local PNG files, stop and report the blocker instead of producing a final PPTX with only PPTX shapes, simple icons, diagrams, or text.
+
+The bundled `scripts/generate_images.js` calls `POST /v1/images/generations`, loads `.env` and `.env.local`, defaults to `gpt-image-2`, and accepts `--model`, `--size`, `--quality`, and `--output-format`. Run it in `--dry-run` mode first to confirm prompt parsing before spending API calls. Run `node scripts/generate_images.js --check-env` before generation to confirm that `OPENAI_API_KEY` is available without printing the secret.
 
 ## Prompt Compiler
 
@@ -27,6 +29,9 @@ Purpose:
 Audience:
 Slide title:
 Core message:
+Layout pattern:
+Design reference:
+Illustration area target:
 Required visible text:
 Reference slide inheritance:
 Visual composition:
@@ -34,6 +39,7 @@ Diagram or layout type:
 Style system:
 Color palette:
 Characters or recurring motifs:
+Serious illustration direction:
 Constraints:
 Negative instructions:
 QA focus:
@@ -42,11 +48,15 @@ Output:
 
 Rules:
 - Keep one main message per slide.
+- Pick a layout pattern from `references/powerpoint-quality.md` before writing the prompt.
 - Make slide 1 the design anchor. Spend extra effort defining its layout, colors, typography, spacing, recurring motifs, and footer/header system.
+- Put the extracted slide 1 system into `design_dna`, and put `design_reference: self` on slide 1 and `design_reference: slide_01_cover` on later slides.
 - For slide 2 and later, explicitly say: "Use slide 1 as the design reference; preserve the same visual system, margins, typography hierarchy, color palette, motif style, and footer/header placement."
+- Each slide must include a serious illustration, not just a simple icon, arrow, chart, node diagram, or decorative background.
+- A serious illustration should occupy a meaningful part of the slide: at least 50% for slide 1 and at least 30% for later slides, or a full-bleed background. It should include a detailed scene, editorial spot illustration, character/team moment, environment, object system, or rich visual metaphor.
 - Put exact Japanese text in `Required visible text`.
 - Use short text. Prefer 1 title, 2-4 labels, and 1 bottom takeaway.
-- For dense content, switch to `hybrid`: generate image2/gpt-image-2 backgrounds or simple visual assets, then put dense text in editable PPTX elements.
+- For dense content, switch to `hybrid`: generate serious image2/gpt-image-2 illustrations with little/no text, then put dense text in editable PPTX elements.
 - Specify composition spatially: left/right, top/bottom, hero object, cards, timeline, flow, matrix.
 - Repeat the shared style block at the top of every prompt.
 - State that text accuracy and readability are critical.
@@ -61,6 +71,9 @@ Purpose: <what this slide must communicate>
 Audience: <target audience>
 Slide title: 「...」
 Core message: <one sentence>
+Layout pattern: <cover-hero / three-takeaways / metric-proof / process-flow / comparison / portfolio-chart / map-network / talk-track / source-note>
+Design reference: <self for slide_01, slide_01_cover for later slides>
+Illustration area target: <>=50% for slide_01, >=30% for later slides, >=70% for full-bleed decks>
 Required visible text:
 - 「...」
 - 「...」
@@ -70,16 +83,44 @@ Reference slide inheritance:
 Visual composition:
 - <layout and object placement>
 - <diagram structure>
+Serious illustration direction:
+- <what the detailed image should depict; avoid generic icons>
+- <whether it is a full-bleed scene, right-side hero illustration, editorial spot illustration, or visual metaphor>
 Style system:
 - <flat illustration / editorial / business infographic / etc.>
 Constraints:
 - Clear Japanese typography, high contrast, generous margins.
 - No tiny body text.
 - No invented brand logos or unreadable labels.
+- Not a simple icon set, not a PPTX-style diagram, not just abstract lines. Create a polished, detailed illustration suitable for a serious business presentation.
 QA focus:
 - Check text accuracy, no tofu, no cropped footer, no distorted diagram.
+- Check that the illustration is substantial, coherent, and consistent with slide 1.
 Output: 1536x1024 PNG, high quality.
 ```
+
+## Serious Illustration Standard
+
+Treat simple PPTX shapes, line diagrams, small icons, and generic abstract backgrounds as support elements only. They do not satisfy the illustration requirement.
+
+A slide passes the serious illustration requirement when:
+- The image2/gpt-image-2 artwork is a major visual element, not a small decoration.
+- The artwork has detail: scene depth, lighting, objects, people/team silhouettes, environment, or a strong metaphor.
+- The artwork follows the same design DNA across the deck.
+- The artwork avoids fake logos, unreadable text, invented numbers, and dense tables.
+- Important text, numbers, citations, and labels remain editable in PPTX for factual decks.
+
+## Quality Gate Prompt Rule
+
+Before accepting a generated slide image or hybrid slide, score the planned slide against:
+- `message_clarity`
+- `illustration_strength`
+- `visual_consistency`
+- `text_discipline`
+- `fact_readiness`
+
+If any score is below 8/10, revise the prompt or PPTX layout before moving on. Do not average scores.
+For slide 1, use 9/10 as the minimum target because it defines the deck's visual system.
 
 ## Failure Risk Prediction
 
@@ -87,8 +128,8 @@ Before generation, flag these risks:
 
 | Risk | Symptom | Better route |
 |---|---|---|
-| Too much exact text | Long paragraphs, quotes, tables | `hybrid` |
-| Factual claims | Revenue, employee counts, legal/regulatory statements | `hybrid` |
+| Too much exact text | Long paragraphs, quotes, tables | `hybrid` with serious no-text illustration plus PPTX text |
+| Factual claims | Revenue, employee counts, legal/regulatory statements | `hybrid` with serious no-text illustration plus verified PPTX text |
 | Brand assets | Logos, official photos, trademarks | `hybrid` with user-provided or officially permitted assets |
 | Dense diagram | Many nodes/arrows/labels | `hybrid` |
 | Spreadsheet/table | Many cells or small numbers | `hybrid` |
@@ -110,7 +151,7 @@ Design DNA should include:
 - Heading size and position
 - Body text size and density
 - Card/shape style
-- Icon or character style
+- Serious illustration style: characters, objects, environment, lighting, texture, depth, and motif
 - Footer/header placement
 - Recurring visual motif
 - Amount of whitespace
@@ -118,7 +159,7 @@ Design DNA should include:
 ## Hybrid Pattern
 
 For factual decks, prefer:
-- Generate background, hero visual, simple icon scene, or visual metaphor with little/no text
+- Generate one serious illustration per slide: full-bleed scene, right-side hero visual, editorial spot illustration, or rich visual metaphor with little/no text
 - Add title, facts, citations, labels, and charts as PPTX text/shapes
 - Keep source notes in README or a source slide
 - Keep the generated image files and prompts in the output folder when possible so the deck can be rebuilt.

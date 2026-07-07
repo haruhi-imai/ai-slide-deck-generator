@@ -5,18 +5,27 @@
   "type": "object",
   "required": [
     "title",
+    "deck_type",
     "audience",
     "purpose",
     "route",
     "fact_check_required",
     "research_required",
     "image2_required",
+    "serious_illustration_required",
+    "quality_gate_required",
     "source_policy",
+    "design_dna",
+    "research_tasks",
     "slides"
   ],
   "properties": {
     "title": {
       "type": "string"
+    },
+    "deck_type": {
+      "type": "string",
+      "enum": ["company-overview", "training", "proposal", "general"]
     },
     "audience": {
       "type": "string"
@@ -41,6 +50,14 @@
       "type": "boolean",
       "const": true
     },
+    "serious_illustration_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "quality_gate_required": {
+      "type": "boolean",
+      "const": true
+    },
     "source_policy": {
       "type": "string",
       "enum": ["official-sources", "user-provided-only", "no-external-facts", "mixed"]
@@ -51,6 +68,90 @@
     },
     "visual_style": {
       "type": "string"
+    },
+    "design_dna": {
+      "type": "object",
+      "required": [
+        "status",
+        "reference_slide_id",
+        "extracted_from_image",
+        "extracted_at",
+        "cover_size",
+        "palette",
+        "typography",
+        "composition",
+        "illustration_style",
+        "motifs",
+        "spacing",
+        "review_notes"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["planned", "reviewed"]
+        },
+        "reference_slide_id": {
+          "type": "string"
+        },
+        "extracted_from_image": {
+          "type": ["string", "null"]
+        },
+        "extracted_at": {
+          "type": ["string", "null"]
+        },
+        "cover_size": {
+          "type": ["string", "null"]
+        },
+        "palette": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "typography": {
+          "type": "string"
+        },
+        "composition": {
+          "type": "string"
+        },
+        "illustration_style": {
+          "type": "string"
+        },
+        "motifs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "spacing": {
+          "type": "string"
+        },
+        "review_notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "research_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "source_type", "required"],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "risk_flags": {
       "type": "array",
@@ -73,7 +174,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["label", "url_or_path"],
+        "required": ["label", "url_or_path", "accessed_at"],
         "properties": {
           "label": {
             "type": "string"
@@ -82,6 +183,9 @@
             "type": "string"
           },
           "accessed_at": {
+            "type": "string"
+          },
+          "source_type": {
             "type": "string"
           }
         },
@@ -99,10 +203,18 @@
           "message",
           "route",
           "visual_type",
+          "layout_pattern",
+          "design_reference",
+          "main_message",
           "required_text",
           "fact_check",
           "image2_required",
           "image2_visual_role",
+          "serious_illustration_required",
+          "illustration_role",
+          "illustration_area_target",
+          "quality_scores",
+          "rework_notes",
           "risk_flags",
           "qa_notes"
         ],
@@ -138,6 +250,27 @@
               "closing"
             ]
           },
+          "layout_pattern": {
+            "type": "string",
+            "enum": [
+              "cover-hero",
+              "three-takeaways",
+              "metric-proof",
+              "process-flow",
+              "comparison",
+              "portfolio-chart",
+              "map-network",
+              "talk-track",
+              "source-note"
+            ]
+          },
+          "design_reference": {
+            "type": "string"
+          },
+          "main_message": {
+            "type": "string",
+            "minLength": 1
+          },
           "required_text": {
             "type": "array",
             "items": {
@@ -148,12 +281,15 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["claim", "source_label"],
+              "required": ["claim", "source_label", "checked_at"],
               "properties": {
                 "claim": {
                   "type": "string"
                 },
                 "source_label": {
+                  "type": "string"
+                },
+                "checked_at": {
                   "type": "string"
                 }
               },
@@ -170,7 +306,57 @@
           },
           "image2_visual_role": {
             "type": "string",
-            "enum": ["full-slide", "background-or-hero-visual", "diagram-asset", "icon-set", "texture-or-motif"]
+            "enum": [
+              "full-slide-illustration",
+              "hero-illustration",
+              "editorial-spot-illustration",
+              "visual-metaphor",
+              "background-art",
+              "generated-diagram-illustration"
+            ]
+          },
+          "serious_illustration_required": {
+            "type": "boolean",
+            "const": true
+          },
+          "illustration_role": {
+            "type": "string",
+            "enum": [
+              "full-bleed-scene",
+              "right-side-hero-scene",
+              "editorial-spot-scene",
+              "business-metaphor-scene",
+              "environment-background",
+              "generated-infographic-illustration"
+            ]
+          },
+          "illustration_area_target": {
+            "type": "string",
+            "enum": [">=30%", ">=50%", ">=70%"]
+          },
+          "quality_scores": {
+            "type": "object",
+            "required": [
+              "message_clarity",
+              "illustration_strength",
+              "visual_consistency",
+              "text_discipline",
+              "fact_readiness"
+            ],
+            "properties": {
+              "message_clarity": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "illustration_strength": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "visual_consistency": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "text_discipline": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "fact_readiness": { "type": "integer", "minimum": 0, "maximum": 10 }
+            },
+            "additionalProperties": false
+          },
+          "rework_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "risk_flags": {
             "type": "array",

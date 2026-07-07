@@ -27,8 +27,26 @@ clone後、Claude Codeのセッションで「スライドを画像で作って�
 
 ## 手動で使う場合（Claude Code以外）
 
+### gpt-image-2を使う準備
+
+ローカルだけに保存するAPIキーを用意します。`.env.local` はgit管理しません。
+
+```bash
+cp .env.example .env.local
+```
+
+`.env.local` の `OPENAI_API_KEY` を自分のキーに置き換えます。キーはチャットやGitHubに貼らないでください。
+
+```bash
+node scripts/generate_images.js --check-env
+```
+
+`OPENAI_API_KEY=present` と表示されたら、image2/gpt-image-2生成を実行できます。
+
+APIキーが無い場合でも、Codexで実行しているときはCodexのネイティブimage2を直接使います。Claude Codeで実行しているときは、Claude CodeからCodexを呼び出し、Codex側でネイティブimage2画像を生成します。この場合はNodeスクリプトではなくCodexの画像生成ツールからPNGを作り、`output/<project>/images` に保存します。使ったプロバイダーはREADME/QAに記録します。
+
 1. `templates/image_prompts_template.md` をコピーし、スライド構成に合わせてプロンプトを埋める
-2. 好きな画像生成AI（gpt-image-1系など）で、共通スタイルブロックを冒頭に付けてPNGを生成する。大量生成時は一度に投げすぎず9〜11枚程度に分割する
+2. `gpt-image-2`で、共通スタイルブロックを冒頭に付けてPNGを生成する。大量生成時は一度に投げすぎず9〜11枚程度に分割する
 3. 生成したPNGを解像度・枚数・目視で検収する
 4. `scripts/build_pptx.js` でPPTX化する：
 
