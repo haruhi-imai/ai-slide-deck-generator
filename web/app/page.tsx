@@ -3,19 +3,19 @@ import { TEMPLATES } from '@/lib/templates'
 
 export default function Home() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-8 px-6 py-16">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-8 px-6 py-16">
       <div>
         <p className="text-sm font-semibold text-indigo-600">ai-slide-deck-generator</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
           資料を、1枚完結型イラストスライドのPPTXに
         </h1>
         <p className="mt-3 text-zinc-600">
-          用途（研修・プレゼン・企画書）に合わせたデザインで、資料からスライド生成プロンプトを
-          自動作成し、PPTXとしてダウンロードできます。
+          会社紹介、採用、営業提案、サービス紹介など社外向けの用途に合わせたデザインで、
+          資料からスライド生成プロンプトを自動作成し、PPTXとしてダウンロードできます。
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {TEMPLATES.map((t) => (
           <div key={t.id} className="rounded-xl border border-zinc-200 p-4">
             <div className="mb-2 flex gap-1">
