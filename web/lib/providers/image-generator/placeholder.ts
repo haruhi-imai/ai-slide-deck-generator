@@ -2,8 +2,7 @@ import sharp from 'sharp'
 import type { GeneratedImage, ImageGeneratorInput, ImageGeneratorProvider } from './types'
 
 // スタブ実装: 実際の画像生成AIを呼ばず、SVGで組んだプレースホルダーをsharpでPNG化する。
-// 1536x1024（3:2）はgpt-image-1のデフォルト出力比率と揃えてあり、build_pptx側の
-// 比率自動検出ロジックを本番同様に通せるようにするため。
+// 1536x1024は本番のgpt-image-2生成と同じ検証経路を通せるようにするため。
 //
 // 意図的にASCII文字のみを描画する（日本語のプロンプト本文はSVGラスタライズに載せない）。
 // sharp/librsvgの実行環境でCJKフォントが必ず使えるとは限らず、文字化け・tofuのリスクが
@@ -57,6 +56,7 @@ export const placeholderImageGenerator: ImageGeneratorProvider = {
       base64: buffer.toString('base64'),
       width: WIDTH,
       height: HEIGHT,
+      providerId: 'placeholder',
     }
   },
 }

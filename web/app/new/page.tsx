@@ -7,6 +7,7 @@ import { SourceInput } from '@/components/SourceInput'
 import { PromptReviewList } from '@/components/PromptReviewList'
 import { GenerateImagesPanel } from '@/components/GenerateImagesPanel'
 import { DownloadPptxButton } from '@/components/DownloadPptxButton'
+import { DeckQaPanel } from '@/components/DeckQaPanel'
 import { initialWizardState, wizardReducer, type WizardStep } from '@/types/wizard'
 
 async function readJsonOrThrow(res: Response) {
@@ -43,6 +44,9 @@ export default function NewDeckPage() {
       })
       const body = await readJsonOrThrow(res)
       dispatch({ type: 'SET_PROMPTS', prompts: body.slides })
+      if (!state.title.trim() && body.slides?.[0]?.raw?.heading) {
+        dispatch({ type: 'SET_TITLE', title: body.slides[0].raw.heading })
+      }
     } catch (e) {
       dispatch({ type: 'SET_ERROR', error: e instanceof Error ? e.message : 'プロンプト生成に失敗しました' })
     }
@@ -161,6 +165,7 @@ export default function NewDeckPage() {
           </button>
           <h2 className="font-semibold">4. 画像を確認してPPTXを作成する</h2>
           <GenerateImagesPanel images={state.images} />
+          <DeckQaPanel title={state.title} images={state.images} />
           <DownloadPptxButton
             title={state.title}
             author={state.author}
@@ -177,8 +182,8 @@ export default function NewDeckPage() {
         <section className="flex flex-col gap-4">
           <h2 className="font-semibold">5. 完了</h2>
           <p className="text-sm text-zinc-600">
-            PPTXのダウンロードが始まりました。画像はまだプレースホルダーのため、実運用では
-            画像生成AIを接続した後にこの手順をやり直してください。
+            PPTXのダウンロードが始まりました。プレースホルダー画像で作成した場合は、
+            web/.env.localでOpenAI接続を有効にするとgpt-image-2画像で再生成できます。
           </p>
           <button
             type="button"

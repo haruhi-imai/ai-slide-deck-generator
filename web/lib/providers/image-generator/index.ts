@@ -1,13 +1,18 @@
 import type { ImageGeneratorProvider } from './types'
 import { placeholderImageGenerator } from './placeholder'
+import { openAIImageGenerator } from './openai'
 
 export * from './types'
 
 /**
- * 差し替え用のfactory。現状は常にプレースホルダーのスタブを返す。
- * 将来、環境変数（例: IMAGE_GENERATOR_PROVIDER=openai）でgpt-image-1等の
- * 本物の画像生成アダプタに切り替えられるようにするための単一の窓口。
+ * 差し替え用のfactory。通常はプレースホルダーで動き、
+ * IMAGE_GENERATOR_PROVIDER=openai の時だけgpt-image-2へ接続する。
+ * OPENAI_API_KEY が未設定ならopenai provider側で明示的にエラーにする。
  */
 export function getImageGenerator(): ImageGeneratorProvider {
+  if (process.env.IMAGE_GENERATOR_PROVIDER === 'openai') {
+    return openAIImageGenerator
+  }
+
   return placeholderImageGenerator
 }

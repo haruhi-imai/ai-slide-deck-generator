@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ai-slide-deck-generator web
 
-## Getting Started
+Next.js版のスライド生成ウィザードです。
 
-First, run the development server:
+用途を選び、資料テキストまたはPDFを入力し、スライド生成プロンプトを確認してから画像とPPTXを作成します。
+
+## 主な機能
+
+- 社外向けの初心者向け入力テンプレート
+- 用途別デザインテンプレート
+- ルールベースのプロンプト生成
+- プレースホルダー画像またはgpt-image-2画像生成
+- PPTXダウンロード
+- ダウンロード前チェック
+
+## 起動
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+ブラウザで開きます。
+
+```text
+http://localhost:3000
+```
+
+## 画像生成モード
+
+このWebアプリは2つのモードで動きます。
+
+| モード | 条件 | 内容 |
+|---|---|---|
+| プレースホルダー | デフォルト | APIキーなしで画面遷移とPPTX生成を確認 |
+| OpenAI | `IMAGE_GENERATOR_PROVIDER=openai` | `gpt-image-2` で実画像を生成 |
+
+## APIキーなしで確認する
+
+何も設定しなければ、プレースホルダー画像で動きます。
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 入力テンプレート
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+資料入力画面では、社外向け資料の用途を選ぶと、目的・対象・伝えたいこと・スライド構成の下書きが入ります。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+現在の用途は以下です。
 
-## Learn More
+- 会社紹介
+- 採用ピッチ
+- 営業提案
+- サービス紹介
+- イベント告知
+- 事業紹介
+- 導入事例
+- 商品紹介
+- 外部研修
 
-To learn more about Next.js, take a look at the following resources:
+## 自分だけgpt-image-2を使う
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`web/.env.local` を作成します。このファイルはgit管理しません。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+IMAGE_GENERATOR_PROVIDER=openai
+OPENAI_API_KEY=sk-your-api-key-here
+```
 
-## Deploy on Vercel
+その後、開発サーバーを再起動します。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+この状態で画像生成を実行すると、`gpt-image-2` が呼ばれます。API料金はOpenAI API利用分として発生します。
+
+## 注意
+
+- `OPENAI_API_KEY` はチャットやGitHubに貼らないでください。
+- `.env.local` はcommitしないでください。
+- 大量生成前に1〜2枚でテストしてください。
+- 生成画像に重要な日本語テキストを焼き込ませると崩れることがあります。重要文言はPPTXテキスト側で扱う設計が安全です。
+
+## ダウンロード前チェック
+
+画像生成後の画面では、以下を確認します。
+
+- PPTXタイトルが設定されているか
+- 画像枚数があるか
+- 確認しやすい枚数か
+- プレースホルダー画像かgpt-image-2画像か
+- 画像ファイル名が重複していないか
