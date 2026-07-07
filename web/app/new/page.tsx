@@ -8,6 +8,7 @@ import { PromptReviewList } from '@/components/PromptReviewList'
 import { GenerateImagesPanel } from '@/components/GenerateImagesPanel'
 import { DownloadPptxButton } from '@/components/DownloadPptxButton'
 import { DeckQaPanel } from '@/components/DeckQaPanel'
+import { TriangleMascot } from '@/components/TriangleMascot'
 import { initialWizardState, wizardReducer, type WizardStep } from '@/types/wizard'
 
 async function readJsonOrThrow(res: Response) {
@@ -107,11 +108,14 @@ export default function NewDeckPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-10">
-      <div>
-        <h1 className="text-2xl font-bold">スライド生成ウィザード</h1>
-        <p className="mt-1 text-sm text-zinc-500">
-          用途を選び、資料を入力すると、1枚完結型イラストスライドのPPTXを生成します。
-        </p>
+      <div className="flex items-center gap-4 rounded-2xl border border-orange-100 bg-orange-50 px-5 py-4">
+        <TriangleMascot size="sm" />
+        <div>
+          <h1 className="text-2xl font-bold">スライド生成ウィザード</h1>
+          <p className="mt-1 text-sm text-zinc-600">
+            用途を選び、資料を入力すると、1枚完結型イラストスライドのPPTXを生成します。
+          </p>
+        </div>
       </div>
 
       <WizardStepper current={state.step} />

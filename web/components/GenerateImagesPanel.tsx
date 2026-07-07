@@ -1,6 +1,7 @@
 'use client'
 
 import type { GeneratedImage } from '@/lib/providers/image-generator/types'
+import { TriangleMascot } from '@/components/TriangleMascot'
 
 export function GenerateImagesPanel({ images }: { images: GeneratedImage[] }) {
   const providerId = images[0]?.providerId ?? 'placeholder'
@@ -9,15 +10,16 @@ export function GenerateImagesPanel({ images }: { images: GeneratedImage[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div
-        className={
-          isOpenAI
-            ? 'rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800'
-            : 'rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800'
-        }
+        className={`flex items-center gap-4 rounded-lg border p-3 text-sm ${
+          isOpenAI ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-amber-300 bg-amber-50 text-amber-800'
+        }`}
       >
-        {isOpenAI
-          ? 'gpt-image-2で生成された画像です。内容と文字の読みやすさを確認してからPPTXを作成してください。'
-          : '現在はプレースホルダー画像です。web/.env.localでOpenAI接続を有効にすると、gpt-image-2で実画像を生成できます。'}
+        <TriangleMascot size="sm" />
+        <p>
+          {isOpenAI
+            ? 'gpt-image-2で生成された画像です。内容と文字の読みやすさを確認してからPPTXを作成してください。'
+            : '現在はプレースホルダー画像です。web/.env.localでOpenAI接続を有効にすると、gpt-image-2で実画像を生成できます。'}
+        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
