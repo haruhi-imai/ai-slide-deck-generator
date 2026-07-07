@@ -1,6 +1,7 @@
 'use client'
 
 import { TEMPLATES } from '@/lib/templates'
+import { TriangleMascot } from '@/components/TriangleMascot'
 
 interface Props {
   selectedId?: string
@@ -15,10 +16,13 @@ export function TemplatePicker({ selectedId, onSelect }: Props) {
           key={t.id}
           type="button"
           onClick={() => onSelect(t.id)}
-          className={`text-left rounded-xl border p-5 transition hover:shadow-md cursor-pointer ${
+          className={`relative text-left rounded-xl border p-5 transition hover:shadow-md cursor-pointer ${
             selectedId === t.id ? 'border-indigo-600 ring-2 ring-indigo-200' : 'border-zinc-200'
           }`}
         >
+          {selectedId === t.id && (
+            <TriangleMascot size="sm" expression="wink" pose="peek" className="absolute -right-1 -top-5" />
+          )}
           <div className="mb-3 flex gap-1">
             {t.paletteHex.map((hex) => (
               <span

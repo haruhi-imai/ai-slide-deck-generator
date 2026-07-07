@@ -14,7 +14,7 @@ export function GenerateImagesPanel({ images }: { images: GeneratedImage[] }) {
           isOpenAI ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-amber-300 bg-amber-50 text-amber-800'
         }`}
       >
-        <TriangleMascot size="sm" />
+        <TriangleMascot size="sm" expression={isOpenAI ? 'proud' : 'worried'} pose="point" />
         <p>
           {isOpenAI
             ? 'gpt-image-2で生成された画像です。内容と文字の読みやすさを確認してからPPTXを作成してください。'

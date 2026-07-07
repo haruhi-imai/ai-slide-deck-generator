@@ -1,5 +1,7 @@
 'use client'
 
+import { TriangleMascot } from '@/components/TriangleMascot'
+
 interface Props {
   title: string
   author: string
@@ -21,6 +23,14 @@ export function DownloadPptxButton({
 }: Props) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-zinc-200 p-4">
+      <div className="flex items-center gap-3">
+        <TriangleMascot size="sm" expression="proud" pose="wave" />
+        <div>
+          <p className="text-sm font-semibold text-zinc-800">PPTXの情報を確認</p>
+          <p className="text-xs text-zinc-500">タイトルと作成者を整えてからダウンロードします。</p>
+        </div>
+      </div>
+
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-zinc-600">タイトル</span>

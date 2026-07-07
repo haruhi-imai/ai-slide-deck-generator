@@ -29,7 +29,7 @@ export default function Home() {
             slide buddy
           </div>
           <div className="flex min-h-64 items-center justify-center">
-            <TriangleMascot size="lg" />
+            <TriangleMascot size="lg" expression="wink" pose="wave" />
           </div>
           <div className="rounded-xl bg-white p-4 shadow-sm">
             <p className="text-sm font-semibold text-zinc-900">資料の要点を見やすいスライドに整えます</p>
