@@ -16,6 +16,8 @@ import type {
 const READABILITY_THRESHOLD = 6
 const READABILITY_NOTE =
   'このスライドは文字量が多いため、装飾より情報の可読性を最優先すること。'
+const QUALITY_GUIDE =
+  '視認性を最優先。余白を広く取り、1スライド1メッセージにする。小さい文字を詰め込まず、図解・カード・矢印・ロードマップなどで内容を整理する。重要な日本語テキストは大きく読みやすく配置する。'
 
 const MARKDOWN_HEADING_RE = /^#{1,6}\s+(.+)$/
 const BULLET_RE = /^[-*・•]\s*/
@@ -142,6 +144,7 @@ export const heuristicPromptWriter: PromptWriterProvider = {
       raw: coverContent,
       prompt: [
         template.commonStyleBlock,
+        QUALITY_GUIDE,
         `表紙スライド。中央に大きな見出し「${coverHeading}」。${template.sampleUseCase}をイメージさせるビジュアル。`,
       ].join('\n\n'),
     })
@@ -159,7 +162,7 @@ export const heuristicPromptWriter: PromptWriterProvider = {
       }
 
       const bodyList = block.body.map((p) => `・${p}`).join('\n')
-      const instructionParts = [`見出し「${block.heading}」。`]
+      const instructionParts = [QUALITY_GUIDE, `見出し「${block.heading}」。`]
       if (bodyList) instructionParts.push(`以下の内容を簡潔に図解・箇条書きで表現する:\n${bodyList}`)
       if (block.body.length > READABILITY_THRESHOLD) instructionParts.push(READABILITY_NOTE)
 

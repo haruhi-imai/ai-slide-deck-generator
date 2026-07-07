@@ -1,5 +1,6 @@
 'use client'
 
+import { SOURCE_EXAMPLES } from '@/lib/source-examples'
 import type { SourceMode } from '@/types/wizard'
 
 interface Props {
@@ -44,6 +45,27 @@ export function SourceInput({
         >
           PDFをアップロード
         </button>
+      </div>
+
+      <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
+        <p className="text-sm font-semibold text-zinc-800">入力テンプレート</p>
+        <p className="mt-1 text-xs text-zinc-500">
+          何を書けばよいか迷う場合は、近い用途を選んでから中身を書き換えてください。
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SOURCE_EXAMPLES.map((example) => (
+            <button
+              key={example.id}
+              type="button"
+              onClick={() => onTextChange(example.text)}
+              disabled={loading}
+              className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-indigo-400 hover:text-indigo-700 disabled:opacity-40"
+              title={example.description}
+            >
+              {example.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {mode === 'pdf' ? (
