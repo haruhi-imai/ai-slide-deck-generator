@@ -48,21 +48,23 @@ export function SourceInput({
       </div>
 
       <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3">
-        <p className="text-sm font-semibold text-zinc-800">入力テンプレート</p>
+        <p className="text-sm font-semibold text-zinc-800">社外向け入力テンプレート</p>
         <p className="mt-1 text-xs text-zinc-500">
-          何を書けばよいか迷う場合は、近い用途を選んでから中身を書き換えてください。
+          採用・営業・サービス紹介など、近い用途を選んでから中身を書き換えてください。
         </p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {SOURCE_EXAMPLES.map((example) => (
             <button
               key={example.id}
               type="button"
               onClick={() => onTextChange(example.text)}
               disabled={loading}
-              className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-indigo-400 hover:text-indigo-700 disabled:opacity-40"
+              className="rounded-lg border border-zinc-200 bg-white p-3 text-left hover:border-indigo-400 hover:bg-indigo-50 disabled:opacity-40"
               title={example.description}
             >
-              {example.label}
+              <span className="block text-sm font-semibold text-zinc-900">{example.label}</span>
+              <span className="mt-1 block text-xs text-indigo-700">{example.audience}</span>
+              <span className="mt-1 block text-xs leading-5 text-zinc-500">{example.description}</span>
             </button>
           ))}
         </div>
