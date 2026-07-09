@@ -47,6 +47,7 @@ metadata:
 - `references/gpt-image-2-prompts.md`: gpt-image-2向けのスライド画像プロンプト設計、API選択、失敗リスク予測
 - `references/image-provider-routing.md`: Codex/Claude Code/APIキー有無に応じた画像生成プロバイダー選択。Codexではネイティブimage2、Claude CodeではCodex呼び出しルートを使う場合に読む
 - `references/company-style-routing.md`: 「アクセンチュア風」「BayCurrent風」「<company> style」など会社別作風を指定された場合の読み込み・追加ルール
+- `references/accenture-understanding.md`: Accenture公式サイトから整理した会社理解、リインベンション文脈、Accenture風スライドの考え方。Accenture/アクセンチュアが主題または作風指定の場合に読む
 - `references/company-styles/*.json`: 登録済みの会社別スタイルデータ。現在は `references/company-styles/accenture.json` がAccenture風/グローバルコンサル資料風に対応
 - `references/powerpoint-quality.md`: 良いPPTXの品質基準、禁止事項、レイアウト型、自己採点、作り直しルール
 - `references/research-and-sources.md`: 会社資料・事実スライドの出典、確認日、claim/source紐づけルール
@@ -74,7 +75,7 @@ metadata:
 
 推奨中間成果物は `templates/slide_plan.schema.json` に沿ったJSON。事実は予測しない。予測してよいのは、構成、見せ方、図解形式、枚数、失敗リスク、QA観点。
 
-会社別スタイルが指定された場合は `references/company-style-routing.md` を読む。登録済みスタイルは `references/company-styles/*.json` から、`aliases`、`company`、`style_name` で照合する。Accenture/アクセンチュア風なら `references/company-styles/accenture.json` を読み、`company_style` としてslide planへ入れる。
+会社別スタイルが指定された場合は `references/company-style-routing.md` を読む。登録済みスタイルは `references/company-styles/*.json` から、`aliases`、`company`、`style_name` で照合する。Accenture/アクセンチュア風なら `references/company-styles/accenture.json` と `references/accenture-understanding.md` を読み、`company_style` としてslide planへ入れる。
 
 会社別スタイルは見た目の方向性であり、事実確認の代わりにしない。色、余白、文字階層、図解の種類、画像のトーン、避ける表現はスタイルJSONから使うが、売上・社員数・サービス名・最新トピックなどの事実は必ず公式情報で確認する。公式ロゴ、公式写真、独自テンプレート、既存スライドの丸写しは、利用権限が確認できない限り使わない。
 
@@ -145,6 +146,11 @@ Typography & Text Quality Rules:
 - Accenture風では、Reinvention Driven Enterprise Consulting Styleを使う。白背景70〜80%、黒/グレー情報15〜25%、`#A100FF` の紫アクセント5〜10%を目安にし、紫を背景全体に広げすぎない。紫は変革点・重要数字・キーワード・視線誘導だけに使う
 - Accenture風では、背景と文字のコントラストを必ず合わせる。白/薄グレー背景には黒または濃いグレー文字、黒/濃いグレー背景には白文字を使う。暗い画像の上に小さいグレー文字を置かない。明るい紫の上に白の小さい文字を置かない。読みにくい場合は半透明ではなく不透明に近いテキスト面を敷く
 - Accenture風では、大きな戦略的見出し、余白の多い構成、変革フレームワーク、Current state → Transformation → Future state、Business challenge + Technology capability + Business outcome、ロードマップ、エコシステム図、AI/データ/グローバルビジネスの本格ビジュアルを基準にする。かわいいイラスト、カラフルすぎるSaaS UI、過剰なグラデーション、スタートアップLP風、ゲーム風表現、長文、カード過多は避ける
+- Accentureを説明するときは、単なるIT企業・戦略コンサル・AI企業として扱わない。戦略、テクノロジー、AI/データ、クラウド、業界知見、オペレーション、人材、クリエイティビティをつなげて、企業のリインベンションを実行し、測定可能な価値へ変える会社として設計する
+- Accenture風のスライドは「見せる資料」ではなく「変革を動かす共同作業ツール」として設計する。写真を貼るだけ、意味のない抽象3D、装飾だけの矢印・ノードは禁止。ジャーニー、ロードマップ、ケイパビリティマップ、業務/技術/成果の接続図、Before/After、Challenge → Capability → Outcomeを優先する
+- Accenture風では、2枚目以降を同じ構成で量産しない。同じレイアウトを3枚以上連続させず、`Executive statement`、`Big number`、`Horizontal journey`、`3-point framework`、`Before/After`、`Capability map`、`Closing action` を混ぜる。特に「左テキスト＋右画像＋3点カード」を連続使用しない
+- Accenture風では、各スライドの主役を1つだけ決める。主役は「大見出し」「数字」「図解」「比較」「1キーワード」のいずれかにし、主役以外は小さく、薄く、少なくする。全要素を同じ重さで並べない
+- Accenture風の美しさは「要素を減らす」だけでなく、余白、線、サイズ差、配置の緊張感で作る。表紙は強いタイトル、短い副題、大きなビジュアル、小さい注記、紫アクセントに絞る。ボタン風ラベル、写真や画像の同位置反復、中途半端な暗色背景、ただの太字見出しは避ける
 - **1枚目で本格イラストの作風を確定する**。2枚目以降は、同じ画風、光、質感、人物/オブジェクト表現、余白、色、構図密度を継承する
 - 各スライドは `references/powerpoint-quality.md` のレイアウト型から選ぶ（例: `cover-hero`, `three-takeaways`, `metric-proof`, `process-flow`, `portfolio-chart`, `map-network`, `talk-track`, `source-note`）
 - **1スライド1メッセージ**にする。タイトルは単なる題名ではなく、そのスライドで言いたい結論にする

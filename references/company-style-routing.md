@@ -26,6 +26,7 @@ Each style JSON should include:
 1. Read the user brief and look for a style phrase such as "X風", "Xっぽい", "X style", or a known alias.
 2. Match the phrase against `aliases`, `company`, and `style_name` in `references/company-styles/*.json`.
 3. If a style matches, add `company_style` to `slide_plan.json` and merge the style into `design_dna`.
+   - For Accenture, also read `references/accenture-understanding.md` before planning the deck.
 4. If no style matches but the user provides enough style data, create a new JSON file under `references/company-styles/`.
 5. If no style matches and no data is available, ask for reference slides, screenshots, a style JSON, or public examples before claiming that a specific company style can be reproduced.
 

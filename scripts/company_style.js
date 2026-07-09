@@ -88,6 +88,7 @@ function companyStyleForPlan(style) {
     source: style.source,
     usage_note: style.usage_note || "",
     design_system: style.design_system || {},
+    company_understanding: style.company_understanding || {},
     brand_dna: style.brand_dna || {},
     visual_identity: style.visual_identity || {},
     slide_architecture: style.slide_architecture || {},
@@ -248,9 +249,15 @@ function companyStylePromptText(style) {
   const commonLayouts = (style.slide_architecture?.common_layouts || [])
     .map((item) => `${item.name}: ${item.structure}`)
     .join("; ");
+  const layoutVariation = style.slide_architecture?.layout_variation_rules;
+  const emphasis = style.slide_architecture?.emphasis_rules;
+  const simpleBeauty = style.slide_architecture?.simple_beauty_rules;
   return [
     `Company style: ${style.company || ""} / ${style.style_name || ""}`,
     style.usage_note ? `Usage note: ${style.usage_note}` : "",
+    style.company_understanding?.official_site_lens ? `Company understanding: ${style.company_understanding.official_site_lens}` : "",
+    style.company_understanding?.story_model ? `Story model: ${style.company_understanding.story_model.join(" → ")}` : "",
+    style.company_understanding?.slide_implication ? `Slide implication: ${style.company_understanding.slide_implication}` : "",
     style.image_generation_prompt || style.image2_prompt ? `Base style prompt: ${style.image_generation_prompt || style.image2_prompt}` : "",
     `Concept: ${styleConcepts(style).join(", ")}`,
     `Colors: primary ${colors.primary || ""}, background ${colors.background || ""}, text ${colors.text || ""}, secondary ${(colors.secondary || []).join(", ")}`,
@@ -260,6 +267,13 @@ function companyStylePromptText(style) {
     `Layout: ${Object.entries(layout).map(([key, value]) => `${key}=${value}`).join(", ")}`,
     `Typography: headline=${typography.headline}, body=${typography.body}, hierarchy=${typography.hierarchy}`,
     commonLayouts ? `Preferred layouts: ${commonLayouts}` : "",
+    layoutVariation?.rule ? `Layout variation rule: ${layoutVariation.rule}` : "",
+    layoutVariation?.required_mix ? `Required layout mix: ${layoutVariation.required_mix.join(", ")}` : "",
+    layoutVariation?.anti_ai_pattern ? `Avoid AI-like repetition: ${layoutVariation.anti_ai_pattern.join(", ")}` : "",
+    emphasis?.rule ? `Emphasis rule: ${emphasis.rule}` : "",
+    emphasis?.supporting_rule ? `Supporting elements rule: ${emphasis.supporting_rule}` : "",
+    simpleBeauty?.rule ? `Simple beauty rule: ${simpleBeauty.rule}` : "",
+    simpleBeauty?.cover_rule ? `Cover rule: ${simpleBeauty.cover_rule}` : "",
     `Visual elements: ${styleVisualElements(style).join(", ")}`,
     `Image style: ${styleImageStyle(style).join(", ")}`,
     style.chart_and_data_style?.chart_rules ? `Chart rules: ${Object.entries(style.chart_and_data_style.chart_rules).map(([key, value]) => `${key}=${value}`).join(", ")}` : "",

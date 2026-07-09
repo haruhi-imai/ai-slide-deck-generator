@@ -42,6 +42,32 @@
       "Abstract digital concepts are visualized through minimal premium graphics"
     ]
   },
+  "company_understanding": {
+    "official_site_lens": "Accenture should be understood as a reinvention partner that combines strategy, technology, AI/data, cloud, industry expertise, operations, human creativity, delivery governance, and client success to create measurable enterprise value.",
+    "not_this": [
+      "generic IT vendor",
+      "pure strategy consulting firm",
+      "AI-only company",
+      "startup-like digital agency",
+      "MBB-style logic document producer"
+    ],
+    "story_model": [
+      "Change pressure",
+      "Reinvention agenda",
+      "Business or industry challenge",
+      "Technology and data enabler",
+      "Operating model or delivery capability",
+      "Measurable value and human impact"
+    ],
+    "recruiting_translation": [
+      "What change is happening?",
+      "Where does Accenture intervene?",
+      "What work domains exist?",
+      "What capabilities can a student build?",
+      "How should the student connect their experience to Accenture?"
+    ],
+    "slide_implication": "Slides should work as execution and workshop tools: journeys, roadmaps, capability maps, ecosystem maps, before/after transformation, phase boxes, precise arrows, transformation rails, and outcome cards."
+  },
   "visual_identity": {
     "color_system": {
       "primary": {
@@ -113,7 +139,49 @@
         "structure": "Phase 1 → Phase 2 → Phase 3 → Business impact",
         "usage": "High"
       }
-    ]
+    ],
+    "layout_variation_rules": {
+      "rule": "Do not mass-produce the same middle-slide layout. Never use the same layout for three or more consecutive slides, and avoid repeating left text + right image + three cards across the deck.",
+      "required_mix": [
+        "Executive statement",
+        "Big number",
+        "Horizontal journey",
+        "3-point framework",
+        "Before/After",
+        "Capability map",
+        "Closing action"
+      ],
+      "anti_ai_pattern": [
+        "same image position on every slide",
+        "same three-card block on every slide",
+        "same title/body/visual weight on every slide",
+        "uniform slide rhythm with no hero moments"
+      ]
+    },
+    "emphasis_rules": {
+      "rule": "Every slide must choose exactly one visual hero: headline, number, diagram, comparison, or one keyword.",
+      "supporting_rule": "All non-hero elements should be smaller, lighter, and fewer. Do not give every element equal visual weight.",
+      "hierarchy_tools": [
+        "large strategic headline",
+        "oversized metric",
+        "single dominant framework",
+        "thin purple accent line",
+        "muted supporting copy",
+        "generous whitespace"
+      ]
+    },
+    "simple_beauty_rules": {
+      "rule": "Accenture-style beauty comes from disciplined restraint, not plain templates.",
+      "cover_rule": "A cover should use a strong title, short subtitle, large transformation visual, small note, and purple accent. Avoid button-like labels.",
+      "avoid": [
+        "cheap white template look",
+        "button-like labels",
+        "photo pasted into the same position on every slide",
+        "medium-dark backgrounds without strong contrast",
+        "plain bold headline with no layout tension",
+        "decorative diagrams whose message is unclear"
+      ]
+    }
   },
   "visual_language": {
     "preferred_elements": [
@@ -191,7 +259,12 @@
       "cute illustrations",
       "too many cards",
       "long text blocks",
-      "consumer marketing style"
+      "consumer marketing style",
+      "photo pasted into a template",
+      "meaningless abstract 3D objects",
+      "decoration-only arrows, nodes, waves, or particles",
+      "generic smiling office stock photos",
+      "MBB-style issue-tree density when the user wants Accenture-style execution material"
     ]
   },
   "source_policy": {

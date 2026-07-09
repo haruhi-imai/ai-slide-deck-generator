@@ -83,6 +83,7 @@
         "source": { "type": "string" },
         "usage_note": { "type": "string" },
         "design_system": { "type": "object" },
+        "company_understanding": { "type": "object" },
         "brand_dna": { "type": "object" },
         "visual_identity": { "type": "object" },
         "slide_architecture": { "type": "object" },
