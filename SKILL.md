@@ -105,7 +105,9 @@ node scripts/brief_to_plan.js \
 - 1枚目のイラストは原則としてスライド面積の50%以上、2枚目以降は30%以上を占める。小さなワンポイント画像だけで済ませない
 - **冒頭に「全スライド共通スタイル」ブロック**を1つ定義する（配色・キャラクター設定・トーンを固定し、全プロンプトの先頭に必ず付与する）。これがないとスライドごとにテイストがブレる
 - 会社別スタイルが有効なら、共通スタイルブロックに `company_style.image_generation_prompt`、`design_system.colors`、`layout`、`typography`、`visual_elements`、`image_style`、`avoid` を必ず混ぜる
-- Accenture風では、白背景、黒文字、大きな太字見出し、`#A100FF` の紫アクセント、高い余白、構造化されたコンサル図解、KPI/ロードマップ/2x2/プロセス図、テクノロジー寄りの本格ビジュアルを基準にする。かわいいイラスト、カラフルすぎるUI、過剰なグラデーション、スタートアップLP風、ゲーム風表現は避ける
+- Accenture風では、Reinvention Driven Enterprise Consulting Styleを使う。白背景70〜80%、黒/グレー情報15〜25%、`#A100FF` の紫アクセント5〜10%を目安にし、紫を背景全体に広げすぎない。紫は変革点・重要数字・キーワード・視線誘導だけに使う
+- Accenture風では、背景と文字のコントラストを必ず合わせる。白/薄グレー背景には黒または濃いグレー文字、黒/濃いグレー背景には白文字を使う。暗い画像の上に小さいグレー文字を置かない。明るい紫の上に白の小さい文字を置かない。読みにくい場合は半透明ではなく不透明に近いテキスト面を敷く
+- Accenture風では、大きな戦略的見出し、余白の多い構成、変革フレームワーク、Current state → Transformation → Future state、Business challenge + Technology capability + Business outcome、ロードマップ、エコシステム図、AI/データ/グローバルビジネスの本格ビジュアルを基準にする。かわいいイラスト、カラフルすぎるSaaS UI、過剰なグラデーション、スタートアップLP風、ゲーム風表現、長文、カード過多は避ける
 - **1枚目で本格イラストの作風を確定する**。2枚目以降は、同じ画風、光、質感、人物/オブジェクト表現、余白、色、構図密度を継承する
 - 各スライドは `references/powerpoint-quality.md` のレイアウト型から選ぶ（例: `cover-hero`, `three-takeaways`, `metric-proof`, `process-flow`, `portfolio-chart`, `map-network`, `talk-track`, `source-note`）
 - **1スライド1メッセージ**にする。タイトルは単なる題名ではなく、そのスライドで言いたい結論にする

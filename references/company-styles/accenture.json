@@ -6,78 +6,198 @@
     "アクセンチュア",
     "アクセンチュア風",
     "accenture style",
-    "accenture-style"
+    "accenture-style",
+    "reinvention driven enterprise consulting style"
   ],
-  "style_name": "Global Enterprise Consulting Style",
-  "category": "Global Consulting",
-  "usage_note": "非公式のAccenture風/グローバルコンサル資料風スタイル。公式ブランドの完全再現ではなく、公開資料から想起されるエンタープライズコンサル資料の作風として扱う。",
-  "design_system": {
-    "concept": [
-      "global",
-      "strategic",
-      "enterprise",
-      "technology-driven",
-      "data-driven"
-    ],
-    "colors": {
-      "primary": "#A100FF",
-      "background": "#FFFFFF",
-      "text": "#000000",
-      "secondary": [
-        "#F5F5F5",
-        "#666666"
+  "style_name": "Reinvention Driven Enterprise Consulting Style",
+  "category": "Global Technology Consulting & Business Transformation",
+  "usage_note": "非公式のAccenture風/エンタープライズ変革コンサル資料風スタイル。公式ブランドの完全再現ではなく、公開資料から想起される作風として扱う。",
+  "brand_dna": {
+    "core_identity": {
+      "mission": "Help organizations reinvent themselves through technology, strategy, and human ingenuity.",
+      "presentation_purpose": [
+        "create executive confidence",
+        "explain complex transformation",
+        "connect business strategy with technology execution"
+      ],
+      "target_audience": [
+        "CEO",
+        "CIO",
+        "business executives",
+        "enterprise decision makers"
       ]
     },
-    "layout": {
-      "grid": "structured consulting layout",
-      "title_position": "top-left",
-      "whitespace": "high",
-      "density": "medium",
-      "style": "minimal executive presentation"
-    },
-    "typography": {
-      "headline": "large bold sans-serif",
-      "body": "compact readable sans-serif",
-      "hierarchy": "strong contrast between title and body"
-    },
-    "visual_elements": [
-      "framework diagrams",
-      "business charts",
-      "process flows",
-      "2x2 matrix",
-      "roadmaps",
-      "KPI visualization"
-    ],
-    "image_style": [
-      "technology-focused",
+    "emotional_direction": [
+      "intelligent",
       "future-oriented",
-      "professional business photography",
-      "minimal abstract graphics"
+      "confident",
+      "transformational",
+      "enterprise-grade"
     ],
-    "avoid": [
-      "cute illustrations",
-      "colorful design",
-      "excessive gradients",
-      "startup landing page style",
-      "decorative elements",
-      "game-like UI"
+    "unique_characteristics": [
+      "Technology is presented as a business transformation driver, not just a technical capability",
+      "Complex concepts are simplified into clear strategic frameworks",
+      "Future vision and current business impact are connected",
+      "Large-scale enterprise credibility is emphasized",
+      "Abstract digital concepts are visualized through minimal premium graphics"
     ]
   },
-  "slide_types": {
-    "cover-hero": "White executive cover with a strong black headline, purple accent block, and one premium technology/business visual occupying a large but disciplined area.",
-    "three-takeaways": "Three concise executive points in a structured grid with one serious image2 visual supporting the message.",
-    "metric-proof": "Large metric or claim area, restrained chart treatment, purple highlight, and editable text for exact numbers.",
-    "process-flow": "Clean left-to-right or top-to-bottom process flow with minimal labels and a serious technology/business scene.",
-    "comparison": "2x2 or two-column executive comparison with high whitespace and concise labels.",
-    "portfolio-chart": "Consulting-style portfolio or service map with chart elements kept editable in PPTX.",
-    "map-network": "Global or operating-model network visual with restrained nodes, purple accents, and no fake logos.",
-    "roadmap": "Minimal timeline/roadmap with clear phases and a technology-driven image2 backdrop.",
-    "source-note": "Plain white source slide with compact citations, no decorative illustration beyond a small consistent motif."
+  "visual_identity": {
+    "color_system": {
+      "primary": {
+        "name": "Accenture Purple",
+        "hex": "#A100FF",
+        "usage": "Use only for emphasis, transformation points, important numbers, keywords, and key visual anchors"
+      },
+      "base_colors": {
+        "white": "#FFFFFF",
+        "black": "#000000",
+        "dark_gray": "#2D2D2D",
+        "light_gray": "#F5F5F5"
+      },
+      "color_ratio": {
+        "white_space": "70-80%",
+        "black_gray_information": "15-25%",
+        "purple_accent": "5-10%"
+      },
+      "rule": "Purple should never dominate the slide. It represents moments of change, innovation, and strategic importance."
+    },
+    "typography": {
+      "style": "Modern global enterprise sans-serif",
+      "headline": {
+        "size": "large",
+        "weight": "bold",
+        "character": [
+          "short",
+          "assertive",
+          "strategic"
+        ]
+      },
+      "headline_examples": [
+        "Reinventing enterprise with AI",
+        "The next era of digital transformation",
+        "Building the future of business"
+      ],
+      "body": {
+        "density": "medium-low",
+        "rule": "Avoid paragraphs. Convert explanations into structured insights."
+      }
+    },
+    "contrast_rule": "Always match text color to background. Use black or dark gray text on white/light gray areas, and white text only on black/dark gray areas. Do not place small gray text on dark image backgrounds or white text over bright purple."
+  },
+  "slide_architecture": {
+    "fundamental_rule": "One slide = one strategic message",
+    "information_ratio": {
+      "main_message": "30%",
+      "visual_explanation": "50%",
+      "supporting_information": "20%"
+    },
+    "common_layouts": [
+      {
+        "name": "Executive Statement Slide",
+        "structure": "Large statement + supporting visual + impact metric",
+        "usage": "Very High"
+      },
+      {
+        "name": "Transformation Framework",
+        "structure": "Current state → Transformation → Future state",
+        "usage": "Very High"
+      },
+      {
+        "name": "Business Technology Connection",
+        "structure": "Business challenge + Technology capability + Business outcome",
+        "usage": "High"
+      },
+      {
+        "name": "Journey Roadmap",
+        "structure": "Phase 1 → Phase 2 → Phase 3 → Business impact",
+        "usage": "High"
+      }
+    ]
+  },
+  "visual_language": {
+    "preferred_elements": [
+      "strategic frameworks",
+      "process diagrams",
+      "ecosystem maps",
+      "business transformation models",
+      "large numerical highlights",
+      "minimal data visualization",
+      "abstract technology visuals"
+    ],
+    "shape_language": {
+      "geometry": "clean geometric forms",
+      "corners": "slightly rounded or square",
+      "lines": "thin and precise",
+      "shadow": "minimal"
+    },
+    "icon_style": {
+      "usage": "limited",
+      "style": "simple outline icons",
+      "avoid": "cartoon icons"
+    }
+  },
+  "image_direction": {
+    "preferred_topics": [
+      "AI transformation",
+      "human and technology collaboration",
+      "digital ecosystems",
+      "future enterprise",
+      "global business"
+    ],
+    "photo_style": {
+      "tone": "premium enterprise",
+      "color": "cool neutral",
+      "composition": "wide cinematic",
+      "subjects": "business professionals, technology environments"
+    },
+    "avoid": [
+      "generic office stock photos",
+      "happy smiling business people",
+      "consumer lifestyle imagery"
+    ]
+  },
+  "chart_and_data_style": {
+    "preferred": [
+      "bar charts",
+      "framework diagrams",
+      "2x2 matrix",
+      "roadmaps",
+      "before-after comparison"
+    ],
+    "chart_rules": {
+      "colors": "one primary accent color",
+      "grid": "minimal",
+      "numbers": "large emphasis",
+      "labels": "short"
+    }
+  },
+  "storytelling_pattern": {
+    "preferred_story": [
+      "Challenge",
+      "Why now",
+      "Transformation approach",
+      "Technology enabler",
+      "Business impact"
+    ],
+    "presentation_flow": "Problem → Insight → Solution → Transformation → Outcome"
+  },
+  "forbidden_patterns": {
+    "avoid": [
+      "startup landing page style",
+      "bright colorful SaaS design",
+      "heavy gradients",
+      "gaming UI",
+      "cute illustrations",
+      "too many cards",
+      "long text blocks",
+      "consumer marketing style"
+    ]
   },
   "source_policy": {
     "facts": "Company facts must still come from official Accenture sources or other primary sources. This style file only controls visual direction.",
     "brand_assets": "Do not reproduce official Accenture logos, proprietary diagrams, or official photography unless the user provides rights or a permitted source.",
-    "disclaimer": "For external output, note that the deck is a non-official sample inspired by a global consulting presentation style."
+    "disclaimer": "For external output, note that the deck is a non-official sample inspired by an enterprise consulting presentation style."
   },
-  "image_generation_prompt": "Create a premium enterprise consulting PowerPoint slide inspired by global strategy consulting firms. Use a clean white background, large bold typography, structured grid layout, extensive whitespace, black text with purple accent color (#A100FF). Include consulting-style frameworks, charts, strategic diagrams and executive presentation aesthetics. The slide should feel global, professional, intelligent and technology-driven. Avoid playful illustrations, excessive decoration and colorful UI elements."
+  "image2_prompt": "Create a premium enterprise consulting PowerPoint slide inspired by Accenture's design DNA. Use a clean white canvas with large strategic typography, minimal Accenture purple accents, strong visual hierarchy, and executive consulting aesthetics. The slide should communicate business transformation, AI innovation, and enterprise reinvention. Use structured frameworks, transformation journeys, ecosystem diagrams, and sophisticated data visualization. Maintain 70-80% whitespace, use black and gray information layers, and reserve purple only for key transformation points. The overall feeling should be global, intelligent, future-oriented, and suitable for CEO-level presentations. Avoid startup design, colorful UI cards, excessive gradients, playful illustrations, and decorative elements."
 }

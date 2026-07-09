@@ -88,14 +88,109 @@ function companyStyleForPlan(style) {
     source: style.source,
     usage_note: style.usage_note || "",
     design_system: style.design_system || {},
+    brand_dna: style.brand_dna || {},
+    visual_identity: style.visual_identity || {},
+    slide_architecture: style.slide_architecture || {},
+    visual_language: style.visual_language || {},
+    image_direction: style.image_direction || {},
+    chart_and_data_style: style.chart_and_data_style || {},
+    storytelling_pattern: style.storytelling_pattern || {},
+    forbidden_patterns: style.forbidden_patterns || {},
     slide_types: style.slide_types || {},
     source_policy: style.source_policy || {},
-    image_generation_prompt: style.image_generation_prompt || "",
+    image_generation_prompt: style.image_generation_prompt || style.image2_prompt || "",
+    image2_prompt: style.image2_prompt || "",
   };
 }
 
+function styleColorSystem(style) {
+  const legacy = style?.design_system?.colors || {};
+  const modern = style?.visual_identity?.color_system || {};
+  const base = modern.base_colors || {};
+  return {
+    primary: modern.primary?.hex || legacy.primary || "",
+    background: base.white || legacy.background || "",
+    text: base.black || legacy.text || "",
+    secondary: [
+      base.light_gray,
+      base.dark_gray,
+      ...(legacy.secondary || []),
+    ].filter(Boolean),
+    color_ratio: modern.color_ratio || null,
+    rule: modern.rule || "",
+  };
+}
+
+function styleTypography(style) {
+  const legacy = style?.design_system?.typography || {};
+  const modern = style?.visual_identity?.typography || {};
+  return {
+    headline: [
+      modern.headline?.size,
+      modern.headline?.weight,
+      ...(modern.headline?.character || []),
+      legacy.headline,
+    ].filter(Boolean).join(" "),
+    body: [
+      modern.body?.density,
+      modern.body?.rule,
+      legacy.body,
+    ].filter(Boolean).join("; "),
+    hierarchy: legacy.hierarchy || modern.style || "",
+  };
+}
+
+function styleLayout(style) {
+  const legacy = style?.design_system?.layout || {};
+  const architecture = style?.slide_architecture || {};
+  return {
+    style: legacy.style || "executive consulting presentation",
+    grid: legacy.grid || "structured framework grid",
+    title_position: legacy.title_position || "top-left",
+    whitespace: legacy.whitespace || (architecture.information_ratio?.visual_explanation ? "high" : ""),
+    density: legacy.density || "medium-low",
+    fundamental_rule: architecture.fundamental_rule || "",
+  };
+}
+
+function styleConcepts(style) {
+  return [
+    ...(style?.design_system?.concept || []),
+    ...(style?.brand_dna?.emotional_direction || []),
+    ...(style?.brand_dna?.unique_characteristics || []),
+  ].filter(Boolean);
+}
+
+function styleVisualElements(style) {
+  return [
+    ...(style?.design_system?.visual_elements || []),
+    ...(style?.visual_language?.preferred_elements || []),
+    ...(style?.chart_and_data_style?.preferred || []),
+  ].filter(Boolean);
+}
+
+function styleImageStyle(style) {
+  const photo = style?.image_direction?.photo_style || {};
+  return [
+    ...(style?.design_system?.image_style || []),
+    ...(style?.image_direction?.preferred_topics || []),
+    photo.tone,
+    photo.color,
+    photo.composition,
+    photo.subjects,
+  ].filter(Boolean);
+}
+
+function styleAvoid(style) {
+  return [
+    ...(style?.design_system?.avoid || []),
+    ...(style?.image_direction?.avoid || []),
+    ...(style?.forbidden_patterns?.avoid || []),
+  ].filter(Boolean);
+}
+
 function stylePalette(style) {
-  const colors = style?.design_system?.colors || {};
+  const colors = styleColorSystem(style);
   return [
     colors.background,
     colors.text,
@@ -106,9 +201,9 @@ function stylePalette(style) {
 
 function mergeStyleIntoDesignDna(dna, style) {
   if (!style) return dna;
-  const ds = style.design_system || {};
-  const layout = ds.layout || {};
-  const typography = ds.typography || {};
+  const colors = styleColorSystem(style);
+  const layout = styleLayout(style);
+  const typography = styleTypography(style);
   return {
     ...dna,
     palette: stylePalette(style),
@@ -125,33 +220,51 @@ function mergeStyleIntoDesignDna(dna, style) {
       layout.density ? `density: ${layout.density}` : "",
     ].filter(Boolean).join("; "),
     illustration_style: [
-      ...(ds.image_style || []),
-      ...(ds.concept || []),
+      ...styleImageStyle(style),
+      ...styleConcepts(style),
     ].join("; "),
     motifs: [
-      ...(ds.visual_elements || []),
-      ...(ds.concept || []),
+      ...styleVisualElements(style),
+      ...styleConcepts(style),
     ].filter(Boolean),
     spacing: layout.whitespace ? `${layout.whitespace} whitespace with consistent consulting-grid margins` : dna.spacing,
-    review_notes: `Use ${style.style_name || style.company} from ${style.source || "company style data"} as a non-official style reference. ${style.usage_note || ""}`.trim(),
+    review_notes: [
+      `Use ${style.style_name || style.company} from ${style.source || "company style data"} as a non-official style reference.`,
+      style.usage_note || "",
+      colors.rule ? `Color rule: ${colors.rule}` : "",
+      style.visual_identity?.contrast_rule ? `Contrast rule: ${style.visual_identity.contrast_rule}` : "",
+    ].filter(Boolean).join(" ").trim(),
   };
 }
 
 function companyStylePromptText(style) {
   if (!style) return "";
-  const ds = style.design_system || {};
-  const colors = ds.colors || {};
+  const colors = styleColorSystem(style);
+  const layout = styleLayout(style);
+  const typography = styleTypography(style);
+  const colorRatio = colors.color_ratio
+    ? Object.entries(colors.color_ratio).map(([key, value]) => `${key}=${value}`).join(", ")
+    : "";
+  const commonLayouts = (style.slide_architecture?.common_layouts || [])
+    .map((item) => `${item.name}: ${item.structure}`)
+    .join("; ");
   return [
     `Company style: ${style.company || ""} / ${style.style_name || ""}`,
     style.usage_note ? `Usage note: ${style.usage_note}` : "",
-    style.image_generation_prompt ? `Base style prompt: ${style.image_generation_prompt}` : "",
-    `Concept: ${(ds.concept || []).join(", ")}`,
+    style.image_generation_prompt || style.image2_prompt ? `Base style prompt: ${style.image_generation_prompt || style.image2_prompt}` : "",
+    `Concept: ${styleConcepts(style).join(", ")}`,
     `Colors: primary ${colors.primary || ""}, background ${colors.background || ""}, text ${colors.text || ""}, secondary ${(colors.secondary || []).join(", ")}`,
-    ds.layout ? `Layout: ${Object.entries(ds.layout).map(([key, value]) => `${key}=${value}`).join(", ")}` : "",
-    ds.typography ? `Typography: ${Object.entries(ds.typography).map(([key, value]) => `${key}=${value}`).join(", ")}` : "",
-    `Visual elements: ${(ds.visual_elements || []).join(", ")}`,
-    `Image style: ${(ds.image_style || []).join(", ")}`,
-    `Avoid: ${(ds.avoid || []).join(", ")}`,
+    colorRatio ? `Color ratio: ${colorRatio}` : "",
+    colors.rule ? `Color rule: ${colors.rule}` : "",
+    style.visual_identity?.contrast_rule ? `Contrast rule: ${style.visual_identity.contrast_rule}` : "",
+    `Layout: ${Object.entries(layout).map(([key, value]) => `${key}=${value}`).join(", ")}`,
+    `Typography: headline=${typography.headline}, body=${typography.body}, hierarchy=${typography.hierarchy}`,
+    commonLayouts ? `Preferred layouts: ${commonLayouts}` : "",
+    `Visual elements: ${styleVisualElements(style).join(", ")}`,
+    `Image style: ${styleImageStyle(style).join(", ")}`,
+    style.chart_and_data_style?.chart_rules ? `Chart rules: ${Object.entries(style.chart_and_data_style.chart_rules).map(([key, value]) => `${key}=${value}`).join(", ")}` : "",
+    style.storytelling_pattern?.presentation_flow ? `Story flow: ${style.storytelling_pattern.presentation_flow}` : "",
+    `Avoid: ${styleAvoid(style).join(", ")}`,
     style.source_policy?.brand_assets ? `Brand boundary: ${style.source_policy.brand_assets}` : "",
   ].filter(Boolean).join("\n");
 }

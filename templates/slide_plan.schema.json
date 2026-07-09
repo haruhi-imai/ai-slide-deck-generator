@@ -83,9 +83,18 @@
         "source": { "type": "string" },
         "usage_note": { "type": "string" },
         "design_system": { "type": "object" },
+        "brand_dna": { "type": "object" },
+        "visual_identity": { "type": "object" },
+        "slide_architecture": { "type": "object" },
+        "visual_language": { "type": "object" },
+        "image_direction": { "type": "object" },
+        "chart_and_data_style": { "type": "object" },
+        "storytelling_pattern": { "type": "object" },
+        "forbidden_patterns": { "type": "object" },
         "slide_types": { "type": "object" },
         "source_policy": { "type": "object" },
-        "image_generation_prompt": { "type": "string" }
+        "image_generation_prompt": { "type": "string" },
+        "image2_prompt": { "type": "string" }
       },
       "additionalProperties": false
     },

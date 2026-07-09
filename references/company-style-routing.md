@@ -36,6 +36,8 @@ Each style JSON should include:
 - Describe output as "inspired by" or "style reference", not as an official company template.
 - Apply the style to layout, typography, palette, density, chart treatment, and image prompts.
 - Keep exact numbers, citations, Japanese body text, and chart labels editable in PPTX.
+- Enforce text/background contrast from the style. If a style defines a contrast rule, put it into `design_dna.review_notes`, every image prompt, and the PPTX layout notes.
+- Do not let an accent color become the whole design unless the style explicitly says so. For Accenture-style decks, purple is an accent for change and importance, not a full-slide dominant fill.
 
 ## Prompt Integration
 
@@ -47,6 +49,7 @@ When a style is active, every image2/gpt-image-2 prompt must include:
 - Expected visual elements
 - Image style
 - Avoid list as negative instructions
+- Contrast rules and color-ratio rules
 - The instruction to use slide 1 as the master reference for later slides
 
 ## Adding Future Styles

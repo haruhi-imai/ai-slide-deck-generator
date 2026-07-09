@@ -61,6 +61,8 @@ Rules:
 - Repeat the shared style block at the top of every prompt.
 - If a company style is active, read `references/company-style-routing.md` and the matching `references/company-styles/<slug>.json`, then include its `image_generation_prompt`, colors, layout, typography, visual elements, image style, and avoid list in every prompt.
 - Treat company style as inspiration only. Do not reproduce logos, official templates, proprietary diagrams, or official photography unless rights are clear.
+- For Accenture-style decks, keep purple as an accent, not the dominant background: target 70-80% white/light whitespace, 15-25% black/gray information layers, and 5-10% purple emphasis. Purple marks transformation points, important numbers, keywords, and visual anchors.
+- Always specify text/background contrast. Use black or dark gray text on white/light gray areas, white text only on black/dark gray areas, and add a clean opaque or near-opaque text panel over images when readability is uncertain.
 - State that text accuracy and readability are critical.
 - Avoid asking the model to reproduce official logos unless the user has rights and the use is appropriate.
 
