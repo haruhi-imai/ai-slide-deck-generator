@@ -59,6 +59,8 @@ Rules:
 - For dense content, switch to `hybrid`: generate serious image2/gpt-image-2 illustrations with little/no text, then put dense text in editable PPTX elements.
 - Specify composition spatially: left/right, top/bottom, hero object, cards, timeline, flow, matrix.
 - Repeat the shared style block at the top of every prompt.
+- If a company style is active, read `references/company-style-routing.md` and the matching `references/company-styles/<slug>.json`, then include its `image_generation_prompt`, colors, layout, typography, visual elements, image style, and avoid list in every prompt.
+- Treat company style as inspiration only. Do not reproduce logos, official templates, proprietary diagrams, or official photography unless rights are clear.
 - State that text accuracy and readability are critical.
 - Avoid asking the model to reproduce official logos unless the user has rights and the use is appropriate.
 

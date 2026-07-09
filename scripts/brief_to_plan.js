@@ -9,6 +9,11 @@
 
 const fs = require("fs");
 const path = require("path");
+const {
+  detectCompanyStyle,
+  companyStyleForPlan,
+  mergeStyleIntoDesignDna,
+} = require("./company_style");
 
 function parseArgs(argv) {
   const args = {};
@@ -250,8 +255,8 @@ function buildSlides(planTitle, route, factCheckRequired, requestedCount, global
   });
 }
 
-function makeDesignDna(referenceSlideId, title, route, deckType) {
-  return {
+function makeDesignDna(referenceSlideId, title, route, deckType, companyStyle) {
+  const dna = {
     status: "planned",
     reference_slide_id: referenceSlideId,
     extracted_from_image: null,
@@ -271,6 +276,7 @@ function makeDesignDna(referenceSlideId, title, route, deckType) {
     spacing: "consistent outer margins, title baseline, card gaps, and illustration safe area from slide 1",
     review_notes: "",
   };
+  return mergeStyleIntoDesignDna(dna, companyStyle);
 }
 
 function makeResearchTasks(factCheckRequired, deckType) {
@@ -294,6 +300,7 @@ function buildPlan(args) {
   const factCheckRequired =
     riskFlags.includes("current-facts") || riskFlags.includes("legal-financial-medical") || riskFlags.includes("external-release");
   const title = inferTitle(brief, args.title);
+  const companyStyle = detectCompanyStyle(brief);
   const expectedCount = args.count || defaultSlideCount(factCheckRequired, deckType);
   const slides = buildSlides(title, route, factCheckRequired, expectedCount, riskFlags, deckType);
 
@@ -312,10 +319,13 @@ function buildPlan(args) {
     source_policy: factCheckRequired ? "official-sources" : "no-external-facts",
     expected_count: expectedCount,
     visual_style:
-      route === "image-full-bleed"
+      companyStyle
+        ? `${companyStyle.style_name || companyStyle.company} with serious image2-generated illustrations and editable verified PPTX text`
+        : route === "image-full-bleed"
         ? "cohesive serious illustrated slide images"
         : "serious image2-generated illustrations with editable verified PPTX text",
-    design_dna: makeDesignDna(slides[0].id, title, route, deckType),
+    company_style: companyStyleForPlan(companyStyle),
+    design_dna: makeDesignDna(slides[0].id, title, route, deckType, companyStyle),
     research_tasks: makeResearchTasks(factCheckRequired, deckType),
     risk_flags: riskFlags,
     sources: [],

@@ -45,6 +45,8 @@ metadata:
 - `references/prompt-routing.md`: brief解析、画像/PPTX/ハイブリッドの出力ルート判定、事実確認ルール
 - `references/gpt-image-2-prompts.md`: gpt-image-2向けのスライド画像プロンプト設計、API選択、失敗リスク予測
 - `references/image-provider-routing.md`: Codex/Claude Code/APIキー有無に応じた画像生成プロバイダー選択。Codexではネイティブimage2、Claude CodeではCodex呼び出しルートを使う場合に読む
+- `references/company-style-routing.md`: 「アクセンチュア風」「BayCurrent風」「<company> style」など会社別作風を指定された場合の読み込み・追加ルール
+- `references/company-styles/*.json`: 登録済みの会社別スタイルデータ。現在は `references/company-styles/accenture.json` がAccenture風/グローバルコンサル資料風に対応
 - `references/powerpoint-quality.md`: 良いPPTXの品質基準、禁止事項、レイアウト型、自己採点、作り直しルール
 - `references/research-and-sources.md`: 会社資料・事実スライドの出典、確認日、claim/source紐づけルール
 - `references/qa-rubric.md`: 生成前・生成後・提出前QAの判定基準
@@ -67,8 +69,13 @@ metadata:
 - 事実確認要否: 実在企業・人物・製品・市場・価格・法律・規制・統計を含むか
 - 画像生成失敗リスク: 文字量、表の細かさ、固有名詞、ブランド素材、図解複雑度
 - 本格イラスト要件: 各スライドの主役イラスト、共通モチーフ、人物/物体/空間/抽象表現、文字をPPTX側に逃がす範囲
+- 会社別スタイル指定: 「アクセンチュア風」「X社っぽい」「X style」など、見た目の参照元が指定されているか
 
 推奨中間成果物は `templates/slide_plan.schema.json` に沿ったJSON。事実は予測しない。予測してよいのは、構成、見せ方、図解形式、枚数、失敗リスク、QA観点。
+
+会社別スタイルが指定された場合は `references/company-style-routing.md` を読む。登録済みスタイルは `references/company-styles/*.json` から、`aliases`、`company`、`style_name` で照合する。Accenture/アクセンチュア風なら `references/company-styles/accenture.json` を読み、`company_style` としてslide planへ入れる。
+
+会社別スタイルは見た目の方向性であり、事実確認の代わりにしない。色、余白、文字階層、図解の種類、画像のトーン、避ける表現はスタイルJSONから使うが、売上・社員数・サービス名・最新トピックなどの事実は必ず公式情報で確認する。公式ロゴ、公式写真、独自テンプレート、既存スライドの丸写しは、利用権限が確認できない限り使わない。
 
 会社・団体・製品・人物が主題なら、設計前に必ず調査メモを作る。最低限以下を確認する：
 - 正式名称、主な事業、最新の代表者/経営陣
@@ -97,6 +104,8 @@ node scripts/brief_to_plan.js \
 - PPTX図形、簡易アイコン、棒グラフ、ノード線は補助要素としてのみ使う。これらを本格イラストの代わりにしない
 - 1枚目のイラストは原則としてスライド面積の50%以上、2枚目以降は30%以上を占める。小さなワンポイント画像だけで済ませない
 - **冒頭に「全スライド共通スタイル」ブロック**を1つ定義する（配色・キャラクター設定・トーンを固定し、全プロンプトの先頭に必ず付与する）。これがないとスライドごとにテイストがブレる
+- 会社別スタイルが有効なら、共通スタイルブロックに `company_style.image_generation_prompt`、`design_system.colors`、`layout`、`typography`、`visual_elements`、`image_style`、`avoid` を必ず混ぜる
+- Accenture風では、白背景、黒文字、大きな太字見出し、`#A100FF` の紫アクセント、高い余白、構造化されたコンサル図解、KPI/ロードマップ/2x2/プロセス図、テクノロジー寄りの本格ビジュアルを基準にする。かわいいイラスト、カラフルすぎるUI、過剰なグラデーション、スタートアップLP風、ゲーム風表現は避ける
 - **1枚目で本格イラストの作風を確定する**。2枚目以降は、同じ画風、光、質感、人物/オブジェクト表現、余白、色、構図密度を継承する
 - 各スライドは `references/powerpoint-quality.md` のレイアウト型から選ぶ（例: `cover-hero`, `three-takeaways`, `metric-proof`, `process-flow`, `portfolio-chart`, `map-network`, `talk-track`, `source-note`）
 - **1スライド1メッセージ**にする。タイトルは単なる題名ではなく、そのスライドで言いたい結論にする

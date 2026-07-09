@@ -69,6 +69,26 @@
     "visual_style": {
       "type": "string"
     },
+    "company_style": {
+      "type": ["object", "null"],
+      "properties": {
+        "slug": { "type": "string" },
+        "company": { "type": "string" },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "style_name": { "type": "string" },
+        "category": { "type": "string" },
+        "source": { "type": "string" },
+        "usage_note": { "type": "string" },
+        "design_system": { "type": "object" },
+        "slide_types": { "type": "object" },
+        "source_policy": { "type": "object" },
+        "image_generation_prompt": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
     "design_dna": {
       "type": "object",
       "required": [

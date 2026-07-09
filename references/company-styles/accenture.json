@@ -1,0 +1,83 @@
+{
+  "company": "Accenture",
+  "aliases": [
+    "Accenture",
+    "accenture",
+    "アクセンチュア",
+    "アクセンチュア風",
+    "accenture style",
+    "accenture-style"
+  ],
+  "style_name": "Global Enterprise Consulting Style",
+  "category": "Global Consulting",
+  "usage_note": "非公式のAccenture風/グローバルコンサル資料風スタイル。公式ブランドの完全再現ではなく、公開資料から想起されるエンタープライズコンサル資料の作風として扱う。",
+  "design_system": {
+    "concept": [
+      "global",
+      "strategic",
+      "enterprise",
+      "technology-driven",
+      "data-driven"
+    ],
+    "colors": {
+      "primary": "#A100FF",
+      "background": "#FFFFFF",
+      "text": "#000000",
+      "secondary": [
+        "#F5F5F5",
+        "#666666"
+      ]
+    },
+    "layout": {
+      "grid": "structured consulting layout",
+      "title_position": "top-left",
+      "whitespace": "high",
+      "density": "medium",
+      "style": "minimal executive presentation"
+    },
+    "typography": {
+      "headline": "large bold sans-serif",
+      "body": "compact readable sans-serif",
+      "hierarchy": "strong contrast between title and body"
+    },
+    "visual_elements": [
+      "framework diagrams",
+      "business charts",
+      "process flows",
+      "2x2 matrix",
+      "roadmaps",
+      "KPI visualization"
+    ],
+    "image_style": [
+      "technology-focused",
+      "future-oriented",
+      "professional business photography",
+      "minimal abstract graphics"
+    ],
+    "avoid": [
+      "cute illustrations",
+      "colorful design",
+      "excessive gradients",
+      "startup landing page style",
+      "decorative elements",
+      "game-like UI"
+    ]
+  },
+  "slide_types": {
+    "cover-hero": "White executive cover with a strong black headline, purple accent block, and one premium technology/business visual occupying a large but disciplined area.",
+    "three-takeaways": "Three concise executive points in a structured grid with one serious image2 visual supporting the message.",
+    "metric-proof": "Large metric or claim area, restrained chart treatment, purple highlight, and editable text for exact numbers.",
+    "process-flow": "Clean left-to-right or top-to-bottom process flow with minimal labels and a serious technology/business scene.",
+    "comparison": "2x2 or two-column executive comparison with high whitespace and concise labels.",
+    "portfolio-chart": "Consulting-style portfolio or service map with chart elements kept editable in PPTX.",
+    "map-network": "Global or operating-model network visual with restrained nodes, purple accents, and no fake logos.",
+    "roadmap": "Minimal timeline/roadmap with clear phases and a technology-driven image2 backdrop.",
+    "source-note": "Plain white source slide with compact citations, no decorative illustration beyond a small consistent motif."
+  },
+  "source_policy": {
+    "facts": "Company facts must still come from official Accenture sources or other primary sources. This style file only controls visual direction.",
+    "brand_assets": "Do not reproduce official Accenture logos, proprietary diagrams, or official photography unless the user provides rights or a permitted source.",
+    "disclaimer": "For external output, note that the deck is a non-official sample inspired by a global consulting presentation style."
+  },
+  "image_generation_prompt": "Create a premium enterprise consulting PowerPoint slide inspired by global strategy consulting firms. Use a clean white background, large bold typography, structured grid layout, extensive whitespace, black text with purple accent color (#A100FF). Include consulting-style frameworks, charts, strategic diagrams and executive presentation aesthetics. The slide should feel global, professional, intelligent and technology-driven. Avoid playful illustrations, excessive decoration and colorful UI elements."
+}

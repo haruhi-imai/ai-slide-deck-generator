@@ -8,6 +8,10 @@
 
 const fs = require("fs");
 const path = require("path");
+const {
+  loadCompanyStyleFromPlan,
+  companyStylePromptText,
+} = require("./company_style");
 
 function parseArgs(argv) {
   const args = {};
@@ -50,7 +54,7 @@ function designDnaText(dna) {
   ].filter(Boolean).join("\n");
 }
 
-function commonStyle(plan) {
+function commonStyle(plan, companyStyle) {
   const dna = plan.design_dna || {};
   return [
     "Premium serious business illustration style for a Japanese presentation deck.",
@@ -59,12 +63,13 @@ function commonStyle(plan) {
     `Purpose: ${plan.purpose}`,
     `Color palette: ${(dna.palette || ["deep neutral base", "clean white surface", "strong accent"]).join(", ")}.`,
     `Illustration style: ${dna.illustration_style || "detailed editorial business scene with consistent lighting, depth, and polished composition"}.`,
+    companyStyle ? companyStylePromptText(companyStyle) : "",
     "No official logos, no fake brand marks, no small unreadable labels.",
     "Keep generated artwork mostly text-free. Verified Japanese text, numbers, URLs, and citations will be added later as editable PPTX text.",
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
-function slidePrompt(plan, slide, index, args) {
+function slidePrompt(plan, slide, index, args, companyStyle) {
   const title = slide.title || slide.id || `slide_${index + 1}`;
   const reference = index === 0
     ? "- Establish the master visual system for the whole deck."
@@ -75,7 +80,7 @@ function slidePrompt(plan, slide, index, args) {
     "",
     "```text",
     "[Common style]",
-    commonStyle(plan),
+    commonStyle(plan, companyStyle),
     "",
     "[Design DNA]",
     designDnaText(plan.design_dna),
@@ -103,6 +108,8 @@ function slidePrompt(plan, slide, index, args) {
     "- No dense Japanese text in the generated image.",
     "- No invented numbers, logos, source URLs, or brand assets.",
     "- Important text, figures, and citations will be overlaid in PPTX.",
+    companyStyle?.design_system?.avoid?.length ? "Negative instructions from company style:" : "",
+    companyStyle?.design_system?.avoid?.length ? asList(companyStyle.design_system.avoid) : "",
     "QA focus:",
     `- message_clarity >= ${index === 0 ? 9 : 8}`,
     `- illustration_strength >= ${index === 0 ? 9 : 8}`,
@@ -118,6 +125,7 @@ function slidePrompt(plan, slide, index, args) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const plan = readJson(args.plan);
+  const companyStyle = loadCompanyStyleFromPlan(plan);
   if (!Array.isArray(plan.slides) || plan.slides.length === 0) {
     throw new Error("slide_plan.json must include slides");
   }
@@ -129,9 +137,10 @@ function main() {
     "Quality: high",
     "",
     "Generate slide_01 first. Review it and update design_dna before generating the remaining slides.",
+    companyStyle ? `Company style reference: ${companyStyle.company} / ${companyStyle.style_name} (${companyStyle.source || "embedded"})` : "",
     "",
-  ];
-  plan.slides.forEach((slide, index) => lines.push(slidePrompt(plan, slide, index, args)));
+  ].filter((line) => line !== "");
+  plan.slides.forEach((slide, index) => lines.push(slidePrompt(plan, slide, index, args, companyStyle)));
   fs.mkdirSync(path.dirname(args.out), { recursive: true });
   fs.writeFileSync(args.out, lines.join("\n"));
   console.log(`Wrote ${args.out}`);
