@@ -70,6 +70,8 @@ Choose a layout pattern before building each slide:
 - Avoid paragraphs unless the slide is explicitly a quote/source slide.
 - Use editable PPTX text for company names, figures, dates, sources, and labels.
 - Do not ask image2/gpt-image-2 to render dense Japanese text, small numbers, URLs, legal text, or citation lists.
+- Reserve text zones before generating artwork. Do not solve readability by placing large opaque panels over the strongest part of the illustration.
+- Keep main text, cards, and labels out of the visual focal point. Text can sit on intentionally empty/low-detail space, not on important people, objects, light centers, maps, or process paths.
 
 ## Illustration Rules
 
@@ -105,6 +107,7 @@ Do not submit a deck if any slide has:
 - Fake logos or invented brand assets.
 - Source URLs missing for current facts.
 - Text overlapping visual elements.
+- Large text panels hiding the main illustration.
 - A slide that looks like a different deck.
 
 ## Quality Score
@@ -138,6 +141,7 @@ Common fixes:
 - Inconsistent style -> reuse slide 1 design DNA in the prompt and PPTX styling.
 - Unclear facts -> verify source or remove the claim.
 - Crowded layout -> reduce cards, increase margins, or use a different layout pattern.
+- Text hiding the illustration -> reserve a separate text zone, move text to a rail/side band, or regenerate the illustration with more negative space.
 
 ## Release Standard
 

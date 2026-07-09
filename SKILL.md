@@ -113,6 +113,8 @@ Text/background readability:
 - Never place small text directly on busy photos, detailed illustrations, gradients, or bright accent colors.
 - If text overlaps an image, place it on a clean opaque or near-opaque panel with generous padding.
 - Keep title, subtitle, labels, and footers separated from the main illustration so they do not compete visually.
+- Reserve text zones before generating artwork: leave calm, low-detail negative space for editable PPTX text.
+- Do not cover the focal illustration with large opaque text panels. If a panel hides the best part of the image, redesign the composition instead of overlaying the panel.
 ```
 
 - すべての画像生成プロンプトに、次の文字品質ブロックも入れる。特に会社資料・採用資料・研修資料では、画像として焼き込まれた崩れた文字ではなく、PPTX側の編集可能テキストを優先する：
@@ -145,10 +147,13 @@ Typography & Text Quality Rules:
 - 会社別スタイルが有効なら、共通スタイルブロックに `company_style.image_generation_prompt`、`design_system.colors`、`layout`、`typography`、`visual_elements`、`image_style`、`avoid` を必ず混ぜる
 - Accenture風では、Reinvention Driven Enterprise Consulting Styleを使う。白背景70〜80%、黒/グレー情報15〜25%、`#A100FF` の紫アクセント5〜10%を目安にし、紫を背景全体に広げすぎない。紫は変革点・重要数字・キーワード・視線誘導だけに使う
 - Accenture風では、背景と文字のコントラストを必ず合わせる。白/薄グレー背景には黒または濃いグレー文字、黒/濃いグレー背景には白文字を使う。暗い画像の上に小さいグレー文字を置かない。明るい紫の上に白の小さい文字を置かない。読みにくい場合は半透明ではなく不透明に近いテキスト面を敷く
+- Accenture風では、主役イラストと文字パネルを原則重ねない。文字は最初から確保した余白、左右/上下の専用テキストゾーン、低密度の暗部/明部に置く。大きな黒帯・カード・説明ボックスでキービジュアル、人物、光の中心、図解の流れを隠す場合は失敗として、構図から作り直す
 - Accenture風では、大きな戦略的見出し、余白の多い構成、変革フレームワーク、Current state → Transformation → Future state、Business challenge + Technology capability + Business outcome、ロードマップ、エコシステム図、AI/データ/グローバルビジネスの本格ビジュアルを基準にする。かわいいイラスト、カラフルすぎるSaaS UI、過剰なグラデーション、スタートアップLP風、ゲーム風表現、長文、カード過多は避ける
 - Accentureを説明するときは、単なるIT企業・戦略コンサル・AI企業として扱わない。戦略、テクノロジー、AI/データ、クラウド、業界知見、オペレーション、人材、クリエイティビティをつなげて、企業のリインベンションを実行し、測定可能な価値へ変える会社として設計する
 - Accenture風のスライドは「見せる資料」ではなく「変革を動かす共同作業ツール」として設計する。写真を貼るだけ、意味のない抽象3D、装飾だけの矢印・ノードは禁止。ジャーニー、ロードマップ、ケイパビリティマップ、業務/技術/成果の接続図、Before/After、Challenge → Capability → Outcomeを優先する
 - Accenture風では、2枚目以降を同じ構成で量産しない。同じレイアウトを3枚以上連続させず、`Executive statement`、`Big number`、`Horizontal journey`、`3-point framework`、`Before/After`、`Capability map`、`Closing action` を混ぜる。特に「左テキスト＋右画像＋3点カード」を連続使用しない
+- Accenture風では、「左に3行/3項目の説明、右に大きい本格イラスト」をAIっぽく見えやすい高リスク定型として扱う。8〜10枚のデッキでは原則1回まで、連続使用は禁止。3項目を見せたい場合は、横長の下部レール、全面ビジュアル上のラベル、Before/After、中央フレームワーク、能力マップ、2列比較、ロードマップ、表形式のコンパクト行などへ必ず変える
+- Accenture風では、生成前に各スライドへ `layout_pattern` を付ける。隣り合うスライドが同じ `left-list-right-visual` 型、または同じ「左3項目＋右イラスト」型になった場合は、画像生成前に後続スライドの構成を作り直す
 - Accenture風では、各スライドの主役を1つだけ決める。主役は「大見出し」「数字」「図解」「比較」「1キーワード」のいずれかにし、主役以外は小さく、薄く、少なくする。全要素を同じ重さで並べない
 - Accenture風の美しさは「要素を減らす」だけでなく、余白、線、サイズ差、配置の緊張感で作る。表紙は強いタイトル、短い副題、大きなビジュアル、小さい注記、紫アクセントに絞る。ボタン風ラベル、写真や画像の同位置反復、中途半端な暗色背景、ただの太字見出しは避ける
 - **1枚目で本格イラストの作風を確定する**。2枚目以降は、同じ画風、光、質感、人物/オブジェクト表現、余白、色、構図密度を継承する

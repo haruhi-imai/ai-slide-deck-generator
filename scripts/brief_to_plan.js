@@ -120,10 +120,14 @@ function inferTitle(brief, explicitTitle) {
 
 function inferIllustrationRole(route, visualType) {
   if (route === "image-full-bleed") return "full-bleed-scene";
+  if (visualType === "cover") return "full-bleed-transformation-hero";
+  if (visualType === "cards") return "integrated-framework-or-bottom-rail-scene";
   if (visualType === "chart" || visualType === "table") return "generated-infographic-illustration";
   if (visualType === "source") return "editorial-spot-scene";
-  if (visualType === "diagram" || visualType === "flow") return "business-metaphor-scene";
-  return "right-side-hero-scene";
+  if (visualType === "flow" || visualType === "timeline") return "horizontal-journey-illustration";
+  if (visualType === "matrix") return "before-after-or-comparison-illustration";
+  if (visualType === "diagram") return "central-framework-or-ecosystem-scene";
+  return "integrated-business-scene";
 }
 
 function inferImage2VisualRole(route, illustrationRole) {

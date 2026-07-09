@@ -141,7 +141,40 @@
       }
     ],
     "layout_variation_rules": {
-      "rule": "Do not mass-produce the same middle-slide layout. Never use the same layout for three or more consecutive slides, and avoid repeating left text + right image + three cards across the deck.",
+      "rule": "Do not mass-produce the same middle-slide layout. Never use the same layout for three or more consecutive slides, and avoid repeating left-side three-row text list + right-side hero illustration across the deck.",
+      "visual_text_separation": {
+        "rule": "Keep the focal illustration and editable text zones separate. Text should sit in intentionally reserved negative space, side bands, top/bottom rails, or low-detail areas planned before image generation.",
+        "forbidden": [
+          "large opaque text panels covering the strongest part of the illustration",
+          "black rectangles hiding people, light beams, transformation objects, maps, or process flows",
+          "cards placed over the visual focal point only to improve readability",
+          "important text directly on busy image detail"
+        ],
+        "required_practices": [
+          "reserve clean negative space for title and body copy",
+          "keep hero objects, people, light centers, and process paths unobstructed",
+          "use separate text zones instead of covering the visual after generation",
+          "if readability requires a large panel, redesign the illustration composition first"
+        ]
+      },
+      "forbidden_repeated_layout": {
+        "name": "left three-row text list plus right-side hero illustration",
+        "description": "A slide with three stacked text rows/items on the left and one large illustration on the right is a high-risk AI-template pattern.",
+        "max_usage_per_8_to_10_slide_deck": 1,
+        "never_use_consecutively": true,
+        "review_rule": "Assign a layout_pattern to every slide before prompt generation. If adjacent slides share left-list-right-visual, or if this pattern appears more than once in an 8-10 slide deck, redesign the later slide before generating images."
+      },
+      "replacement_patterns": [
+        "full-bleed visual with a small number of anchored labels",
+        "horizontal bottom rail with three short points",
+        "centered transformation framework",
+        "before/after comparison",
+        "business challenge + technology capability + outcome bridge",
+        "capability map or ecosystem map",
+        "roadmap or phase journey",
+        "big-number slide with one supporting proof line",
+        "compact table-like rows with no separate hero image"
+      ],
       "required_mix": [
         "Executive statement",
         "Big number",
@@ -154,6 +187,9 @@
       "anti_ai_pattern": [
         "same image position on every slide",
         "same three-card block on every slide",
+        "left three-row text list with right-side large illustration",
+        "three stacked text rows on the left and a hero image on the right",
+        "same left-panel/right-visual composition across multiple slides",
         "same title/body/visual weight on every slide",
         "uniform slide rhythm with no hero moments"
       ]
