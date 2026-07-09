@@ -19,6 +19,7 @@ metadata:
 - **最終成果物には必ず image2/gpt-image-2 の本格イラストを各スライドへ入れる。** PPTX図形だけ、手書きSVGだけ、簡易アイコンだけ、ノード線だけ、テキストだけのスライドで完結させない。
 - 「本格イラスト」とは、スライド面積の大きな部分を占める、細部まで描かれたシーン、人物/チーム表現、オフィス/業務風景、抽象メタファー、製品/業務のビジュアルストーリー、または高品質な背景アートを指す。小さな丸アイコン、単純な矢印、棒グラフ、PPTX図形だけでは本格イラスト扱いにしない。
 - 会社資料のように正確な文字が必要な場合は、image2に長文や細かい数字を焼き込ませない。image2は本格イラスト、キービジュアル、シーン、文字なしの図解背景に使い、正確な社名・数値・出典はPPTXの編集可能テキストで載せる。
+- **文字と背景の見やすさを最優先する。** すべてのプロンプトとPPTX組版で、背景が明るい場合は黒/濃いグレー文字、背景が暗い場合は白文字を使う。写真・イラストの上に文字を置く場合は、文字の下に十分に不透明な白/黒の面を敷き、小さい文字を画像やグラデーションの上に直接置かない。
 - image2/gpt-image-2が使えない環境では、代替手段で勝手に完成扱いにしない。画像生成ができない理由を明記し、ユーザーに確認する。
 
 ## いつ使うか
@@ -101,6 +102,42 @@ node scripts/brief_to_plan.js \
 - **1枚目を基準スライドとして最も丁寧に設計する**。表紙または代表スライドで、配色、余白、見出し位置、文字サイズ、図形の角丸、影、キャラクター/モチーフ、注釈・フッター位置を決める
 - 2枚目以降は、`design_reference` に1枚目のslide idを入れ、1枚目の基準スライドを参照して作る。毎回「1枚目と同じデザインシステム、同じ余白、同じ見出し位置、同じ配色、同じトーン」と明示する
 - image2/gpt-image-2で作る**本格イラスト**を各スライドに割り当てる。フル画像スライドなら全面イラスト、ハイブリッドなら右側/背景/主役ビジュアル/大きなシーンとして使う
+- すべての画像生成プロンプトに、次の読みやすさブロックを入れる：
+
+```text
+Text/background readability:
+- Make every text area clearly readable at presentation size.
+- Use dark text (#000000 or deep gray) on white or light backgrounds.
+- Use white text only on solid black or very dark backgrounds.
+- Never place small text directly on busy photos, detailed illustrations, gradients, or bright accent colors.
+- If text overlaps an image, place it on a clean opaque or near-opaque panel with generous padding.
+- Keep title, subtitle, labels, and footers separated from the main illustration so they do not compete visually.
+```
+
+- すべての画像生成プロンプトに、次の文字品質ブロックも入れる。特に会社資料・採用資料・研修資料では、画像として焼き込まれた崩れた文字ではなく、PPTX側の編集可能テキストを優先する：
+
+```text
+Typography & Text Quality Rules:
+- The slide must look like a professionally designed PowerPoint presentation, not an AI-generated image.
+- Text readability is the highest priority.
+- All text must be perfectly readable and sharp.
+- Use professional business presentation fonts.
+- Use clean Japanese and English sans-serif typography, similar to Noto Sans JP, Helvetica, Arial, or premium corporate sans-serif fonts.
+- Japanese text must be natural, correctly rendered, and suitable for corporate presentations.
+- Avoid distorted characters, fake letters, broken text, meaningless symbols, invented kanji, and unreadable AI-generated text.
+- Maintain correct kerning, character spacing, line spacing, and alignment.
+- Keep a consistent font hierarchy across title, subtitle, body text, labels, captions, and data annotations.
+- Use appropriate font sizes for presentation viewing; avoid thin fonts and excessive text density.
+- Keep all text within safe margins.
+- Use clear hierarchy: 1. main message, 2. supporting explanation, 3. data labels and annotations.
+- One slide should communicate one clear message.
+- Avoid long paragraphs; use short phrases, structured bullets, diagrams, charts, and frameworks.
+- Use maximum 3-5 bullet points per section.
+- Text should appear as editable presentation text, not embedded AI-generated artwork whenever accuracy matters.
+- If text quality conflicts with visual design, always prioritize text readability.
+- Final quality check: every character readable, every word correctly spelled, hierarchy clear, corporate PowerPoint quality, executive audience can understand it immediately.
+```
+
 - PPTX図形、簡易アイコン、棒グラフ、ノード線は補助要素としてのみ使う。これらを本格イラストの代わりにしない
 - 1枚目のイラストは原則としてスライド面積の50%以上、2枚目以降は30%以上を占める。小さなワンポイント画像だけで済ませない
 - **冒頭に「全スライド共通スタイル」ブロック**を1つ定義する（配色・キャラクター設定・トーンを固定し、全プロンプトの先頭に必ず付与する）。これがないとスライドごとにテイストがブレる

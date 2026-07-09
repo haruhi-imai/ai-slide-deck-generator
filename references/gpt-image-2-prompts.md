@@ -66,6 +66,42 @@ Rules:
 - State that text accuracy and readability are critical.
 - Avoid asking the model to reproduce official logos unless the user has rights and the use is appropriate.
 
+Use this fixed readability block in every slide prompt:
+
+```text
+Text/background readability:
+- Make every text area clearly readable at presentation size.
+- Use dark text (#000000 or deep gray) on white or light backgrounds.
+- Use white text only on solid black or very dark backgrounds.
+- Never place small text directly on busy photos, detailed illustrations, gradients, or bright accent colors.
+- If text overlaps an image, place it on a clean opaque or near-opaque panel with generous padding.
+- Keep title, subtitle, labels, and footers separated from the main illustration so they do not compete visually.
+```
+
+Use this fixed typography block in every slide prompt:
+
+```text
+Typography & Text Quality Rules:
+- The slide must look like a professionally designed PowerPoint presentation, not an AI-generated image.
+- Text readability is the highest priority.
+- All text must be perfectly readable and sharp.
+- Use professional business presentation fonts.
+- Use clean Japanese and English sans-serif typography, similar to Noto Sans JP, Helvetica, Arial, or premium corporate sans-serif fonts.
+- Japanese text must be natural, correctly rendered, and suitable for corporate presentations.
+- Avoid distorted characters, fake letters, broken text, meaningless symbols, invented kanji, and unreadable AI-generated text.
+- Maintain correct kerning, character spacing, line spacing, and alignment.
+- Keep a consistent font hierarchy across title, subtitle, body text, labels, captions, and data annotations.
+- Use appropriate font sizes for presentation viewing; avoid thin fonts and excessive text density.
+- Keep all text within safe margins.
+- Use clear hierarchy: 1. main message, 2. supporting explanation, 3. data labels and annotations.
+- One slide should communicate one clear message.
+- Avoid long paragraphs; use short phrases, structured bullets, diagrams, charts, and frameworks.
+- Use maximum 3-5 bullet points per section.
+- Text should appear as editable presentation text, not embedded AI-generated artwork whenever accuracy matters.
+- If text quality conflicts with visual design, always prioritize text readability.
+- Final quality check: every character readable, every word correctly spelled, hierarchy clear, corporate PowerPoint quality, executive audience can understand it immediately.
+```
+
 ## Slide Prompt Template
 
 ```text
@@ -95,6 +131,8 @@ Style system:
 Constraints:
 - Clear Japanese typography, high contrast, generous margins.
 - No tiny body text.
+- Follow the Text/background readability block: dark text on light panels, white text only on very dark panels, and no small text directly over images or gradients.
+- Follow the Typography & Text Quality Rules block: clean Japanese/English sans-serif typography, sharp readable text, consistent hierarchy, no distorted or fake text, and editable PPTX text for accurate content.
 - No invented brand logos or unreadable labels.
 - Not a simple icon set, not a PPTX-style diagram, not just abstract lines. Create a polished, detailed illustration suitable for a serious business presentation.
 QA focus:

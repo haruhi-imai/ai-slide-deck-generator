@@ -66,6 +66,8 @@ function commonStyle(plan, companyStyle) {
     companyStyle ? companyStylePromptText(companyStyle) : "",
     "No official logos, no fake brand marks, no small unreadable labels.",
     "Keep generated artwork mostly text-free. Verified Japanese text, numbers, URLs, and citations will be added later as editable PPTX text.",
+    "Text/background readability: Make every text area clearly readable at presentation size. Use dark text (#000000 or deep gray) on white or light backgrounds. Use white text only on solid black or very dark backgrounds. Never place small text directly on busy photos, detailed illustrations, gradients, or bright accent colors. If text overlaps an image, place it on a clean opaque or near-opaque panel with generous padding. Keep title, subtitle, labels, and footers separated from the main illustration so they do not compete visually.",
+    "Typography & Text Quality Rules: The slide must look like a professionally designed PowerPoint presentation, not an AI-generated image. Text readability is the highest priority. All text must be perfectly readable and sharp. Use professional business presentation fonts and clean Japanese/English sans-serif typography similar to Noto Sans JP, Helvetica, Arial, or premium corporate sans-serif fonts. Japanese text must be natural, correctly rendered, and suitable for corporate presentations. Avoid distorted characters, fake letters, broken text, meaningless symbols, invented kanji, and unreadable AI-generated text. Maintain correct kerning, character spacing, line spacing, and alignment. Keep a consistent font hierarchy across title, subtitle, body text, labels, captions, and data annotations. Use appropriate font sizes for presentation viewing; avoid thin fonts and excessive text density. Keep all text within safe margins. Use clear hierarchy: 1. main message, 2. supporting explanation, 3. data labels and annotations. One slide should communicate one clear message. Avoid long paragraphs; use short phrases, structured bullets, diagrams, charts, and frameworks. Use maximum 3-5 bullet points per section. Text should appear as editable presentation text, not embedded AI-generated artwork whenever accuracy matters. If text quality conflicts with visual design, always prioritize text readability. Final quality check: every character readable, every word correctly spelled, hierarchy clear, corporate PowerPoint quality, executive audience can understand it immediately.",
   ].filter(Boolean).join("\n");
 }
 
@@ -108,6 +110,8 @@ function slidePrompt(plan, slide, index, args, companyStyle) {
     "- No dense Japanese text in the generated image.",
     "- No invented numbers, logos, source URLs, or brand assets.",
     "- Important text, figures, and citations will be overlaid in PPTX.",
+    "- Text/background readability is mandatory: dark text on light panels, white text only on very dark panels, and no small text directly over images, gradients, or bright accent colors.",
+    "- Typography quality is mandatory: clean Japanese/English sans-serif type, sharp readable characters, consistent hierarchy, no distorted/fake text, no invented kanji, and editable PPTX text for exact content.",
     companyStyle?.design_system?.avoid?.length ? "Negative instructions from company style:" : "",
     companyStyle?.design_system?.avoid?.length ? asList(companyStyle.design_system.avoid) : "",
     "QA focus:",
