@@ -1,0 +1,398 @@
+{
+  "company": "Apple",
+  "aliases": [
+    "Apple",
+    "apple",
+    "アップル",
+    "アップル風",
+    "Apple風",
+    "apple style",
+    "apple-style",
+    "apple keynote",
+    "Apple Keynote",
+    "Appleっぽい",
+    "premium minimal",
+    "product launch style"
+  ],
+  "style_name": "Apple-Like Premium Minimal Poster Style",
+  "category": "Premium Minimal Product & Corporate Presentation",
+  "usage_note": "非公式のApple風/プレミアムミニマル資料風スタイル。Apple公式ブランド、ロゴ、製品画像、Apple.com素材、公式コピーは使わず、余白・大きい文字・一主張・一主役ビジュアルという構図原則のみを参考にする。",
+  "reference_examples": {
+    "official_pages": [
+      {
+        "name": "MacBook Air JP product page",
+        "url": "https://www.apple.com/jp/macbook-air/",
+        "usage": "Composition reference only. Do not copy Apple copy, Apple logos, Apple product imagery, Apple UI screenshots, or Apple.com graphics.",
+        "patterns": [
+          "product name + short emotional promise + short proof line + dominant product visual",
+          "short feature highlight paired with one supporting image",
+          "isolated product visuals for size and color choices",
+          "large comparison numbers for performance proof",
+          "AI capability introduced by one big claim and concrete product/UI moments",
+          "ecosystem/continuity shown only when it proves the message"
+        ]
+      }
+    ],
+    "translation_rule": "For non-Apple decks, replace Apple product visuals with the user's own product, UI, object, scene, or proof visual while preserving the hierarchy: one assertive claim, one dominant visual, minimal support text, and generous whitespace."
+  },
+  "company_understanding": {
+    "official_site_lens": "Apple-like presentation should be understood as a premium editorial product/story composition: one assertive claim, one dominant visual, large readable typography, generous whitespace, and deliberate restraint.",
+    "not_this": [
+      "Apple brand reproduction",
+      "Apple logo usage",
+      "Apple product render reuse",
+      "generic white template",
+      "dashboard-like corporate slide",
+      "startup SaaS card grid",
+      "AI wallpaper deck"
+    ],
+    "story_model": [
+      "Cover promise",
+      "Context shift",
+      "One problem",
+      "One solution",
+      "Proof",
+      "Next step"
+    ],
+    "slide_implication": "Slides should read like premium posters: the title states the conclusion, the visual proves it, and supporting copy is minimal."
+  },
+  "brand_dna": {
+    "core_identity": {
+      "mission": "Create calm, premium, instantly understandable presentation moments without copying Apple assets.",
+      "presentation_purpose": [
+        "make the main idea obvious in 3 seconds",
+        "create premium trust through restraint",
+        "make one product, proof, or message the hero"
+      ],
+      "target_audience": [
+        "executives",
+        "investors",
+        "clients",
+        "product audiences",
+        "recruiting audiences"
+      ]
+    },
+    "emotional_direction": [
+      "calm",
+      "premium",
+      "clear",
+      "confident",
+      "editorial",
+      "human",
+      "product-focused"
+    ],
+    "unique_characteristics": [
+      "A slide is treated as one poster, not a document",
+      "The title is a short assertion, not a topic label",
+      "Whitespace and scale create the premium feeling",
+      "One dominant visual carries the narrative",
+      "Text is large enough to read from 3-5 meters"
+    ]
+  },
+  "design_system": {
+    "concept": [
+      "minimal",
+      "premium",
+      "poster-like",
+      "product-led",
+      "high-whitespace",
+      "assertion-evidence",
+      "editorial"
+    ],
+    "colors": {
+      "primary": "#0071E3",
+      "background": "#FFFFFF",
+      "text": "#000000",
+      "secondary": [
+        "#F5F5F7",
+        "#1D1D1F",
+        "#6E6E73",
+        "#E8E8ED"
+      ]
+    },
+    "layout": {
+      "grid": "single-composition poster layout",
+      "title_position": "large centered or intentional edge placement",
+      "whitespace": "very high",
+      "density": "very low",
+      "style": "premium minimal editorial product presentation"
+    },
+    "typography": {
+      "headline": "54-72 pt hero title, 44-56 pt standard title, bold sans-serif, short assertive conclusion",
+      "body": "24-28 pt supporting copy, never below 24 pt, 0-2 short sentences, comfortable line spacing",
+      "hierarchy": "extreme contrast between one large message and minimal supporting text"
+    },
+    "visual_elements": [
+      "one dominant product or object visual",
+      "one UI screenshot",
+      "one large number",
+      "one simplified process diagram",
+      "one clean comparison chart",
+      "one high-quality real-world photo",
+      "single proof visual"
+    ],
+    "image_style": [
+      "isolated product/object photography",
+      "real product or real interface",
+      "real usage context",
+      "simple monochrome background",
+      "subtle neutral tones",
+      "calm negative space for text"
+    ],
+    "avoid": [
+      "Apple logos",
+      "Apple.com graphics",
+      "Apple product imagery",
+      "Apple copy",
+      "decorative stock-photo feeling",
+      "futuristic AI cityscapes",
+      "robots",
+      "brains",
+      "glowing circuits",
+      "hologram clichés",
+      "busy collages",
+      "abstract tech wallpaper",
+      "random decorative icons",
+      "heavy gradients",
+      "glows",
+      "textures",
+      "bevels",
+      "floating badges",
+      "sticker-like labels",
+      "clutter chips",
+      "dense paragraphs",
+      "5+ bullet lists",
+      "repeated card grids"
+    ]
+  },
+  "visual_identity": {
+    "color_system": {
+      "primary": {
+        "name": "Restrained Apple Blue Accent",
+        "hex": "#0071E3",
+        "usage": "Use sparingly for action, link-like emphasis, one key number, or a single visual anchor"
+      },
+      "base_colors": {
+        "white": "#FFFFFF",
+        "black": "#000000",
+        "dark_gray": "#1D1D1F",
+        "light_gray": "#F5F5F7"
+      },
+      "color_ratio": {
+        "white_or_black_space": "75-90%",
+        "text_and_visual": "10-25%",
+        "accent": "0-5%"
+      },
+      "rule": "Use white/black/grayscale as the base. Accent color is optional and must never become decoration."
+    },
+    "typography": {
+      "style": "SF Pro / SF Pro Display if available, otherwise Helvetica Neue, Arial, or system-ui",
+      "headline": {
+        "size": "very large",
+        "weight": "bold",
+        "character": [
+          "short",
+          "assertive",
+          "conclusion-first",
+          "poster-like"
+        ]
+      },
+      "headline_examples": [
+        "AI adoption is rising faster than organizational readiness",
+        "Most AI initiatives fail at the workflow layer",
+        "We shorten time-to-value by embedding AI into real operations"
+      ],
+      "body": {
+        "density": "very low",
+        "rule": "Use 0-2 short sentences or at most 3 short bullets. Never use dense paragraphs."
+      }
+    },
+    "contrast_rule": "Target 7:1 contrast for normal text when possible. Minimum 4.5:1 for normal text and 3:1 only for large display text. Do not use low-contrast gray-on-gray text."
+  },
+  "slide_architecture": {
+    "fundamental_rule": "One slide = one message; one screen = one composition",
+    "information_ratio": {
+      "main_message": "40-55%",
+      "dominant_visual": "35-55%",
+      "supporting_information": "0-15%"
+    },
+    "common_layouts": [
+      {
+        "name": "Hero Poster",
+        "structure": "Huge assertive title + one dominant visual + one short support line",
+        "usage": "Very High"
+      },
+      {
+        "name": "Big Number Proof",
+        "structure": "One oversized number + one explanation line + one proof visual",
+        "usage": "High"
+      },
+      {
+        "name": "Product or UI Focus",
+        "structure": "One product/UI visual + short conclusion title + minimal labels",
+        "usage": "High"
+      },
+      {
+        "name": "Assertion Evidence",
+        "structure": "Conclusion title + single chart/diagram/photo that proves it",
+        "usage": "Very High"
+      },
+      {
+        "name": "Next Step",
+        "structure": "One closing promise + one action line + calm visual",
+        "usage": "Medium"
+      }
+    ],
+    "layout_variation_rules": {
+      "rule": "Do not turn Apple-like slides into repeated corporate card grids. Vary between hero poster, big number, product/UI focus, assertion-evidence, and closing action.",
+      "visual_text_separation": {
+        "rule": "Reserve calm negative space for text before generating the visual. Do not place important text on busy imagery.",
+        "forbidden": [
+          "text over busy photos",
+          "text over detailed gradients",
+          "large panels covering the only strong visual",
+          "decorative badges used to fill empty space"
+        ],
+        "required_practices": [
+          "reserve a quiet text zone",
+          "keep the visual focal point unobstructed",
+          "use large editable PPTX text",
+          "split content instead of shrinking text"
+        ]
+      },
+      "required_mix": [
+        "Hero Poster",
+        "Big Number Proof",
+        "Product or UI Focus",
+        "Assertion Evidence",
+        "Next Step"
+      ],
+      "anti_ai_pattern": [
+        "future city background",
+        "robot or glowing circuit cliché",
+        "same left-text/right-visual layout on every slide",
+        "generic three-card service grid",
+        "busy icon grid",
+        "decorative abstract tech wallpaper"
+      ]
+    },
+    "emphasis_rules": {
+      "rule": "Every slide must choose exactly one focal idea and one dominant visual treatment.",
+      "supporting_rule": "Supporting text should be visibly secondary and minimal. Do not give body copy the same weight as the headline.",
+      "hierarchy_tools": [
+        "very large title",
+        "large isolated number",
+        "single product or UI visual",
+        "wide whitespace",
+        "one restrained accent color",
+        "comfortable line spacing"
+      ]
+    },
+    "simple_beauty_rules": {
+      "rule": "Premium feeling comes from restraint, spacing, scale, and clarity.",
+      "cover_rule": "A cover should show a huge promise statement, one memorable visual, and at most one short support line.",
+      "avoid": [
+        "generic white template with small text",
+        "too many cards",
+        "visual decoration without narrative work",
+        "small footnotes used as content",
+        "low-contrast gray text",
+        "crowded two-column explanation"
+      ]
+    }
+  },
+  "visual_language": {
+    "preferred_elements": [
+      "single product hero",
+      "single UI screenshot",
+      "large numerical highlight",
+      "one clean chart",
+      "simplified process diagram",
+      "minimal comparison",
+      "real-world usage scene"
+    ],
+    "shape_language": {
+      "geometry": "minimal geometric forms only when needed",
+      "corners": "subtle or none",
+      "lines": "thin and quiet",
+      "shadow": "none or extremely subtle"
+    },
+    "icon_style": {
+      "usage": "rare",
+      "style": "simple functional symbols only",
+      "avoid": "decorative icon sets"
+    }
+  },
+  "image_direction": {
+    "preferred_topics": [
+      "real product or interface",
+      "isolated object",
+      "calm product-use context",
+      "single proof visual",
+      "simple human moment",
+      "premium editorial composition"
+    ],
+    "photo_style": {
+      "tone": "premium editorial",
+      "color": "neutral, monochrome, or restrained brand accent",
+      "composition": "single focal object with generous negative space",
+      "subjects": "product, interface, object, or real usage context"
+    },
+    "avoid": [
+      "generic office stock photos",
+      "decorative AI backgrounds",
+      "futuristic skylines",
+      "crowded team collages",
+      "overly glossy 3D symbols"
+    ]
+  },
+  "chart_and_data_style": {
+    "preferred": [
+      "one large number",
+      "single clean line chart",
+      "single comparison chart",
+      "simple before/after",
+      "minimal process diagram"
+    ],
+    "chart_rules": {
+      "colors": "grayscale plus optional one accent color",
+      "grid": "minimal or none",
+      "numbers": "very large emphasis",
+      "labels": "short and readable at 3-5 meters"
+    }
+  },
+  "storytelling_pattern": {
+    "preferred_story": [
+      "Cover promise",
+      "Product or brand hero",
+      "Context shift",
+      "Problem",
+      "Solution",
+      "Proof",
+      "Next step"
+    ],
+    "presentation_flow": "Cover -> product or brand hero -> context shift -> problem -> solution -> proof -> next step"
+  },
+  "forbidden_patterns": {
+    "avoid": [
+      "Apple brand asset reuse",
+      "official Apple logo",
+      "Apple product render reuse",
+      "five or more bullets",
+      "dense body copy",
+      "dashboard layout",
+      "repeated card grid",
+      "busy background image under text",
+      "decorative image with no proof role",
+      "glowing AI cliché",
+      "heavy gradients and glow effects",
+      "small unreadable footnotes"
+    ]
+  },
+  "source_policy": {
+    "facts": "Company facts must still come from official or primary sources. This style file only controls visual direction.",
+    "brand_assets": "Do not use Apple logos, Apple.com graphics, Apple product imagery, official Apple templates, or Apple copy unless rights and permission are explicit.",
+    "disclaimer": "For external output, describe the deck as Apple-like, Apple-inspired, or premium minimal. Do not present it as an official Apple template."
+  },
+  "image2_prompt": "Create a premium Apple-like corporate presentation slide without using Apple logos, Apple product imagery, Apple.com graphics, or Apple copy. The slide should feel minimal, spacious, high-impact, and instantly understandable. Use one huge assertive title, one dominant product/UI/object/proof visual, generous whitespace, black/white/grayscale base colors, and at most one restrained accent color. Treat the slide like a calm premium poster, not a dashboard. Keep text zones quiet and readable, avoid small text, avoid busy backgrounds under text, and avoid decorative stock-photo feeling, futuristic AI cities, robots, brains, glowing circuits, heavy gradients, glows, textures, badges, and card clutter."
+}

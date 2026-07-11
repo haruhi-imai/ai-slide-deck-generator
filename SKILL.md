@@ -49,7 +49,8 @@ metadata:
 - `references/image-provider-routing.md`: Codex/Claude Code/APIキー有無に応じた画像生成プロバイダー選択。Codexではネイティブimage2、Claude CodeではCodex呼び出しルートを使う場合に読む
 - `references/company-style-routing.md`: 「アクセンチュア風」「BayCurrent風」「<company> style」など会社別作風を指定された場合の読み込み・追加ルール
 - `references/accenture-understanding.md`: Accenture公式サイトから整理した会社理解、リインベンション文脈、Accenture風スライドの考え方。Accenture/アクセンチュアが主題または作風指定の場合に読む
-- `references/company-styles/*.json`: 登録済みの会社別スタイルデータ。現在は `references/company-styles/accenture.json` がAccenture風/グローバルコンサル資料風に対応
+- `references/apple-style.md`: Apple公式HIG/製品ページ等から整理した、Apple風スライドの可読性、余白、ポスター構図、禁止事項。Apple/アップル風が主題または作風指定の場合に読む
+- `references/company-styles/*.json`: 登録済みの会社別スタイルデータ。現在は `references/company-styles/accenture.json` がAccenture風/グローバルコンサル資料風、`references/company-styles/apple.json` がApple風/プレミアムミニマル資料風に対応
 - `references/powerpoint-quality.md`: 良いPPTXの品質基準、禁止事項、レイアウト型、自己採点、作り直しルール
 - `references/research-and-sources.md`: 会社資料・事実スライドの出典、確認日、claim/source紐づけルール
 - `references/qa-rubric.md`: 生成前・生成後・提出前QAの判定基準
@@ -76,7 +77,7 @@ metadata:
 
 推奨中間成果物は `templates/slide_plan.schema.json` に沿ったJSON。事実は予測しない。予測してよいのは、構成、見せ方、図解形式、枚数、失敗リスク、QA観点。
 
-会社別スタイルが指定された場合は `references/company-style-routing.md` を読む。登録済みスタイルは `references/company-styles/*.json` から、`aliases`、`company`、`style_name` で照合する。Accenture/アクセンチュア風なら `references/company-styles/accenture.json` と `references/accenture-understanding.md` を読み、`company_style` としてslide planへ入れる。
+会社別スタイルが指定された場合は `references/company-style-routing.md` を読む。登録済みスタイルは `references/company-styles/*.json` から、`aliases`、`company`、`style_name` で照合する。Accenture/アクセンチュア風なら `references/company-styles/accenture.json` と `references/accenture-understanding.md` を読む。Apple/アップル風なら `references/company-styles/apple.json` と `references/apple-style.md` を読む。該当スタイルは `company_style` としてslide planへ入れる。
 
 会社別スタイルは見た目の方向性であり、事実確認の代わりにしない。色、余白、文字階層、図解の種類、画像のトーン、避ける表現はスタイルJSONから使うが、売上・社員数・サービス名・最新トピックなどの事実は必ず公式情報で確認する。公式ロゴ、公式写真、独自テンプレート、既存スライドの丸写しは、利用権限が確認できない限り使わない。
 
@@ -165,6 +166,10 @@ Typography & Text Quality Rules:
 - Accenture風では、生成前に各スライドへ `layout_pattern` を付ける。隣り合うスライドが同じ `left-list-right-visual` 型、または同じ「左3項目＋右イラスト」型になった場合は、画像生成前に後続スライドの構成を作り直す
 - Accenture風では、各スライドの主役を1つだけ決める。主役は「大見出し」「数字」「図解」「比較」「1キーワード」のいずれかにし、主役以外は小さく、薄く、少なくする。全要素を同じ重さで並べない
 - Accenture風の美しさは「要素を減らす」だけでなく、余白、線、サイズ差、配置の緊張感で作る。表紙は強いタイトル、短い副題、大きなビジュアル、小さい注記、紫アクセントに絞る。ボタン風ラベル、写真や画像の同位置反復、中途半端な暗色背景、ただの太字見出しは避ける
+- Apple風では、Appleロゴ、Apple公式画像、Apple製品レンダー、Apple.com由来素材を使わず、Appleの公開デザインから読み取れる構図原則だけを使う。大きい断言見出し、1スライド1メッセージ、広い余白、1つの強い主役ビジュアル、白/黒/グレー中心、アクセント1色までを基準にする
+- Apple風では、文字サイズを通常より大きく扱う。表紙/ヒーローは54〜72pt、標準タイトルは44〜56pt、セクション見出し/大数字は32pt以上、本文は24pt以上、注釈も18pt未満にしない。入らない場合は縮小ではなく、内容削減、分割、付録化を選ぶ
+- Apple風では、スライドを資料ページではなくポスターのように扱う。タイトルは「〜について」の題名ではなく、結論を短く断言する。本文は0〜2文、箇条書きは最大3点、カードグリッド・装飾アイコン・忙しい背景・AIっぽい未来都市/ロボット/回路/脳は禁止する
+- Apple風では、主役は製品/人物/UI/大きな数字/単一チャート/簡潔な図解のいずれか1つにする。画像は飾りではなく、主張を証明する役割を持たせる。背景に文字を重ねる場合は、最初から静かな余白を確保し、重要テキストを画像化しない
 - **1枚目で本格イラストの作風を確定する**。2枚目以降は、同じ画風、光、質感、人物/オブジェクト表現、余白、色、構図密度を継承する
 - 各スライドは `references/powerpoint-quality.md` のレイアウト型から選ぶ（例: `cover-hero`, `three-takeaways`, `metric-proof`, `process-flow`, `portfolio-chart`, `map-network`, `talk-track`, `source-note`）
 - **1スライド1メッセージ**にする。タイトルは単なる題名ではなく、そのスライドで言いたい結論にする

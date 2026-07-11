@@ -87,6 +87,7 @@ function companyStyleForPlan(style) {
     category: style.category,
     source: style.source,
     usage_note: style.usage_note || "",
+    reference_examples: style.reference_examples || {},
     design_system: style.design_system || {},
     company_understanding: style.company_understanding || {},
     brand_dna: style.brand_dna || {},
@@ -192,12 +193,12 @@ function styleAvoid(style) {
 
 function stylePalette(style) {
   const colors = styleColorSystem(style);
-  return [
+  return [...new Set([
     colors.background,
     colors.text,
     colors.primary,
     ...(colors.secondary || []),
-  ].filter(Boolean);
+  ].filter(Boolean))];
 }
 
 function mergeStyleIntoDesignDna(dna, style) {
@@ -252,12 +253,18 @@ function companyStylePromptText(style) {
   const layoutVariation = style.slide_architecture?.layout_variation_rules;
   const emphasis = style.slide_architecture?.emphasis_rules;
   const simpleBeauty = style.slide_architecture?.simple_beauty_rules;
+  const referenceExamples = style.reference_examples || {};
+  const officialPages = (referenceExamples.official_pages || [])
+    .map((item) => `${item.name || "official reference"}: ${item.url || ""}. Usage: ${item.usage || ""}. Patterns: ${(item.patterns || []).join("; ")}`)
+    .join("\n");
   return [
     `Company style: ${style.company || ""} / ${style.style_name || ""}`,
     style.usage_note ? `Usage note: ${style.usage_note}` : "",
     style.company_understanding?.official_site_lens ? `Company understanding: ${style.company_understanding.official_site_lens}` : "",
     style.company_understanding?.story_model ? `Story model: ${style.company_understanding.story_model.join(" → ")}` : "",
     style.company_understanding?.slide_implication ? `Slide implication: ${style.company_understanding.slide_implication}` : "",
+    officialPages ? `Official reference examples:\n${officialPages}` : "",
+    referenceExamples.translation_rule ? `Reference translation rule: ${referenceExamples.translation_rule}` : "",
     style.image_generation_prompt || style.image2_prompt ? `Base style prompt: ${style.image_generation_prompt || style.image2_prompt}` : "",
     `Concept: ${styleConcepts(style).join(", ")}`,
     `Colors: primary ${colors.primary || ""}, background ${colors.background || ""}, text ${colors.text || ""}, secondary ${(colors.secondary || []).join(", ")}`,
