@@ -118,16 +118,45 @@ function inferTitle(brief, explicitTitle) {
   return "スライドデッキ";
 }
 
+function normalizeDigits(text) {
+  const fullWidth = "０１２３４５６７８９";
+  return String(text).replace(/[０-９]/g, (char) => String(fullWidth.indexOf(char)));
+}
+
+function inferRequestedCount(brief) {
+  const normalized = normalizeDigits(brief);
+  const digitMatch = normalized.match(/([0-9]{1,2})\s*(枚|ページ|頁|slides?|p)/i);
+  if (digitMatch) {
+    const count = Number(digitMatch[1]);
+    if (count >= 1 && count <= 60) return count;
+  }
+
+  const japaneseNumbers = new Map([
+    ["一", 1],
+    ["二", 2],
+    ["三", 3],
+    ["四", 4],
+    ["五", 5],
+    ["六", 6],
+    ["七", 7],
+    ["八", 8],
+    ["九", 9],
+    ["十", 10],
+  ]);
+  const jpMatch = normalized.match(/([一二三四五六七八九十])\s*(枚|ページ|頁)/);
+  if (jpMatch) return japaneseNumbers.get(jpMatch[1]) || null;
+  return null;
+}
+
 function inferIllustrationRole(route, visualType) {
   if (route === "image-full-bleed") return "full-bleed-scene";
-  if (visualType === "cover") return "full-bleed-transformation-hero";
-  if (visualType === "cards") return "integrated-framework-or-bottom-rail-scene";
+  if (visualType === "cover") return "full-bleed-scene";
   if (visualType === "chart" || visualType === "table") return "generated-infographic-illustration";
   if (visualType === "source") return "editorial-spot-scene";
-  if (visualType === "flow" || visualType === "timeline") return "horizontal-journey-illustration";
-  if (visualType === "matrix") return "before-after-or-comparison-illustration";
-  if (visualType === "diagram") return "central-framework-or-ecosystem-scene";
-  return "integrated-business-scene";
+  if (visualType === "flow" || visualType === "timeline" || visualType === "matrix" || visualType === "diagram") {
+    return "business-metaphor-scene";
+  }
+  return "right-side-hero-scene";
 }
 
 function inferImage2VisualRole(route, illustrationRole) {
@@ -239,7 +268,12 @@ function buildSlides(planTitle, route, factCheckRequired, requestedCount, global
     ]);
   }
 
-  return base.slice(0, count).map(([slug, title, message, visualType], i) => {
+  const selected = base.slice(0, count);
+  if (factCheckRequired && count >= 2 && !selected.some(([slug]) => slug === "sources")) {
+    selected[count - 1] = ["sources", "主な参照元", "公式情報・一次情報の参照先を示す", "source"];
+  }
+
+  return selected.map(([slug, title, message, visualType], i) => {
     const id = `slide_${String(i + 1).padStart(2, "0")}_${slugify(slug)}`;
     const designReference = i === 0 ? "self" : "slide_01_cover";
     const requiredText = i === 0 ? [planTitle, title === planTitle ? "会社説明" : title] : [title, message];
@@ -305,7 +339,7 @@ function buildPlan(args) {
     riskFlags.includes("current-facts") || riskFlags.includes("legal-financial-medical") || riskFlags.includes("external-release");
   const title = inferTitle(brief, args.title);
   const companyStyle = detectCompanyStyle(brief);
-  const expectedCount = args.count || defaultSlideCount(factCheckRequired, deckType);
+  const expectedCount = args.count || inferRequestedCount(brief) || defaultSlideCount(factCheckRequired, deckType);
   const slides = buildSlides(title, route, factCheckRequired, expectedCount, riskFlags, deckType);
 
   return {

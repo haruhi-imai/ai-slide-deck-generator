@@ -19,6 +19,8 @@ Before generation or PPTX build:
 - `design_dna.status` is `reviewed`, slide 1 is the reference, and every later slide has `design_reference` pointing to slide 1 before final delivery.
 - Slide 1 has an `illustration_area_target` of at least 50%; every later slide has at least 30%.
 - Each slide has a layout pattern and one main message.
+- Hybrid decks define text zones, visual focus zones, and avoid zones before PPTX build.
+- Each slide has an `anti_template_role` or equivalent QA note explaining how the layout avoids repetitive AI-template structure.
 - Quality scores are present for `message_clarity`, `illustration_strength`, `visual_consistency`, `text_discipline`, and `fact_readiness`; slide 1 targets 9+, later slides target 8+.
 
 ## Machine Checks
@@ -38,6 +40,7 @@ For editable PPTX decks:
 - If available, Quick Look or LibreOffice can render a preview
 - For hybrid decks, the output folder contains image2/gpt-image-2 illustration assets and prompts or notes that map them to slides
 - For hybrid decks, PPTX slide XML contains at least one picture per slide and the largest picture covers at least 50% on slide 1 and 30% on later slides
+- For hybrid decks, `scripts/quality_gate.js` reports no missing layout contract, no missing text/visual zones, and no repeated layout-pattern warnings
 - `scripts/quality_gate.js` has been run and the report does not contain blocking failures
 
 ## Visual QA
@@ -59,6 +62,8 @@ Check:
 - The illustration is visually rich enough for a business presentation: coherent scene, environment, object system, people/team moment, or strong metaphor
 - The illustration style follows the design DNA from slide 1
 - Diagrams make logical sense
+- No text, card, chart label, or footer overlaps with other text or with visual focal points
+- Adjacent slides do not look like the same AI-generated template with swapped text/images
 - Generated characters, icons, hands, and objects are not visibly broken
 - All quality dimensions score 8/10 or higher. Any score below 8 requires revision before delivery.
 - Slide 1 quality dimensions score 9/10 or higher because it controls the rest of the deck.

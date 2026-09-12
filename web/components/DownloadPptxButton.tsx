@@ -7,6 +7,7 @@ interface Props {
   author: string
   loading: boolean
   error?: string
+  blockedReason?: string
   onTitleChange: (title: string) => void
   onAuthorChange: (author: string) => void
   onDownload: () => void
@@ -17,6 +18,7 @@ export function DownloadPptxButton({
   author,
   loading,
   error,
+  blockedReason,
   onTitleChange,
   onAuthorChange,
   onDownload,
@@ -53,11 +55,12 @@ export function DownloadPptxButton({
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
+      {blockedReason && <p className="text-sm text-amber-700">{blockedReason}</p>}
 
       <button
         type="button"
         onClick={onDownload}
-        disabled={loading}
+        disabled={loading || Boolean(blockedReason)}
         className="self-start rounded-full bg-zinc-950 px-5 py-2 text-sm font-semibold text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
       >
         {loading ? '組版中…' : 'PPTXをダウンロード'}

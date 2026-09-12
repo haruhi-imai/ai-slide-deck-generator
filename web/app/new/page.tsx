@@ -101,6 +101,15 @@ export default function NewDeckPage() {
   }
 
   async function handleDownloadPptx() {
+    const hasNonFinalImages = state.images.some((img) => img.providerId !== 'openai')
+    if (hasNonFinalImages) {
+      dispatch({
+        type: 'SET_ERROR',
+        error: 'プレースホルダー画像では最終PPTXを作成できません。gpt-image-2画像で再生成してください。',
+      })
+      return
+    }
+
     dispatch({ type: 'SET_LOADING', loading: true })
     try {
       const res = await fetch('/api/pptx/build', {
@@ -109,7 +118,7 @@ export default function NewDeckPage() {
         body: JSON.stringify({
           title: state.title,
           author: state.author,
-          images: state.images.map((img) => ({ filename: img.filename, base64: img.base64 })),
+          images: state.images.map((img) => ({ filename: img.filename, base64: img.base64, providerId: img.providerId })),
         }),
       })
       if (!res.ok) {
@@ -135,9 +144,13 @@ export default function NewDeckPage() {
   }
 
   const mascot = stepMascot[state.step]
+  const pptxBlockedReason =
+    state.images.length > 0 && state.images.some((img) => img.providerId !== 'openai')
+      ? 'プレースホルダー画像は下書き確認用です。最終PPTXはgpt-image-2画像で生成してください。'
+      : undefined
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-6 py-10">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 py-10 lg:px-8">
       <div className="relative border-b border-zinc-200 pb-6">
         <MascotPeek expression={mascot.expression} pose={mascot.pose} className="right-1 top-0" />
         <div>
@@ -209,6 +222,7 @@ export default function NewDeckPage() {
             author={state.author}
             loading={state.loading}
             error={state.error}
+            blockedReason={pptxBlockedReason}
             onTitleChange={(title) => dispatch({ type: 'SET_TITLE', title })}
             onAuthorChange={(author) => dispatch({ type: 'SET_AUTHOR', author })}
             onDownload={handleDownloadPptx}
@@ -221,8 +235,7 @@ export default function NewDeckPage() {
           <MascotPeek expression="proud" pose="wave" className="-right-1 top-2" />
           <h2 className="font-semibold">5. 完了</h2>
           <p className="text-sm text-zinc-600">
-            PPTXのダウンロードが始まりました。プレースホルダー画像で作成した場合は、
-            web/.env.localでOpenAI接続を有効にするとgpt-image-2画像で再生成できます。
+            PPTXのダウンロードが始まりました。内容を確認し、必要なら画像確認に戻って再生成できます。
           </p>
           <button
             type="button"

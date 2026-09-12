@@ -7,6 +7,7 @@ export const runtime = 'nodejs'
 interface ImageInput {
   filename: string
   base64: string
+  providerId?: string
 }
 
 export async function POST(request: Request) {
@@ -17,6 +18,13 @@ export async function POST(request: Request) {
 
   if (!Array.isArray(images) || images.length === 0) {
     return NextResponse.json({ error: 'images(配列、1件以上) が必要です' }, { status: 400 })
+  }
+  const nonFinalImages = (images as ImageInput[]).filter((img) => img.providerId !== 'openai')
+  if (nonFinalImages.length > 0) {
+    return NextResponse.json(
+      { error: 'プレースホルダー画像では最終PPTXを作成できません。gpt-image-2画像で再生成してください。' },
+      { status: 400 }
+    )
   }
 
   try {

@@ -1,101 +1,116 @@
 # ai-slide-deck-generator
 
-1枚完結型のイラストスライド（研修資料・説明資料など）を、**設計 → AI画像バッチ生成 → 検収 → PPTX/Keynote互換ファイル化 → QAレポート化**の5フェーズで作るワークフローと、それをClaude Codeで自動実行するためのSkill定義。
+短いbriefから、調査・設計・image2/gpt-image-2画像生成・PPTX組版・QA記録まで進めるためのCodex/Claude Code向けSkillです。
 
-日本語ビジネス研修スライド（39枚規模）で実証済み。詳細な手順・実運用で得た落とし穴は [SKILL.md](SKILL.md) を参照。
+標準の最終成果物は **PPTX/Keynote互換ファイル** です。最終デッキでは、各スライドに image2/gpt-image-2 由来の本格イラストを入れます。会社説明・採用資料・提案資料のように正確な文字や数値が必要な場合は、画像に長文を焼き込まず、image2は本格イラスト、PPTXは編集可能な文字・数値・出典を担当するハイブリッド方式を使います。
 
-## これは何か
+詳しい運用ルールは [SKILL.md](SKILL.md) が正本です。
 
-- スライド1枚＝画像1枚として、タイトル・本文・図解・キャラクターをすべて画像生成AIに焼き込ませる方式
-- 大量生成時にありがちな2つの事故を踏まえた手順とスクリプトを用意している
-  1. 画像生成の一括リクエストが大きすぎて接続が切れる → バッチ分割手順（[SKILL.md](SKILL.md) フェーズ2）
-  2. 生成画像の比率（多くは3:2）と最終スライド比率（16:9等）が食い違い、クロップで文字が切れる → `scripts/build_pptx.js` が画像の実比率を自動検出してクロップなしで組版
+## 何を保証するか
 
-## セットアップ（Claude Codeのスキルとして使う場合）
+- 実在企業・人物・製品・市場などを扱う場合、作成前に公式情報・一次情報を確認する
+- 最終成果物では、PPTX図形や簡易アイコンだけでなく、各スライドに本格イラストを入れる
+- 文字の正確性が重要な資料では、重要テキスト・数値・出典をPPTX側の編集可能要素として載せる
+- 1枚目を基準スライドとしてレビューし、以降のスライドへ作風・余白・配色・文字階層を継承する
+- `quality_gate.md` とQAレポートで、画像、PPTX、出典、目視確認の状態を残す
 
-このリポジトリを、Claude Codeがスキルとして自動認識する場所にclone（またはsymlink）する。
+## 基本フロー
 
-```bash
-# ユーザー全体で使う場合（どのプロジェクトからでも呼べる）
-git clone https://github.com/kousoeie-beep/ai-slide-deck-generator.git ~/.claude/skills/ai-slide-deck-generator
+1. briefを `slide_plan.json` にする
+2. 必要なら公式情報を調査し、`sources` と各スライドの `facts` に紐づける
+3. `image_prompts.md` を作る
+4. image2/gpt-image-2で1枚目を生成し、レビューして `design_dna` を更新する
+5. 残りを9〜11枚程度のバッチで生成する
+6. `build_editable_pptx.js` または `build_pptx.js` でPPTX化する
+7. `qa_report.js` と `quality_gate.js` で提出前チェックを残す
 
-# 特定プロジェクトだけで使う場合
-git clone https://github.com/kousoeie-beep/ai-slide-deck-generator.git <project>/.claude/skills/ai-slide-deck-generator
-```
-
-clone後、Claude Codeのセッションで「スライドを画像で作って」のように依頼すると、このSkillが自動的に参照される。
-
-## 手動で使う場合（Claude Code以外）
-
-### gpt-image-2を使う準備
-
-ローカルだけに保存するAPIキーを用意します。`.env.local` はgit管理しません。
+## CLI例
 
 ```bash
-cp .env.example .env.local
+node scripts/brief_to_plan.js \
+  --brief "アクセンチュアの企業説明資料を5枚で作って" \
+  --out output/accenture_company_overview/slide_plan.json
 ```
 
-`.env.local` の `OPENAI_API_KEY` を自分のキーに置き換えます。キーはチャットやGitHubに貼らないでください。
+枚数はbrief内の「5枚」「8ページ」など、または `--count` で指定できます。指定がない場合は用途から初期枚数を推定します。
+
+```bash
+node scripts/plan_to_image_prompts.js \
+  --plan output/accenture_company_overview/slide_plan.json \
+  --out output/accenture_company_overview/image_prompts.md \
+  --output-dir output/accenture_company_overview/images
+```
+
+OpenAI API経由で画像生成する場合:
 
 ```bash
 node scripts/generate_images.js --check-env
+
+OPENAI_API_KEY=... node scripts/generate_images.js \
+  --prompts output/accenture_company_overview/image_prompts.md \
+  --out output/accenture_company_overview/images \
+  --model "${OPENAI_IMAGE_MODEL:-gpt-image-2}" \
+  --start 1 \
+  --limit 1
 ```
 
-`OPENAI_API_KEY=present` と表示されたら、image2/gpt-image-2生成を実行できます。
-
-APIキーが無い場合でも、Codexで実行しているときはCodexのネイティブimage2を直接使います。Claude Codeで実行しているときは、Claude CodeからCodexを呼び出し、Codex側でネイティブimage2画像を生成します。この場合はNodeスクリプトではなくCodexの画像生成ツールからPNGを作り、`output/<project>/images` に保存します。使ったプロバイダーはREADME/QAに記録します。
-
-1. `templates/image_prompts_template.md` をコピーし、スライド構成に合わせてプロンプトを埋める
-2. `gpt-image-2`で、共通スタイルブロックを冒頭に付けてPNGを生成する。大量生成時は一度に投げすぎず9〜11枚程度に分割する
-3. 生成したPNGを解像度・枚数・目視で検収する
-4. `scripts/build_pptx.js` でPPTX化する：
+編集可能PPTXを作る場合:
 
 ```bash
-npm install -g pptxgenjs   # 初回のみ
-
-NODE_PATH=$(npm root -g) node scripts/build_pptx.js \
-  --dir "/path/to/png" \
-  --out "/path/to/output.pptx" \
-  --pattern "slide_*.png" \
-  --title "プレゼンタイトル"
+node scripts/build_editable_pptx.js \
+  --plan output/accenture_company_overview/slide_plan.json \
+  --images output/accenture_company_overview/images \
+  --out output/accenture_company_overview/accenture_company_overview.pptx
 ```
 
-5. `scripts/qa_report.js` で提出前QAレポートを作る：
+品質ゲート:
 
 ```bash
-node scripts/qa_report.js \
-  --dir "/path/to/png" \
-  --pptx "/path/to/output.pptx" \
-  --out "/path/to/qa_report.md" \
-  --pattern "slide_*.png" \
-  --title "プレゼンタイトル" \
-  --audience "社外向け" \
-  --expected-count 8
+node scripts/quality_gate.js \
+  --plan output/accenture_company_overview/slide_plan.json \
+  --pptx output/accenture_company_overview/accenture_company_overview.pptx \
+  --images output/accenture_company_overview/images \
+  --out output/accenture_company_overview/quality_gate.md \
+  --expected-count 5 \
+  --visual-reviewed
 ```
 
-QAレポートには、PNG枚数・画像比率・欠番・ファイルサイズ・PPTX存在確認などの機械チェックと、文字可読性・内容一致・社外公開リスクなどの目視チェックリストが出力される。機械チェックが通っても、`--visual-reviewed` を付けない限り総合判定は「目視QA待ち」になる。
+## 画像生成プロバイダー
 
-## 依存関係
+- Codexで実行中: Codexのネイティブ画像生成を使い、PNGを `output/<project>/images` に保存する
+- Claude Codeで実行中: Claude CodeからCodexを呼び、Codex側でネイティブ画像生成を実行する
+- OpenAI APIキーがある場合: `scripts/generate_images.js` を使う
+- どれも使えない場合: placeholderやPPTX図形だけで最終成果物にせず、画像生成できないことを明記する
 
-- Node.js（`build_pptx.js`実行用）
-- `pptxgenjs`（`npm install -g pptxgenjs`）
-- 画像生成AI（Codex CLI/MCP、その他の画像生成API等。手順は問わない）
-- （組版後QAをする場合）LibreOffice（`soffice`）+ Poppler（`pdftoppm`）
+使ったプロバイダーは `generation_manifest.json`、README、QAレポートに残します。
 
-## ディレクトリ構成
+## Web UI
 
-```
-.
-├── SKILL.md                          # Claude Codeが読むスキル定義（手順の正本）
-├── README.md                         # このファイル
-├── scripts/
-│   ├── build_pptx.js                 # PNG群→PPTX組版スクリプト（画像比率自動検出）
-│   └── qa_report.js                  # PNG/PPTXの提出前QAレポート生成
-└── templates/
-    └── image_prompts_template.md     # プロンプト集の雛形
+`web/` にはNext.jsのローカルUIがあります。placeholder画像は下書き確認用です。最終PPTXの作成はgpt-image-2画像がある場合だけ許可します。
+
+```bash
+cd web
+npm install
+npm run dev
 ```
 
-生成した画像・PPTX・PDFなどの成果物バイナリは、このリポジトリには含めない運用を推奨（`.gitignore`済み）。ロジックのみをここで管理し、成果物は都度生成する。
+OpenAI API経由で実画像を使う場合は `web/.env.local` に設定します。
+
+```bash
+IMAGE_GENERATOR_PROVIDER=openai
+OPENAI_API_KEY=sk-...
+```
+
+## 主なファイル
+
+- [SKILL.md](SKILL.md): Skillの正本
+- [templates/slide_plan.schema.json](templates/slide_plan.schema.json): slide plan推奨スキーマ
+- [scripts/brief_to_plan.js](scripts/brief_to_plan.js): briefからplan初稿を作る
+- [scripts/plan_to_image_prompts.js](scripts/plan_to_image_prompts.js): planから画像プロンプトを作る
+- [scripts/generate_images.js](scripts/generate_images.js): OpenAI API経由の画像生成
+- [scripts/build_editable_pptx.js](scripts/build_editable_pptx.js): 本格イラスト＋編集可能テキストのPPTXを作る
+- [scripts/build_pptx.js](scripts/build_pptx.js): PNG群をクロップなしでPPTX化する
+- [scripts/quality_gate.js](scripts/quality_gate.js): Skill契約に沿った品質ゲートを作る
 
 ## ライセンス
 

@@ -145,6 +145,85 @@ function parseAreaTarget(value) {
   return match ? Number(match[1]) : null;
 }
 
+function isHybridPlan(plan, slides) {
+  return plan.route === "hybrid" || slides.some((slide) => slide.route === "hybrid");
+}
+
+function hasLayoutZones(slide) {
+  return Boolean(slide.layout_zones || slide.text_zones || slide.visual_focus_zone || slide.avoid_zones);
+}
+
+function hasAntiTemplateEvidence(slide) {
+  if (typeof slide.anti_template_role === "string" && slide.anti_template_role.trim().length > 0) return true;
+  const notes = []
+    .concat(Array.isArray(slide.qa_notes) ? slide.qa_notes : [])
+    .concat(Array.isArray(slide.rework_notes) ? slide.rework_notes : [])
+    .join(" ");
+  return /template|テンプレ|反復|layout|レイアウト|rework|reworked|vertical|big|chart|right|center|bottom|rail|split|panel/i.test(notes);
+}
+
+function checkLayoutSafety(plan, slides, findings) {
+  const hybrid = isHybridPlan(plan, slides);
+  if (hybrid && (!plan.layout_contract || typeof plan.layout_contract !== "object")) {
+    addFinding(
+      findings,
+      "FAIL",
+      "layout_contract",
+      "Hybrid deck is missing a top-level layout_contract",
+      "Define text rendering, background mode, validation method, and rules for text/visual separation."
+    );
+  }
+
+  const run = { pattern: null, count: 0, start: 0 };
+  slides.forEach((slide, index) => {
+    const label = slide.id || `slide_${index + 1}`;
+    const pattern = slide.layout_pattern || "";
+    if (hybrid && !hasLayoutZones(slide)) {
+      addFinding(
+        findings,
+        "FAIL",
+        label,
+        "Missing layout/text/visual zones for hybrid slide",
+        "Add layout_zones or text_zones plus visual_focus_zone/avoid_zones so text cannot drift into the artwork."
+      );
+    }
+    if (hybrid && !hasAntiTemplateEvidence(slide)) {
+      addFinding(
+        findings,
+        "WARN",
+        label,
+        "Missing anti_template_role or QA note",
+        "Record how this slide differs from adjacent slides and avoids AI-template repetition."
+      );
+    }
+
+    if (pattern && pattern === run.pattern) {
+      run.count += 1;
+      if (run.count === 2) {
+        addFinding(
+          findings,
+          "WARN",
+          `${slides[run.start]?.id || `slide_${run.start + 1}`}..${label}`,
+          `Consecutive slides reuse layout_pattern=${pattern}`,
+          "Change the later slide's dominant layout or document a clear reason in anti_template_role."
+        );
+      } else if (run.count >= 3) {
+        addFinding(
+          findings,
+          "FAIL",
+          `${slides[run.start]?.id || `slide_${run.start + 1}`}..${label}`,
+          `Three or more consecutive slides reuse layout_pattern=${pattern}`,
+          "Rework the sequence with a different dominant information structure."
+        );
+      }
+    } else {
+      run.pattern = pattern;
+      run.count = pattern ? 1 : 0;
+      run.start = index;
+    }
+  });
+}
+
 function checkDesignDna(plan, slides, findings, args) {
   const dna = plan.design_dna;
   const firstSlide = slides[0];
@@ -221,6 +300,8 @@ function checkPlan(plan, args) {
   if (!args.preflight && !args.visualReviewed) {
     addFinding(findings, "FAIL", "visual review", "Quality scores are not accepted without --visual-reviewed", "Complete visual review, then rerun with --visual-reviewed.");
   }
+
+  checkLayoutSafety(plan, slides, findings);
 
   slides.forEach((slide, index) => {
     const label = slide.id || `slide_${index + 1}`;

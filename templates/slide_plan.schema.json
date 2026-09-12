@@ -195,10 +195,26 @@
           "external-release",
           "legal-financial-medical",
           "complex-diagram",
-          "needs-post-editing"
+          "needs-post-editing",
+          "text-overlap-risk",
+          "template-repetition-risk"
         ]
       },
       "uniqueItems": true
+    },
+    "layout_contract": {
+      "type": "object",
+      "properties": {
+        "coordinate_system": { "type": "string" },
+        "background_mode": { "type": "string" },
+        "text_rendering": { "type": "string" },
+        "validation": { "type": "string" },
+        "rules": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
     },
     "sources": {
       "type": "array",
@@ -291,7 +307,17 @@
               "portfolio-chart",
               "map-network",
               "talk-track",
-              "source-note"
+              "source-note",
+              "vertical-headline",
+              "vertical-headline-plus-right-panel",
+              "big-number-proof",
+              "chart-evidence-split",
+              "right-side-panel",
+              "right-side-values-panel",
+              "centered-closing",
+              "centered-closing-with-bottom-priorities",
+              "bottom-priority-rail",
+              "closing action"
             ]
           },
           "design_reference": {
@@ -363,6 +389,28 @@
           "illustration_area_target": {
             "type": "string",
             "enum": [">=30%", ">=50%", ">=70%"]
+          },
+          "layout_zones": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "text_zones": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "visual_focus_zone": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "avoid_zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "anti_template_role": {
+            "type": "string"
           },
           "quality_scores": {
             "type": "object",

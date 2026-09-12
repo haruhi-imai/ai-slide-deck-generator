@@ -94,6 +94,13 @@ Typography rules:
 - Maximum 3 supporting points if bulleting is unavoidable.
 - Never place dense paragraphs on the main slide.
 - If detailed explanation is necessary, create an appendix slide instead of shrinking text.
+- Do not make every slide a headline + explanation slide. Use hero posters only where they create emphasis, and mix in titleless diagram slides, process diagrams, problem maps, comparison views, business structure diagrams, roadmap timelines, one-sentence summary slides, and closing action slides.
+- A slide may intentionally have no visible title if the diagram, large number, timeline, or single statement carries the message clearly.
+- If two consecutive slides have the same headline placement, same text scale, and same dominant-image ratio, redesign the later slide into a titleless diagram-led, proof-led, or summary-only layout.
+- Avoid repeated oversized white outer panels filled with small cards. If cards are used, make them large enough for readable text and remove the outer panel when it hides too much of the image.
+- If a card's body text wraps awkwardly, clips, or feels cramped, shorten the copy or enlarge the card instead of shrinking text.
+- Prefer image-generated structural frames over PPT-drawn frames. Ask image2 to create the information spaces through glass slabs, shelves, stages, recessed surfaces, soft shadows, light paths, and natural negative space, then place editable PPT text on top.
+- Use PPT shapes only as light support. Do not rely on white rounded rectangles, bordered boxes, or repeated cards as the main framing system when the background image can create the structure.
 - Avoid repeated card grids.
 - Avoid crowded 2x2 service-box layouts unless the slide is explicitly a comparison matrix.
 
@@ -189,7 +196,7 @@ Use real numbers whenever possible. If numbers are unavailable, state assumption
 
 For each slide, plan:
 
-1. Slide Title: assertive title
+1. Slide Title: assertive title, or intentionally omitted for titleless diagram/summary slides
 2. Main Message: one-sentence takeaway
 3. Visual Concept: dominant image / chart / UI / number / diagram
 4. Supporting Text: max 2 short sentences or max 3 short bullets

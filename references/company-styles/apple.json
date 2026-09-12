@@ -244,7 +244,7 @@
       }
     ],
     "layout_variation_rules": {
-      "rule": "Do not turn Apple-like slides into repeated corporate card grids. Vary between hero poster, big number, product/UI focus, assertion-evidence, and closing action.",
+      "rule": "Do not turn Apple-like slides into repeated headline + explanation pages or corporate card grids. Vary between hero poster, titleless diagram, one-sentence summary, process diagram, problem map, comparison/proof, business structure, roadmap timeline, product/UI focus, and closing action. Prefer image-generated structural frames over PPT-drawn frames.",
       "visual_text_separation": {
         "rule": "Reserve calm negative space for text before generating the visual. Do not place important text on busy imagery.",
         "forbidden": [
@@ -255,13 +255,21 @@
         ],
         "required_practices": [
           "reserve a quiet text zone",
+          "make image2 create information spaces using glass slabs, stages, shelves, recessed surfaces, shadows, and light paths",
           "keep the visual focal point unobstructed",
           "use large editable PPTX text",
+          "use PPTX boxes only as light support, not as the main framing system",
           "split content instead of shrinking text"
         ]
       },
       "required_mix": [
         "Hero Poster",
+        "Titleless Diagram",
+        "One-Sentence Summary",
+        "Process Diagram",
+        "Problem Map",
+        "Business Structure",
+        "Roadmap Timeline",
         "Big Number Proof",
         "Product or UI Focus",
         "Assertion Evidence",
@@ -394,5 +402,5 @@
     "brand_assets": "Do not use Apple logos, Apple.com graphics, Apple product imagery, official Apple templates, or Apple copy unless rights and permission are explicit.",
     "disclaimer": "For external output, describe the deck as Apple-like, Apple-inspired, or premium minimal. Do not present it as an official Apple template."
   },
-  "image2_prompt": "Create a premium Apple-like corporate presentation slide without using Apple logos, Apple product imagery, Apple.com graphics, or Apple copy. The slide should feel minimal, spacious, high-impact, and instantly understandable. Use one huge assertive title, one dominant product/UI/object/proof visual, generous whitespace, black/white/grayscale base colors, and at most one restrained accent color. Treat the slide like a calm premium poster, not a dashboard. Keep text zones quiet and readable, avoid small text, avoid busy backgrounds under text, and avoid decorative stock-photo feeling, futuristic AI cities, robots, brains, glowing circuits, heavy gradients, glows, textures, badges, and card clutter."
+  "image2_prompt": "Create a premium Apple-like corporate presentation slide without using Apple logos, Apple product imagery, Apple.com graphics, or Apple copy. The slide should feel minimal, spacious, high-impact, and instantly understandable. Use one huge assertive title, one dominant product/UI/object/proof visual, generous whitespace, black/white/grayscale base colors, and at most one restrained accent color. Treat the slide like a calm premium poster, not a dashboard. Keep text zones quiet and readable, avoid small text, avoid busy backgrounds under text, and avoid decorative stock-photo feeling, futuristic AI cities, robots, brains, glowing circuits, heavy gradients, glows, textures, badges, and card clutter. When a slide needs frames or containers, make them part of the image itself through glass slabs, product stages, shelves, recessed surfaces, soft shadows, light paths, and natural negative space; do not rely on PPT-style white rounded rectangles or bordered cards."
 }
